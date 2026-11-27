@@ -1,0 +1,286 @@
+/* c:\Shopify theme 2\lashes-ritual-theme\assets\theme.css */
+
+/* Custom CSS animations and styles */
+.elegant-cursive {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+.transition-all-300 {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Glowing effect */
+.pink-glow {
+  box-shadow: 0 0 20px rgba(249, 140, 155, 0.4);
+}
+
+.pink-glow-sm {
+  box-shadow: 0 0 10px rgba(249, 140, 155, 0.25);
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Premium Glassmorphism styling */
+.glass-panel {
+  background: rgba(17, 17, 17, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-pink {
+  background: rgba(249, 140, 155, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(249, 140, 155, 0.1);
+}
+
+/* Parallax Background */
+.bg-parallax {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+@supports (-webkit-touch-callout: none) {
+  .bg-parallax {
+    background-attachment: scroll;
+  }
+}
+
+/* Custom Cursor trail styling for desktop only */
+@media (min-width: 1024px) {
+  body {
+    cursor: none;
+  }
+  a, button, input, select, textarea, [onclick] {
+    cursor: none;
+  }
+  .custom-cursor {
+    width: 8px;
+    height: 8px;
+    background-color: #F98C9B;
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.1s, height 0.1s, background-color 0.1s;
+  }
+  .custom-cursor-follower {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(249, 140, 155, 0.4);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.12s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s, background-color 0.3s;
+  }
+  .custom-cursor-hover {
+    width: 12px;
+    height: 12px;
+    background-color: #FFFFFF;
+  }
+  .custom-cursor-follower-hover {
+    width: 48px;
+    height: 48px;
+    border-color: rgba(249, 140, 155, 0.8);
+    background-color: rgba(249, 140, 155, 0.08);
+  }
+}
+
+/* Range input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+input[type="range"]:focus {
+  outline: none;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: #27272a;
+  border-radius: 2px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #F98C9B;
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -6px;
+  box-shadow: 0 0 10px rgba(249, 140, 155, 0.6);
+  transition: transform 0.1s;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+/* Gradient text utility */
+.text-gradient-pink {
+  background: linear-gradient(135deg, #F98C9B 0%, #ffffff 60%, #F98C9B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated counter numbers */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Star ratings */
+.star-rating {
+  color: #F98C9B;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* Trust badge strip */
+.trust-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #71717a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.trust-badge:hover { color: #F98C9B; }
+.trust-badge svg { flex-shrink: 0; }
+
+/* Bundle card hover lift */
+.bundle-card {
+  transition: transform 0.3s cubic-bezier(0.25,1,0.5,1), border-color 0.3s;
+}
+.bundle-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Sticky CTA bar */
+#sticky-cta {
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.25,1,0.5,1);
+}
+#sticky-cta.visible {
+  transform: translateY(0);
+}
+
+/* Hotspot tooltip proper positioning */
+.hotspot-tooltip.open {
+  opacity: 1 !important;
+  scale: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Pink underline accent on headings */
+.heading-accent {
+  position: relative;
+  display: inline-block;
+}
+.heading-accent::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: #F98C9B;
+  border-radius: 2px;
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(249,140,155,0.3) 50%, transparent 100%);
+}
+
+.badge-sold-out {
+  background: #27272a;
+  color: #a1a1aa;
+}
+
+/* Blog category pill colors */
+.cat-technique { background:#F98C9B; color:#000; }
+.cat-education { background:#27272a; color:#fff; }
+.cat-pro-tips  { background:#fff; color:#000; }
+.cat-business  { background:#18181b; color:#F98C9B; border:1px solid rgba(249,140,155,0.4); }
+.cat-aftercare { background:#1c1c1f; color:#a1a1aa; border:1px solid #3f3f46; }
+.cat-newlaunch { background:linear-gradient(135deg,#F98C9B,#fff); color:#000; }
+
+.hero-post-overlay {
+  background: linear-gradient(to right, rgba(0,0,0,0.92) 40%, rgba(0,0,0,0.3) 100%);
+}
+
+.blog-card { transition: transform 0.3s cubic-bezier(0.25,1,0.5,1), border-color 0.3s; }
+.blog-card:hover { transform: translateY(-4px); }
+
+/* Form input styling */
+.form-input {
+  width: 100%;
+  background: #111;
+  border: 1px solid #27272a;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 14px 16px;
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.form-input:focus {
+  border-color: #F98C9B;
+  box-shadow: 0 0 0 3px rgba(249,140,155,0.1);
+}
+.form-input::placeholder { color: #3f3f46; }
+
+.contact-card { transition: transform 0.3s cubic-bezier(0.25,1,0.5,1), border-color 0.3s; }
+.contact-card:hover { transform: translateY(-5px); border-color: rgba(249,140,155,0.3); }
+
+.form-success { animation: fadeInUp 0.5s ease-out; }
+@keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+/* Responsive Mobile Hotspot Tooltips Alignment */
+@media (max-width: 640px) {
+  .hotspot-tooltip {
+    position: absolute !important;
+    top: auto !important;
+    bottom: 16px !important;
+    left: 16px !important;
+    right: 16px !important;
+    width: auto !important;
+    transform: none !important;
+    z-index: 30 !important;
+  }
+}
+

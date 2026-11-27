@@ -1,0 +1,208 @@
+<!-- sections/shop-the-look.liquid -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 reveal">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    
+    <!-- Text details -->
+    <div class="lg:col-span-5 space-y-6">
+      {%- if section.settings.accent != blank -%}
+        <span class="text-brandPink font-accent elegant-cursive text-xl block">{{ section.settings.accent | escape }}</span>
+      {%- endif -%}
+      <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">
+        {{ section.settings.heading | escape }}
+      </h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        {{ section.settings.description | escape }}
+      </p>
+      <div class="pt-4 border-t border-zinc-900 space-y-4">
+        <div class="flex items-center space-x-3 text-xs tracking-wider uppercase text-zinc-500">
+          <span class="h-2 w-2 rounded-full bg-brandPink animate-ping"></span>
+          <span>Click on the blinking hotspots</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hotspot Image Wrapper -->
+    <div class="lg:col-span-7 flex justify-center">
+      <div class="relative w-full max-w-xl aspect-[4/5] bg-zinc-950 rounded-lg overflow-hidden border border-zinc-900 shadow-2xl group">
+        <img src="{% if section.settings.model_image != blank %}{{ section.settings.model_image | img_url: '1024x' }}{% else %}{{ 'model_close_up.png' | asset_url }}{% endif %}" alt="Lashes Ritual Signature Look Model" class="w-full h-full object-cover">
+        
+        {%- for block in section.blocks -%}
+          {%- assign product = all_products[block.settings.product] -%}
+          {%- if product != blank -%}
+            {%- assign id = product.selected_or_first_available_variant.id -%}
+            {%- assign title = product.title -%}
+            {%- assign price = product.price | money -%}
+            {%- assign img_url = product.featured_media | img_url: '150x150' -%}
+            {%- assign plain_price = product.price | divided_by: 100.0 -%}
+          {%- else -%}
+            {%- assign id = block.settings.mock_id -%}
+            {%- assign title = block.settings.mock_title -%}
+            {%- assign price = block.settings.mock_price | prepend: '$' -%}
+            {%- assign img_url = block.settings.mock_img | asset_url -%}
+            {%- assign plain_price = block.settings.mock_price -%}
+          {%- endif -%}
+
+          <!-- Hotspot {{ forloop.index }} -->
+          <button onclick="toggleHotspot('hotspot-tooltip-{{ block.id }}')" 
+                  class="absolute z-20 h-6 w-6 rounded-full bg-brandPink/80 flex items-center justify-center text-black font-bold focus:outline-none pink-glow animate-bounce" 
+                  style="top: {{ block.settings.top_percentage }}%; left: {{ block.settings.left_percentage }}%; transform: translate(-50%, -50%); animation-delay: {{ forloop.index0 | times: 1.0 }}s;"
+                  aria-label="Product hotspot">
+            +
+          </button>
+          
+          <!-- Tooltip container -->
+          <div id="hotspot-tooltip-{{ block.id }}" 
+               class="hotspot-tooltip absolute z-30 w-64 bg-zinc-950 border border-zinc-800 rounded p-4 shadow-3xl opacity-0 scale-95 pointer-events-none transition-all duration-300"
+               style="top: {{ block.settings.top_percentage }}%; left: {{ block.settings.left_percentage }}%; transform: translate(-50%, -120%);">
+            <div class="flex items-center space-x-3">
+              <img src="{{ img_url }}" alt="{{ title | escape }}" class="h-12 w-12 object-cover rounded bg-zinc-900">
+              <div class="flex-grow text-left">
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider">{{ title }}</h4>
+                <span class="text-xs font-bold text-brandPink">{{ price }}</span>
+              </div>
+            </div>
+            <button class="quick-add-from-hotspot w-full mt-3 bg-brandPink text-black text-[10px] font-black uppercase py-2 rounded tracking-widest hover:bg-white transition-colors" 
+                    data-id="{{ id }}" 
+                    data-name="{{ title | escape }}" 
+                    data-price="{{ plain_price }}" 
+                    data-img="{{ img_url }}">
+              Add to bag +
+            </button>
+          </div>
+        {%- endfor -%}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop the Look Hotspots",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Accent Title",
+      "default": "Get the Signature Glow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Title",
+      "default": "SHOP THE LOOK"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Click the glowing hotspots on our lookbook model to discover the exact products used to create this dramatic, textured lash set. From tray parameters to adhesives, we make replication seamless."
+    },
+    {
+      "type": "image_picker",
+      "id": "model_image",
+      "label": "Lookbook Model Close-up"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Product Hotspot",
+      "settings": [
+        {
+          "type": "range",
+          "id": "top_percentage",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "label": "Top Position (%)",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "left_percentage",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "label": "Left Position (%)",
+          "default": 50
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "header",
+          "content": "Mockup Fallbacks"
+        },
+        {
+          "type": "text",
+          "id": "mock_id",
+          "label": "Mock Variant ID",
+          "default": "p1"
+        },
+        {
+          "type": "text",
+          "id": "mock_title",
+          "label": "Mock Title",
+          "default": "Ritual Silk Lash Tray"
+        },
+        {
+          "type": "text",
+          "id": "mock_price",
+          "label": "Mock Price",
+          "default": "22.00"
+        },
+        {
+          "type": "text",
+          "id": "mock_img",
+          "label": "Mock Image Filename",
+          "default": "lash_trays.png"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop the Look Hotspots",
+      "blocks": [
+        {
+          "type": "hotspot",
+          "settings": {
+            "top_percentage": 38,
+            "left_percentage": 48,
+            "mock_id": "p1",
+            "mock_title": "Ritual Silk Lash Tray",
+            "mock_price": "22.00",
+            "mock_img": "lash_trays.png"
+          }
+        },
+        {
+          "type": "hotspot",
+          "settings": {
+            "top_percentage": 68,
+            "left_percentage": 75,
+            "mock_id": "p2",
+            "mock_title": "Elite Retentive Adhesive",
+            "mock_price": "45.00",
+            "mock_img": "lash_adhesive.png"
+          }
+        },
+        {
+          "type": "hotspot",
+          "settings": {
+            "top_percentage": 25,
+            "left_percentage": 28,
+            "mock_id": "p3",
+            "mock_title": "Black Velvet Boot Tweezers",
+            "mock_price": "32.00",
+            "mock_img": "lash_tweezers.png"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,136 @@
+<!-- sections/before-after-slider.liquid -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-zinc-900 reveal">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    
+    <!-- Text Content -->
+    <div class="lg:col-span-5 space-y-6">
+      {%- if section.settings.accent != blank -%}
+        <span class="text-brandPink font-accent elegant-cursive text-xl block">
+          {{ section.settings.accent | escape }}
+        </span>
+      {%- endif -%}
+      <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">
+        {{ section.settings.heading | escape }}
+      </h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        {{ section.settings.description | escape }}
+      </p>
+      <div class="space-y-4 pt-4 border-t border-zinc-900">
+        <div class="flex items-center space-x-3 text-xs tracking-wider uppercase text-zinc-500">
+          <span class="h-2 w-2 rounded-full bg-brandPink animate-pulse"></span>
+          <span>Interactive comparison slider</span>
+        </div>
+        <div class="flex space-x-6 text-xs font-bold uppercase tracking-widest text-zinc-400">
+          <div><span class="text-zinc-600 block">{{ section.settings.before_label }}</span> {{ section.settings.before_sub }}</div>
+          <div><span class="text-brandPink block">{{ section.settings.after_label }}</span> {{ section.settings.after_sub }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Draggable Image Slider Wrapper -->
+    <div class="lg:col-span-7 flex justify-center">
+      <div id="before-after-slider" class="relative w-full max-w-xl aspect-[4/3] rounded-2xl overflow-hidden border border-zinc-900 shadow-3xl select-none group">
+        
+        <!-- Before Image (Base) -->
+        <img src="{% if section.settings.before_image != blank %}{{ section.settings.before_image | img_url: '1024x' }}{% else %}{{ 'tech_work.png' | asset_url }}{% endif %}" alt="Before Lash extensions" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+        <div class="absolute top-4 left-4 bg-black/60 backdrop-blur-sm border border-zinc-800 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full text-zinc-400">
+          {{ section.settings.before_overlay_label | default: "Natural Base" }}
+        </div>
+
+        <!-- After Image (Overlay Clip) -->
+        <div id="after-img-clip" class="absolute inset-y-0 right-0 left-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 0 0 50%);">
+          <img src="{% if section.settings.after_image != blank %}{{ section.settings.after_image | img_url: '1024x' }}{% else %}{{ 'model_close_up.png' | asset_url }}{% endif %}" alt="After Lash extensions" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+          <div class="absolute top-4 right-4 bg-brandPink/95 text-black text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full shadow-lg">
+            {{ section.settings.after_overlay_label | default: "Ritual volume set" }}
+          </div>
+        </div>
+
+        <!-- Draggable Split Bar Handle -->
+        <div id="slider-handle" class="absolute inset-y-0 w-1 bg-brandPink shadow-2xl cursor-ew-resize flex items-center justify-center pointer-events-auto" style="left: 50%;">
+          <div class="w-8 h-8 rounded-full bg-brandPink border-4 border-black text-black flex items-center justify-center font-bold text-xs shadow-3xl">
+            ⇄
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Before/After Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Accent Text",
+      "default": "The Transformation"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "RETENTION REVEAL"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Drag the sliding handle to inspect the power of Lashes Ritual. Witness the contrast between natural sparse lashes and a full, fluffy premium volume set styled by our master extensions."
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "Before Image (Left)"
+    },
+    {
+      "type": "text",
+      "id": "before_overlay_label",
+      "label": "Before Image Overlay Badge",
+      "default": "Natural Base"
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "Before Label (Left Text)",
+      "default": "Left Side"
+    },
+    {
+      "type": "text",
+      "id": "before_sub",
+      "label": "Before Sub-label",
+      "default": "Natural"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "After Image (Right)"
+    },
+    {
+      "type": "text",
+      "id": "after_overlay_label",
+      "label": "After Image Overlay Badge",
+      "default": "Ritual volume set"
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "After Label (Right Text)",
+      "default": "Right Side"
+    },
+    {
+      "type": "text",
+      "id": "after_sub",
+      "label": "After Sub-label",
+      "default": "Glamour Set"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before/After Slider"
+    }
+  ]
+}
+{% endschema %}

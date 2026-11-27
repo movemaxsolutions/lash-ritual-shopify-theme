@@ -1,0 +1,117 @@
+<!-- sections/aftercare-game.liquid -->
+<section id="retention-game-section" class="max-w-4xl mx-auto px-4 sm:px-6 py-24 reveal border-t border-zinc-900">
+  <div class="text-center mb-16">
+    <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">
+      {{ section.settings.accent | default: "Pop Quiz" }}
+    </span>
+    <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white mb-4">
+      {{ section.settings.heading | default: "SLAY OR NAY?" }}
+    </h2>
+    <p class="text-zinc-400 text-sm max-w-lg mx-auto">
+      {{ section.settings.description | default: "Test your lash extension aftercare knowledge! Play our quick swipe game to see if you are booking maximum retention or triggering instant lash fallout." }}
+    </p>
+  </div>
+
+  <!-- Game Deck Container -->
+  <div id="game-container" class="bg-surfaceDark border border-zinc-900 rounded-3xl p-6 sm:p-8 max-w-lg mx-auto shadow-3xl text-center relative min-h-[380px] flex flex-col justify-between group hover:border-brandPink/15 transition-all-300">
+    
+    <!-- Game Intro / Progress -->
+    <div class="flex justify-between items-center text-xs font-bold uppercase tracking-widest text-zinc-500 pb-4 border-b border-zinc-900/60">
+      <span id="game-step-counter">Card 1 of 4</span>
+      <span id="game-score-counter" class="text-brandPink">Score: 0</span>
+    </div>
+
+    <!-- Question Cards Wrapper -->
+    <div class="py-8 flex-grow flex flex-col justify-center items-center">
+      
+      <!-- Card 1 -->
+      <div id="g-card-1" class="game-card space-y-4">
+        <h4 class="text-xl font-bold uppercase tracking-wider text-white">Scenario: Heavy steam room / hot sauna session just 4 hours after application.</h4>
+        <p class="text-xs text-zinc-500 leading-relaxed max-w-sm mx-auto">
+          Does moisture-shock curing on fresh adhesive secure long-lasting retention?
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div id="g-card-2" class="game-card space-y-4 hidden">
+        <h4 class="text-xl font-bold uppercase tracking-wider text-white">Scenario: Daily gentle shampooing using Lashes Ritual Foaming Cleanser.</h4>
+        <p class="text-xs text-zinc-500 leading-relaxed max-w-sm mx-auto">
+          Will washing extensions daily remove face oils and skin debris that degrade glue bonds?
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div id="g-card-3" class="game-card space-y-4 hidden">
+        <h4 class="text-xl font-bold uppercase tracking-wider text-white">Scenario: Sleeping face down directly on a cotton pillowcase.</h4>
+        <p class="text-xs text-zinc-500 leading-relaxed max-w-sm mx-auto">
+          Does physical friction from face-sleeping help keep extension curvature neat?
+        </p>
+      </div>
+
+      <!-- Card 4 -->
+      <div id="g-card-4" class="game-card space-y-4 hidden">
+        <h4 class="text-xl font-bold uppercase tracking-wider text-white">Scenario: Brushing lash sets gently with a clean spoolie only when fully dry.</h4>
+        <p class="text-xs text-zinc-500 leading-relaxed max-w-sm mx-auto">
+          Is combing wet extensions safe to detangle lashes right out of the shower?
+        </p>
+      </div>
+
+      <!-- Results Card -->
+      <div id="g-card-result" class="game-card space-y-6 hidden">
+        <span class="text-[10px] font-black uppercase tracking-widest text-brandPink block">Diagnostics Complete</span>
+        <h4 id="game-result-tier" class="text-2xl font-black uppercase tracking-wider text-white">8-WEEK RETENTION ELITE</h4>
+        <p id="game-result-desc" class="text-xs text-zinc-400 leading-relaxed max-w-sm mx-auto">
+          Flawless rules! You know exactly how to manage aftercare bonds to lock in lashes for up to 8 weeks.
+        </p>
+        <div class="flex space-x-3 justify-center pt-2">
+          <button onclick="resetGame()" class="border border-zinc-800 text-zinc-400 hover:text-white px-6 py-3 rounded-xl transition-all text-xs font-bold uppercase tracking-wider">
+            Play Again
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Choice Actions (Slay/Nay) -->
+    <div id="game-actions" class="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-900/60 text-xs font-black uppercase tracking-widest">
+      <button onclick="handleGameChoice('nay')" class="py-4 bg-zinc-900 border border-zinc-800 hover:border-red-500/40 text-red-400 rounded-2xl hover:bg-red-500/5 active:scale-95 transition-all">
+        NAY
+      </button>
+      <button onclick="handleGameChoice('slay')" class="py-4 bg-zinc-900 border border-zinc-800 hover:border-green-500/40 text-green-400 rounded-2xl hover:bg-green-500/5 active:scale-95 transition-all">
+        SLAY
+      </button>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Aftercare Game",
+  "settings": [
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Accent Title",
+      "default": "Pop Quiz"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "SLAY OR NAY?"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Test your lash extension aftercare knowledge! Play our quick swipe game to see if you are booking maximum retention or triggering instant lash fallout."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Aftercare Game"
+    }
+  ]
+}
+{% endschema %}

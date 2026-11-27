@@ -1,0 +1,72 @@
+<!-- templates/cart.liquid -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+  <h1 class="font-heading text-4xl sm:text-5xl font-black uppercase tracking-tight text-white mb-8 border-b border-zinc-900 pb-6">
+    Your Bag
+  </h1>
+
+  {%- if cart.item_count > 0 -%}
+    <form action="/cart" method="post" novalidate class="space-y-8">
+      <div class="space-y-6">
+        {%- for item in cart.items -%}
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-zinc-900">
+            <div class="flex items-center space-x-4">
+              <img src="{{ item.image | img_url: '150x150' }}" alt="{{ item.product.title | escape }}" class="h-20 w-20 object-cover bg-zinc-900 rounded border border-zinc-800">
+              <div>
+                <h2 class="text-sm font-semibold text-zinc-100">{{ item.product.title }}</h2>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="text-xs text-zinc-500 mt-0.5">{{ item.variant.title }}</p>
+                {%- endunless -%}
+                <span class="text-xs text-brandPink font-bold block mt-1">{{ item.price | money }}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-8 w-full sm:w-auto">
+              <!-- Qty selector -->
+              <div class="flex items-center space-x-3 border border-zinc-800 bg-zinc-900 p-2 rounded-lg text-xs">
+                <a href="/cart/change?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" class="text-zinc-500 hover:text-white px-2 font-black">-</a>
+                <span class="text-white font-bold w-6 text-center">{{ item.quantity }}</span>
+                <a href="/cart/change?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" class="text-zinc-500 hover:text-white px-2 font-black">+</a>
+              </div>
+
+              <!-- Price & Remove -->
+              <div class="flex items-center space-x-6 text-right">
+                <span class="text-sm font-bold text-white">{{ item.final_line_price | money }}</span>
+                <a href="/cart/change?line={{ forloop.index }}&quantity=0" class="text-zinc-600 hover:text-rose-400 transition-colors" aria-label="Remove item">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- Checkout Summary -->
+      <div class="flex flex-col items-end space-y-4 pt-6">
+        <div class="flex justify-between items-center text-sm font-semibold uppercase tracking-wider w-full sm:w-80">
+          <span>Subtotal</span>
+          <span class="text-brandPink text-xl font-bold">{{ cart.total_price | money }}</span>
+        </div>
+        <p class="text-xs text-zinc-500 text-right w-full sm:w-80">Shipping, taxes, and discounts calculated at checkout.</p>
+        <div class="w-full sm:w-80">
+          <button type="submit" name="checkout" class="w-full bg-brandPink text-black font-heading text-lg font-bold py-4 rounded-full tracking-wider hover:bg-white transition-colors uppercase pink-glow-sm">
+            PROCEED TO CHECKOUT
+          </button>
+        </div>
+      </div>
+    </form>
+  {%- else -%}
+    <!-- Empty Cart -->
+    <div class="py-24 text-center space-y-6 flex flex-col items-center">
+      <svg class="h-20 w-20 stroke-1 stroke-zinc-700" fill="none" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+      </svg>
+      <h2 class="font-heading text-2xl uppercase font-black text-white">Your bag is empty</h2>
+      <p class="text-zinc-500 text-xs max-w-xs leading-relaxed">Begin your ritual and choose from our premium lash trays, tweezers, and adhesives to get started.</p>
+      <a href="/collections/all" class="inline-block bg-brandPink text-black text-xs font-black uppercase tracking-widest px-8 py-4 rounded-full hover:bg-white transition-colors shadow-lg">
+        Shop the Collection
+      </a>
+    </div>
+  {%- endif -%}
+</div>

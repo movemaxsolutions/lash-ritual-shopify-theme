@@ -1,0 +1,110 @@
+<!-- templates/product.liquid -->
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign featured_image = current_variant.featured_image | default: product.featured_image -%}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+    
+    <!-- Left: Product Images -->
+    <div class="space-y-4">
+      <div class="border border-zinc-900 rounded-xl overflow-hidden aspect-square bg-surfaceDark">
+        {%- if featured_image != blank -%}
+          <img id="product-featured-image" src="{{ featured_image | img_url: '1024x1024' }}" alt="{{ product.title | escape }}" class="w-full h-full object-cover">
+        {%- else -%}
+          <img src="{{ 'lash_trays.png' | asset_url }}" alt="Mock product image" class="w-full h-full object-cover">
+        {%- endif -%}
+      </div>
+      
+      <!-- Thumbnails -->
+      {%- if product.images.size > 1 -%}
+        <div class="grid grid-cols-4 gap-4">
+          {%- for image in product.images -%}
+            <button onclick="document.getElementById('product-featured-image').src='{{ image.src | img_url: '1024x1024' }}'" class="border border-zinc-900 rounded-lg overflow-hidden aspect-square hover:border-brandPink transition-colors bg-surfaceDark">
+              <img src="{{ image.src | img_url: '250x250' }}" alt="{{ product.title | escape }}" class="w-full h-full object-cover">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+    
+    <!-- Right: Product Details -->
+    <div class="space-y-6">
+      <div>
+        <h1 class="font-heading text-4xl sm:text-5xl font-black uppercase tracking-tight text-white mb-2">
+          {{ product.title | default: "Elite Retentive Adhesive" }}
+        </h1>
+        <div class="flex items-center space-x-1">
+          <span class="star-rating">★★★★★</span>
+          <span class="text-xs text-zinc-500">(1,892 reviews)</span>
+        </div>
+      </div>
+
+      <div class="text-2xl font-bold text-brandPink">
+        {{ current_variant.price | default: 4500 | money }}
+      </div>
+
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        {{ product.description | default: "Formulated for speed artists, this premium lash adhesive offers a record 0.5s dry time with an exceptional 8-week bond strength. Completely carbon-black and latex free, keeping salon fumes at a bare minimum to ensure maximum client comfort." }}
+      </p>
+
+      {%- form 'product', product, class: "space-y-6" -%}
+        <input type="hidden" name="id" value="{{ current_variant.id | default: 'p2' }}">
+
+        <!-- Variant Options (Sizes / Curls) -->
+        {%- if product.has_only_default_variant == false -%}
+          <div class="space-y-4">
+            {%- for option in product.options_with_values -%}
+              <div class="space-y-2">
+                <label class="text-[10px] font-black uppercase tracking-widest text-zinc-400">{{ option.name }}</label>
+                <div class="flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wider">
+                  {%- for value in option.values -%}
+                    <label class="cursor-pointer">
+                      <input type="radio" name="options[{{ option.name }}]" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %} class="sr-only peer">
+                      <span class="py-3 px-6 bg-zinc-900 border border-zinc-800 text-zinc-400 rounded-lg block peer-checked:border-brandPink peer-checked:bg-brandPink/5 peer-checked:text-brandPink hover:border-brandPink/30 transition-all">
+                        {{ value }}
+                      </span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <!-- Quantity Selector -->
+        <div class="space-y-2">
+          <label class="text-[10px] font-black uppercase tracking-widest text-zinc-400" for="Quantity">Quantity</label>
+          <div class="flex items-center space-x-3 w-32 border border-zinc-800 bg-zinc-900 p-2.5 rounded-lg text-sm text-center">
+            <button type="button" onclick="const q = document.getElementById('Quantity'); q.value = Math.max(1, parseInt(q.value) - 1);" class="text-zinc-500 hover:text-white transition-colors text-xs font-black px-2">-</button>
+            <input type="number" id="Quantity" name="quantity" value="1" min="1" class="w-full text-center bg-transparent border-none outline-none font-bold text-white">
+            <button type="button" onclick="const q = document.getElementById('Quantity'); q.value = parseInt(q.value) + 1;" class="text-zinc-500 hover:text-white transition-colors text-xs font-black px-2">+</button>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-4">
+          <button type="submit" name="add" class="w-full bg-brandPink text-black font-heading text-lg font-bold py-4 rounded-full tracking-wider hover:bg-white transition-colors uppercase pink-glow-sm">
+            Add to bag
+          </button>
+        </div>
+      {%- endform -%}
+
+      <!-- Trust highlights -->
+      <div class="pt-6 border-t border-zinc-900 grid grid-cols-2 gap-4 text-xs uppercase tracking-widest font-bold text-zinc-500">
+        <div class="flex items-center space-x-2">
+          <span class="text-brandPink font-bold">✓</span> <span>Vegan & Cruelty Free</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="text-brandPink font-bold">✓</span> <span>Carbon-Black Base</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="text-brandPink font-bold">✓</span> <span>8-Week Retention</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="text-brandPink font-bold">✓</span> <span>0.5s Dry Speed</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

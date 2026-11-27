@@ -1,0 +1,50 @@
+<!-- templates/article.liquid -->
+<article class="article-template">
+  <!-- Article Hero -->
+  <section class="relative min-h-[50vh] bg-parallax flex items-end overflow-hidden" 
+           style="background-image: url('{% if article.image %}{{ article.image | img_url: '2048x' }}{% else %}{{ 'model_creative.png' | asset_url }}{% endif %}');">
+    <div class="absolute inset-0 hero-post-overlay"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-24 w-full">
+      <div class="max-w-3xl">
+        <span class="inline-block cat-technique text-[9px] font-black uppercase px-3 py-1 rounded-full mb-4">Technique</span>
+        <h1 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none mb-4">
+          {{ article.title | default: "HOW TO MASTER 0.5S DRY TIME ADHESIVE" }}
+        </h1>
+        <div class="flex items-center space-x-6 text-xs text-zinc-400 font-semibold uppercase tracking-widest">
+          <span>{{ article.published_at | date: "%B %d, %Y" | default: "June 5, 2026" }}</span>
+          <span class="text-zinc-700">·</span>
+          <span>4 min read</span>
+          <span class="text-zinc-700">·</span>
+          <span>By {{ article.author | default: "the Ritual Team" }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article Body -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <div class="prose prose-invert max-w-none text-zinc-300 text-sm leading-relaxed space-y-6">
+      {%- if article.content != blank -%}
+        {{ article.content }}
+      {%- else -%}
+        <p class="text-lg text-white font-medium">Your adhesive dry time is the single biggest variable in lash retention. Learn to control humidity, temperature, and application speed for a flawless 8-week bond every set.</p>
+        <p>In extension styling, we obsess over maps and curls. But retention is a molecular science. Eyelash adhesives cure through cyanoacrylate reactivity, which triggers polymerization when exposed to moisture. If your room climate is unbalanced, the chemical bond fails before your client leaves the chair.</p>
+        <h3 class="text-xl font-heading font-bold uppercase text-white pt-4">1. Under-Curing vs. Shock Curing</h3>
+        <p>When humidity drops below 45%, the adhesive dries too slowly. Lashes slide or lean, forming sticky bonds between adjacent lashes. Conversely, if humidity spikes above 68%, shock-curing occurs. The outer glue shell hardens instantly, forming a brittle, glassy crust that crumbles under physical friction. Result? Instant fallout when the client brushes them.</p>
+        <blockquote class="border-l-2 border-brandPink pl-4 italic text-zinc-400">"Never speed up application to compensate for high humidity without first cooling your room temperature."</blockquote>
+        <h3 class="text-xl font-heading font-bold uppercase text-white pt-4">2. The Temperature Multiplier</h3>
+        <p>Heat acts as a catalyst for chemical reactions. For every 5-degree rise in room temperature, glue dry speed increases by roughly 20%. Keep your salon room strictly at 68–74°F (20–23°C) to prevent fumes from compounding and to stabilize your polymer links.</p>
+      {%- endif -%}
+    </div>
+
+    <!-- Social Share Bar -->
+    <div class="mt-12 pt-6 border-t border-zinc-900 flex items-center justify-between text-xs font-bold uppercase tracking-widest text-zinc-500">
+      <span>Share this article:</span>
+      <div class="flex space-x-4">
+        <a href="https://pinterest.com/pin/create/button/?url={{ shop.url }}{{ article.url }}" class="hover:text-brandPink transition-colors">Pinterest</a>
+        <a href="https://twitter.com/intent/tweet?text={{ article.title | escape }}&url={{ shop.url }}{{ article.url }}" class="hover:text-brandPink transition-colors">Twitter</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ shop.url }}{{ article.url }}" class="hover:text-brandPink transition-colors">Facebook</a>
+      </div>
+    </div>
+  </div>
+</article>

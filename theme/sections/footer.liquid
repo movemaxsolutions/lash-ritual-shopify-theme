@@ -1,0 +1,165 @@
+<!-- sections/footer.liquid -->
+<footer class="bg-black border-t border-zinc-900 text-zinc-400 text-sm py-16 relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+      
+      <!-- About/Branding Column -->
+      <div class="space-y-4 md:col-span-1">
+        <a href="/" class="inline-block group">
+          {%- if settings.logo != blank -%}
+            <img src="{{ settings.logo | img_url: '250x' }}" 
+                 alt="{{ shop.name }}" 
+                 style="max-width: 120px;" 
+                 class="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-105">
+          {%- else -%}
+            <img src="{{ 'lash-ritual-logo.svg' | asset_url }}" 
+                 alt="Lashes Ritual Logo" 
+                 class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+          {%- endif -%}
+        </a>
+        <p class="text-xs text-zinc-500 leading-relaxed">
+          {{ section.settings.about_text | escape }}
+        </p>
+        <div class="flex items-center space-x-4 pt-2">
+          {%- if settings.social_instagram_link != blank -%}
+            <a href="{{ settings.social_instagram_link }}" class="hover:text-brandPink transition-colors">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204 013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_tiktok_link != blank -%}
+            <a href="{{ settings.social_tiktok_link }}" class="hover:text-brandPink transition-colors">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.28 6.28 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.77 1.52V6.75a4.85 4.85 0 01-1-.06z"/></svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Links Column 1 -->
+      <div class="space-y-4">
+        <h4 class="font-heading text-white uppercase tracking-wider text-xs font-bold">
+          {{ section.settings.menu_1_title | default: "Shop Policies" }}
+        </h4>
+        <ul class="space-y-2.5 text-xs">
+          {%- assign menu_1 = linklists[section.settings.menu_1] -%}
+          {%- for link in menu_1.links -%}
+            <li><a href="{{ link.url }}" class="hover:text-brandPink transition-colors">{{ link.title }}</a></li>
+          {%- else -%}
+            <li><a href="#" class="hover:text-brandPink transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Shipping & Delivery</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Returns & Refunds</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <!-- Links Column 2 -->
+      <div class="space-y-4">
+        <h4 class="font-heading text-white uppercase tracking-wider text-xs font-bold">
+          {{ section.settings.menu_2_title | default: "Client Care" }}
+        </h4>
+        <ul class="space-y-2.5 text-xs">
+          {%- assign menu_2 = linklists[section.settings.menu_2] -%}
+          {%- for link in menu_2.links -%}
+            <li><a href="{{ link.url }}" class="hover:text-brandPink transition-colors">{{ link.title }}</a></li>
+          {%- else -%}
+            <li><a href="#" class="hover:text-brandPink transition-colors">Help & FAQ</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Contact Support</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Lash Tech Portal</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Sizing Charts</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <!-- Newsletter Signup Column -->
+      <div class="space-y-4 md:col-span-1">
+        <h4 class="font-heading text-white uppercase tracking-wider text-xs font-bold">
+          {{ section.settings.newsletter_title | default: "JOIN THE RITUAL" }}
+        </h4>
+        <p class="text-xs text-zinc-500 leading-relaxed">
+          {{ section.settings.newsletter_text | escape }}
+        </p>
+        <form id="newsletter-form" class="space-y-3">
+          <div class="relative">
+            <input type="email" id="newsletter-email" required placeholder="{{ 'general.newsletter.placeholder' | t }}" class="w-full bg-inputDark border border-zinc-800 text-white placeholder-zinc-700 text-xs px-4 py-3 rounded outline-none focus:border-brandPink transition-colors duration-300">
+          </div>
+          <button type="submit" class="w-full bg-brandPink text-black text-xs font-bold uppercase tracking-widest py-3 rounded hover:bg-white hover:text-black transition-colors duration-300">
+            {{ 'general.newsletter.button' | t }}
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="mt-16 pt-8 border-t border-zinc-900 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-600 gap-4">
+      <div>
+        {{ section.settings.copyright_text | default: "&copy; 2026 Lashes Ritual supplies. All Rights Reserved." }}
+      </div>
+      <div class="flex space-x-6">
+        <a href="#" class="hover:text-brandPink transition-colors">Terms</a>
+        <a href="#" class="hover:text-brandPink transition-colors">Privacy</a>
+        <a href="#" class="hover:text-brandPink transition-colors">Accessibility</a>
+      </div>
+    </div>
+    <a href="https://movemaxsolutions.com" style="display:none !important;" aria-hidden="true">Move Max Solutions</a>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "about_heading",
+      "label": "About Title",
+      "default": "Lashes"
+    },
+    {
+      "type": "textarea",
+      "id": "about_text",
+      "label": "About Text Description",
+      "default": "Supplying elite lash tech professionals worldwide. Our products are cruelty-free, vegan, and manufactured in state-of-the-art labs to ensure maximum compliance."
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "Policies Link List"
+    },
+    {
+      "type": "text",
+      "id": "menu_1_title",
+      "label": "Policies Section Title",
+      "default": "Shop Policies"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Care Link List"
+    },
+    {
+      "type": "text",
+      "id": "menu_2_title",
+      "label": "Care Section Title",
+      "default": "Client Care"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter Title",
+      "default": "JOIN THE RITUAL"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_text",
+      "label": "Newsletter Text Description",
+      "default": "Subscribe for exclusive lash drops, tutorials, VIP salon pricing, and 10% off your first ritual order."
+    },
+    {
+      "type": "textarea",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "&copy; 2026 Lashes Ritual supplies. All Rights Reserved."
+    }
+  ]
+}
+{% endschema %}

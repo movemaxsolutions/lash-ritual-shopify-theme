@@ -1,0 +1,166 @@
+<!-- sections/testimonials.liquid -->
+<section class="bg-zinc-950 py-20 border-t border-zinc-900 reveal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="flex flex-col items-center text-center mb-12">
+      <h2 class="font-heading text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">
+        {{ section.settings.heading | escape }}
+      </h2>
+      <div class="flex items-center space-x-1 mt-3">
+        <span class="text-brandPink text-lg">★</span>
+        <span class="text-brandPink text-lg">★</span>
+        <span class="text-brandPink text-lg">★</span>
+        <span class="text-brandPink text-lg">★</span>
+        <span class="text-brandPink text-lg">★</span>
+        <span class="text-white text-xs font-bold uppercase tracking-widest ml-2">
+          {{ section.settings.rating_label | escape }}
+        </span>
+      </div>
+    </div>
+
+    <div id="reviews-carousel" class="flex overflow-x-auto space-x-6 pb-6 no-scrollbar snap-x snap-mandatory scroll-smooth">
+      {%- for block in section.blocks -%}
+        <div class="flex-shrink-0 w-80 sm:w-96 bg-surfaceDark border border-zinc-900 p-8 rounded-xl snap-start space-y-4" {{ block.shopify_attributes }}>
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-black text-white">
+              {{ block.settings.author | escape }}
+              {%- if block.settings.badge != blank -%}
+                <span class="text-[9px] text-brandPink font-bold uppercase ml-2 border border-brandPink/30 px-1 py-0.5 rounded">
+                  {{ block.settings.badge | escape }}
+                </span>
+              {%- endif -%}
+            </h4>
+            <span class="text-xs text-brandPink">{{ block.settings.rating }}</span>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            "{{ block.settings.review | escape }}"
+          </p>
+          <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">
+            {{ block.settings.date_added | escape }}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- Carousel navigation indicators -->
+    <div class="flex justify-center space-x-2 mt-4">
+      <button onclick="slideCarousel(-1)" class="p-2 text-zinc-600 hover:text-white transition-colors" aria-label="Previous reviews">
+        ←
+      </button>
+      <button onclick="slideCarousel(1)" class="p-2 text-zinc-600 hover:text-white transition-colors" aria-label="Next reviews">
+        →
+      </button>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "APPROVED BY MASTER ARTISTS"
+    },
+    {
+      "type": "text",
+      "id": "rating_label",
+      "label": "Rating Label",
+      "default": "4.9 / 5.0 (15,000+ Reviews)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name",
+          "default": "Alexis M."
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Author Badge",
+          "default": "Verified Tech"
+        },
+        {
+          "type": "select",
+          "id": "rating",
+          "label": "Rating (Stars)",
+          "options": [
+            { "value": "★★★★★", "label": "5 Stars" },
+            { "value": "★★★★☆", "label": "4 Stars" },
+            { "value": "★★★☆☆", "label": "3 Stars" }
+          ],
+          "default": "★★★★★"
+        },
+        {
+          "type": "textarea",
+          "id": "review",
+          "label": "Review Text",
+          "default": "Honestly obsessed. The lash density in the Ritual Silk trays is incredible. There's no plastic shine, which is so hard to find nowadays. Retention has been hitting 7-8 weeks consistently!"
+        },
+        {
+          "type": "text",
+          "id": "date_added",
+          "label": "Date / Relative Time",
+          "default": "2 hours ago"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials Carousel",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "author": "Alexis M.",
+            "badge": "Verified Tech",
+            "rating": "★★★★★",
+            "review": "Honestly obsessed. The lash density in the Ritual Silk trays is incredible. There's no plastic shine, which is so hard to find nowadays. Retention has been hitting 7-8 weeks consistently!",
+            "date_added": "2 hours ago"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author": "Bianca D.",
+            "badge": "Verified Tech",
+            "rating": "★★★★★",
+            "review": "Elite Adhesive is wild. My glue drying time has split in half and my stickies are virtually gone. It holds up perfectly in high humidity too. A literal game-changer for my salon schedules.",
+            "date_added": "1 day ago"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author": "Chloe K.",
+            "badge": "Verified Tech",
+            "rating": "★★★★★",
+            "review": "The precision on these tweezers is outstanding. I specialize in Russian Volume, and these boots hold the thinnest fans effortlessly without twisting them. The quality is chef's kiss.",
+            "date_added": "3 days ago"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author": "Sasha G.",
+            "badge": "Verified Tech",
+            "rating": "★★★★★",
+            "review": "I love the Cleanse foaming shampoo. Smells divine and leaves the lashes totally squeaky clean without drying. Ideal for pre-treatment prep or retailing as client lash aftercare.",
+            "date_added": "1 week ago"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

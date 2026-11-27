@@ -1,0 +1,23 @@
+{
+  "general": {
+    "search": {
+      "placeholder": "Type here...",
+      "title": "Search Our Collection",
+      "close": "Press Esc to close",
+      "submit": "Submit"
+    },
+    "cart": {
+      "title": "Your Ritual Bag",
+      "empty": "Your bag is empty.",
+      "checkout": "Proceed to Checkout",
+      "subtotal": "Subtotal",
+      "shipping_at_checkout": "Shipping, taxes, and discounts calculated at checkout.",
+      "continue_shopping": "Begin your ritual"
+    },
+    "newsletter": {
+      "placeholder": "Enter your email",
+      "button": "Subscribe",
+      "success": "Welcome to the Ritual!"
+    }
+  }
+}

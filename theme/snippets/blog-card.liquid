@@ -1,0 +1,57 @@
+<!-- snippets/blog-card.liquid -->
+{% comment %}
+  Renders a blog card.
+  Accepts:
+  - article: {Article} Shopify article object (optional)
+  - mock_title: {String} Mock title
+  - mock_excerpt: {String} Mock excerpt
+  - mock_img: {String} Mock image filename from assets
+  - mock_date: {String} Mock date
+  - mock_read_time: {String} Mock read time
+  - mock_category: {String} Mock category label (e.g. "Technique")
+  - mock_cat_class: {String} Category styling class (e.g. "cat-technique")
+{% endcomment %}
+
+{%- if article != blank -%}
+  {%- assign title = article.title -%}
+  {%- assign url = article.url -%}
+  {%- assign date = article.published_at | date: "%B %d, %Y" -%}
+  {%- assign excerpt = article.excerpt_or_content | strip_html | truncatewords: 25 -%}
+  {%- assign author = article.author -%}
+  {%- assign img_url = article.image | img_url: '600x400' -%}
+  {%- assign category = "Education" -%}
+  {%- assign cat_class = "cat-education" -%}
+{%- else -%}
+  {%- assign title = mock_title -%}
+  {%- assign url = "#" -%}
+  {%- assign date = mock_date -%}
+  {%- assign excerpt = mock_excerpt -%}
+  {%- assign author = "Ritual Team" -%}
+  {%- assign img_url = mock_img | asset_url -%}
+  {%- assign category = mock_category -%}
+  {%- assign cat_class = mock_cat_class -%}
+{%- endif -%}
+
+<article class="group bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden hover:border-brandPink/30 transition-all duration-300 flex flex-col">
+  <div class="relative overflow-hidden aspect-[16/9]">
+    <img src="{{ img_url }}" alt="{{ title | escape }}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+    <span class="absolute top-3 left-3 {{ cat_class }} text-black text-[9px] font-black uppercase px-2.5 py-1 rounded-full">
+      {{ category }}
+    </span>
+  </div>
+  <div class="p-6 flex flex-col flex-grow space-y-3">
+    <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">
+      {{ date }} &nbsp;&middot;&nbsp; {% if article != blank %}5 min read{% else %}{{ mock_read_time }}{% endif %}
+    </div>
+    <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white group-hover:text-brandPink transition-colors leading-tight">
+      <a href="{{ url }}">{{ title }}</a>
+    </h3>
+    <p class="text-xs text-zinc-400 leading-relaxed flex-grow">
+      {{ excerpt }}
+    </p>
+    <a href="{{ url }}" class="inline-flex items-center space-x-2 text-brandPink text-xs font-black uppercase tracking-widest hover:text-white transition-colors mt-2">
+      <span>Read Article</span><span>→</span>
+    </a>
+  </div>
+</article>

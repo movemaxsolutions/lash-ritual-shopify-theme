@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Lashes Ritual — Elite Lash Supplies</title>
+  <meta name="description" content="Get in touch with the Lashes Ritual team. Whether it's a wholesale enquiry, a product question, or salon support — we're here for you.">
+  <meta property="og:title" content="Contact | Lashes Ritual">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brandPink: '#F98C9B', surfaceDark: '#111111', inputDark: '#1a1a1a' },
+          fontFamily: {
+            heading: ['Oswald', 'Impact', 'sans-serif'],
+            accent: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Inter', 'Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    .elegant-cursive { font-family: 'Playfair Display', serif; font-style: italic; }
+    .transition-all-300 { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .pink-glow-sm { box-shadow: 0 0 10px rgba(249,140,155,0.25); }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .glass-panel-pink { background: rgba(249,140,155,0.03); backdrop-filter: blur(16px); border: 1px solid rgba(249,140,155,0.1); }
+    .bg-parallax { background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
+    @supports (-webkit-touch-callout: none) { .bg-parallax { background-attachment: scroll; } }
+
+    /* Form input styling */
+    .form-input {
+      width: 100%;
+      background: #111;
+      border: 1px solid #27272a;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 14px 16px;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .form-input:focus {
+      border-color: #F98C9B;
+      box-shadow: 0 0 0 3px rgba(249,140,155,0.1);
+    }
+    .form-input::placeholder { color: #3f3f46; }
+
+    /* Desktop cursor */
+    @media (min-width:1024px) {
+      body { cursor: none; }
+      a, button, input, textarea, select, [onclick] { cursor: none; }
+      .custom-cursor { width:8px; height:8px; background:#F98C9B; border-radius:50%; position:fixed; transform:translate(-50%,-50%); pointer-events:none; z-index:9999; transition:width .1s,height .1s; }
+      .custom-cursor-follower { width:36px; height:36px; border:1.5px solid rgba(249,140,155,0.4); border-radius:50%; position:fixed; transform:translate(-50%,-50%); pointer-events:none; z-index:9998; transition:transform .12s cubic-bezier(0.25,1,0.5,1),border-color .3s; }
+    }
+
+    /* Contact card hover */
+    .contact-card { transition: transform 0.3s cubic-bezier(0.25,1,0.5,1), border-color 0.3s; }
+    .contact-card:hover { transform: translateY(-5px); border-color: rgba(249,140,155,0.3); }
+
+    /* Submit success state */
+    .form-success { animation: fadeInUp 0.5s ease-out; }
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  </style>
+</head>
+<body class="bg-black text-white font-body min-h-screen flex flex-col overflow-x-hidden">
+
+  <div class="custom-cursor hidden lg:block" id="cursor"></div>
+  <div class="custom-cursor-follower hidden lg:block" id="cursor-follower"></div>
+
+  <!-- Announcement Bar -->
+  <div class="bg-brandPink text-black text-center py-2.5 px-4 text-xs tracking-[0.25em] font-black uppercase select-none">
+    FREE SHIPPING ON ALL ORDERS OVER $50 // 10% OFF FOR SALONS
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-zinc-900/60 transition-all-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center space-x-8">
+        <button id="mobile-menu-btn" class="md:hidden text-white hover:text-brandPink focus:outline-none" aria-label="Open menu">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+        <div class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-widest font-bold">
+          <a href="index.html#featured-products" class="hover:text-brandPink transition-all-300 relative group py-2">Shop All<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span></a>
+          <a href="index.html#featured-products" class="hover:text-brandPink transition-all-300 relative group py-2">Lash Trays<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span></a>
+          <a href="index.html#quiz-section" class="text-brandPink hover:text-white transition-all-300 py-2 font-black">Lash Quiz</a>
+          <a href="blog.html" class="hover:text-brandPink transition-all-300 relative group py-2">Blog<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span></a>
+          <a href="contact.html" class="text-brandPink border-b border-brandPink py-2 font-black">Contact</a>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="index.html" class="inline-block group">
+          <p class="font-heading text-2xl sm:text-4xl tracking-tighter uppercase font-black">
+            <span class="text-white group-hover:text-zinc-300 transition-colors duration-300">Lashes</span>
+            <span class="text-brandPink font-accent elegant-cursive text-3xl sm:text-5xl tracking-normal normal-case ml-1 relative">
+              Ritual
+              <span class="absolute -top-1 -right-2 text-[8px] tracking-normal font-sans font-bold text-white uppercase border border-white px-1 py-0 rounded">PRO</span>
+            </span>
+          </p>
+        </a>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <a href="index.html#featured-products" class="hidden md:inline-flex items-center bg-brandPink text-black text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full hover:bg-white transition-colors">
+          Shop Now
+        </a>
+        <a href="index.html" class="text-zinc-400 hover:text-brandPink text-xs uppercase tracking-widest font-semibold transition-colors">
+          ← Store
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="fixed top-0 left-0 w-80 h-full bg-zinc-950 p-6 flex flex-col transform -translate-x-full transition-transform duration-300 ease-out shadow-2xl border-r border-zinc-900">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="font-heading text-xl uppercase font-bold">Lashes <span class="text-brandPink font-accent elegant-cursive text-2xl normal-case">Ritual</span></h2>
+        <button id="close-mobile-menu" class="text-zinc-400 hover:text-white">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="flex flex-col space-y-6 text-sm uppercase tracking-widest font-bold">
+        <a href="index.html" class="hover:text-brandPink transition-colors">Home</a>
+        <a href="index.html#featured-products" class="hover:text-brandPink transition-colors">Shop All</a>
+        <a href="index.html#quiz-section" class="text-brandPink">Lash Quiz</a>
+        <a href="blog.html" class="hover:text-brandPink transition-colors">Blog</a>
+        <a href="contact.html" class="text-brandPink border-b border-brandPink pb-1 inline-block">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONTACT HERO ===== -->
+  <section class="relative bg-parallax min-h-[42vh] flex items-center overflow-hidden" style="background-image: url('images/lash_hero_bg.png');">
+    <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/50"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <span class="text-brandPink font-accent elegant-cursive text-xl block mb-3">We're Here for You</span>
+      <h1 class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tight text-white leading-none mb-4">
+        GET IN <span class="text-brandPink">TOUCH</span>
+      </h1>
+      <p class="text-zinc-300 text-sm max-w-md leading-relaxed">
+        Wholesale enquiries, product questions, order support, or just want to say hello — our team responds within 24 hours.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT INFO CARDS ===== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 reveal">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+      <div class="contact-card bg-zinc-950 border border-zinc-900 rounded-2xl p-8 text-center space-y-4">
+        <div class="h-14 w-14 mx-auto rounded-full bg-brandPink/5 border border-brandPink/20 flex items-center justify-center text-brandPink">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="font-heading text-lg uppercase font-black tracking-wide text-white">Email Us</h3>
+        <p class="text-xs text-zinc-500 leading-relaxed">For all enquiries including wholesale, orders, and media.</p>
+        <a href="mailto:hello@lashesritual.com" class="text-brandPink text-xs font-bold hover:text-white transition-colors">hello@lashesritual.com</a>
+      </div>
+
+      <div class="contact-card bg-zinc-950 border border-zinc-900 rounded-2xl p-8 text-center space-y-4">
+        <div class="h-14 w-14 mx-auto rounded-full bg-brandPink/5 border border-brandPink/20 flex items-center justify-center text-brandPink">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 3H3a1 1 0 00-1 1v14a1 1 0 001 1h4l3 3 3-3h7a1 1 0 001-1V4a1 1 0 00-1-1z"/></svg>
+        </div>
+        <h3 class="font-heading text-lg uppercase font-black tracking-wide text-white">Live Chat</h3>
+        <p class="text-xs text-zinc-500 leading-relaxed">Chat with our team in real-time. Available Mon–Fri 9am–6pm GMT.</p>
+        <button onclick="alert('Live chat coming soon!')" class="text-brandPink text-xs font-bold hover:text-white transition-colors">Start a Chat →</button>
+      </div>
+
+      <div class="contact-card bg-zinc-950 border border-zinc-900 rounded-2xl p-8 text-center space-y-4">
+        <div class="h-14 w-14 mx-auto rounded-full bg-brandPink/5 border border-brandPink/20 flex items-center justify-center text-brandPink">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <h3 class="font-heading text-lg uppercase font-black tracking-wide text-white">Wholesale</h3>
+        <p class="text-xs text-zinc-500 leading-relaxed">Salon owners and academies — ask about our bulk discount program.</p>
+        <a href="mailto:wholesale@lashesritual.com" class="text-brandPink text-xs font-bold hover:text-white transition-colors">wholesale@lashesritual.com</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CONTACT FORM + SIDEBAR ===== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 reveal">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+      <!-- Form -->
+      <div class="lg:col-span-7">
+        <div class="bg-zinc-950 border border-zinc-900 rounded-2xl p-8 md:p-10">
+          <h2 class="font-heading text-3xl font-black uppercase tracking-tight text-white mb-2">SEND A MESSAGE</h2>
+          <p class="text-zinc-500 text-xs mb-8 leading-relaxed">Fill in the details below and we'll get back to you within 24 hours. For urgent orders, please email directly.</p>
+
+          <form id="contact-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-2">
+                <label class="text-[10px] font-black uppercase tracking-widest text-zinc-400">First Name *</label>
+                <input type="text" required placeholder="e.g. Alexis" class="form-input">
+              </div>
+              <div class="space-y-2">
+                <label class="text-[10px] font-black uppercase tracking-widest text-zinc-400">Last Name *</label>
+                <input type="text" required placeholder="e.g. Martinez" class="form-input">
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-[10px] font-black uppercase tracking-widest text-zinc-400">Email Address *</label>
+              <input type="email" required placeholder="you@example.com" class="form-input">
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-[10px] font-black uppercase tracking-widest text-zinc-400">Subject *</label>
+              <select required class="form-input">
+                <option value="" disabled selected style="color:#3f3f46">Select a topic...</option>
+                <option>Order Issue</option>
+                <option>Product Question</option>
+                <option>Wholesale / Bulk Pricing</option>
+                <option>Returns &amp; Exchanges</option>
+                <option>Media &amp; Press</option>
+                <option>General Enquiry</option>
+              </select>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-[10px] font-black uppercase tracking-widest text-zinc-400">Order Number (optional)</label>
+              <input type="text" placeholder="e.g. LR-20260001" class="form-input">
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-[10px] font-black uppercase tracking-widest text-zinc-400">Your Message *</label>
+              <textarea required rows="5" placeholder="Tell us how we can help..." class="form-input" style="resize:vertical;"></textarea>
+            </div>
+
+            <div class="flex items-start space-x-3">
+              <input type="checkbox" id="consent" required class="mt-1 accent-brandPink">
+              <label for="consent" class="text-[10px] text-zinc-500 leading-relaxed">
+                I agree to the <a href="#" class="text-brandPink hover:underline">Privacy Policy</a>. My data will only be used to respond to this enquiry.
+              </label>
+            </div>
+
+            <button type="submit" id="submit-btn" class="w-full bg-brandPink text-black text-xs font-black uppercase tracking-widest py-4 rounded-xl hover:bg-white transition-colors pink-glow-sm active:scale-95">
+              Send Message →
+            </button>
+          </form>
+
+          <!-- Success State (hidden) -->
+          <div id="form-success" class="hidden text-center py-12 space-y-4 form-success">
+            <div class="h-16 w-16 mx-auto rounded-full bg-brandPink/10 border border-brandPink/30 flex items-center justify-center text-brandPink text-2xl">✓</div>
+            <h3 class="font-heading text-2xl font-black uppercase text-white">Message Received!</h3>
+            <p class="text-zinc-400 text-sm">We'll get back to you within 24 hours. Thank you for reaching out to the Ritual team.</p>
+            <a href="index.html" class="inline-block mt-4 text-brandPink text-xs font-black uppercase tracking-widest hover:text-white transition-colors">← Back to Store</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="lg:col-span-5 space-y-8">
+
+        <!-- Response times -->
+        <div class="bg-zinc-950 border border-zinc-900 rounded-2xl p-7 space-y-5">
+          <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white">RESPONSE TIMES</h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs border-b border-zinc-900 pb-4">
+              <span class="text-zinc-400 font-semibold uppercase tracking-wider">Email Support</span>
+              <span class="text-brandPink font-black">Within 24hrs</span>
+            </div>
+            <div class="flex items-center justify-between text-xs border-b border-zinc-900 pb-4">
+              <span class="text-zinc-400 font-semibold uppercase tracking-wider">Live Chat</span>
+              <span class="text-white font-black">Mon–Fri 9–6 GMT</span>
+            </div>
+            <div class="flex items-center justify-between text-xs border-b border-zinc-900 pb-4">
+              <span class="text-zinc-400 font-semibold uppercase tracking-wider">Wholesale Enquiries</span>
+              <span class="text-brandPink font-black">48–72hrs</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-zinc-400 font-semibold uppercase tracking-wider">Order Dispatch</span>
+              <span class="text-green-400 font-black">Same Day*</span>
+            </div>
+          </div>
+          <p class="text-[10px] text-zinc-600">*Orders placed before 2pm GMT on business days.</p>
+        </div>
+
+        <!-- FAQ quick links -->
+        <div class="bg-zinc-950 border border-zinc-900 rounded-2xl p-7 space-y-5">
+          <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white">QUICK ANSWERS</h3>
+          <p class="text-xs text-zinc-500 leading-relaxed">Many questions are answered in our FAQ section. Check there first — you might get an instant answer.</p>
+          <div class="space-y-3">
+            <a href="index.html#faq" class="flex items-center justify-between text-xs font-semibold text-zinc-300 hover:text-brandPink transition-colors group">
+              <span>How long does adhesive last?</span>
+              <span class="text-zinc-700 group-hover:text-brandPink transition-colors">→</span>
+            </a>
+            <a href="index.html#faq" class="flex items-center justify-between text-xs font-semibold text-zinc-300 hover:text-brandPink transition-colors group border-t border-zinc-900 pt-3">
+              <span>Do you offer salon wholesale pricing?</span>
+              <span class="text-zinc-700 group-hover:text-brandPink transition-colors">→</span>
+            </a>
+            <a href="index.html#faq" class="flex items-center justify-between text-xs font-semibold text-zinc-300 hover:text-brandPink transition-colors group border-t border-zinc-900 pt-3">
+              <span>How do I track my order?</span>
+              <span class="text-zinc-700 group-hover:text-brandPink transition-colors">→</span>
+            </a>
+            <a href="index.html#faq" class="flex items-center justify-between text-xs font-semibold text-zinc-300 hover:text-brandPink transition-colors group border-t border-zinc-900 pt-3">
+              <span>Are products cruelty-free?</span>
+              <span class="text-zinc-700 group-hover:text-brandPink transition-colors">→</span>
+            </a>
+          </div>
+          <a href="index.html#faq" class="inline-flex items-center text-brandPink text-xs font-black uppercase tracking-widest hover:text-white transition-colors">
+            <span>View Full FAQ</span><span class="ml-1">→</span>
+          </a>
+        </div>
+
+        <!-- Social links -->
+        <div class="bg-zinc-950 border border-zinc-900 rounded-2xl p-7 space-y-5">
+          <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white">FOLLOW US</h3>
+          <p class="text-xs text-zinc-500 leading-relaxed">Tag us in your sets for a chance to be featured on our page.</p>
+          <div class="flex items-center space-x-4">
+            <a href="#" class="h-10 w-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-brandPink hover:border-brandPink/30 transition-all">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#" class="h-10 w-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-brandPink hover:border-brandPink/30 transition-all">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.28 6.28 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.77 1.52V6.75a4.85 4.85 0 01-1-.06z"/></svg>
+            </a>
+            <a href="#" class="h-10 w-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-brandPink hover:border-brandPink/30 transition-all">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+          </div>
+          <p class="text-[10px] text-zinc-600 uppercase tracking-widest">@lashesritual · #LashesRitual</p>
+        </div>
+
+      </aside>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-zinc-900 text-zinc-400 text-sm py-16 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="space-y-4 md:col-span-2">
+          <h3 class="font-heading text-lg text-white uppercase font-bold tracking-wider">Lashes <span class="text-brandPink font-accent elegant-cursive text-xl tracking-normal normal-case">Ritual</span></h3>
+          <p class="text-xs text-zinc-500 leading-relaxed max-w-sm">Elite professional lash supplies engineered for master technicians and discerning beauty artists worldwide.</p>
+        </div>
+        <div class="space-y-4">
+          <h4 class="font-heading text-white uppercase tracking-wider text-xs font-bold">Navigate</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="index.html" class="hover:text-brandPink transition-colors">Home</a></li>
+            <li><a href="index.html#featured-products" class="hover:text-brandPink transition-colors">Shop All</a></li>
+            <li><a href="blog.html" class="hover:text-brandPink transition-colors">Blog</a></li>
+            <li><a href="contact.html" class="hover:text-brandPink transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h4 class="font-heading text-white uppercase tracking-wider text-xs font-bold">Policies</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#" class="hover:text-brandPink transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Shipping &amp; Delivery</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Returns &amp; Refunds</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-12 pt-8 border-t border-zinc-900 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-600 gap-4">
+        <div>&copy; 2026 Lashes Ritual. All Rights Reserved.</div>
+        <div class="flex space-x-6">
+          <a href="#" class="hover:text-brandPink transition-colors">Terms</a>
+          <a href="#" class="hover:text-brandPink transition-colors">Privacy</a>
+          <a href="#" class="hover:text-brandPink transition-colors">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const closeMobileMenu = document.getElementById('close-mobile-menu');
+    const mobileMenuPanel = mobileMenu.querySelector('div');
+    mobileMenuBtn.addEventListener('click', () => { mobileMenu.classList.remove('opacity-0','pointer-events-none'); mobileMenuPanel.classList.remove('-translate-x-full'); });
+    closeMobileMenu.addEventListener('click', () => { mobileMenu.classList.add('opacity-0','pointer-events-none'); mobileMenuPanel.classList.add('-translate-x-full'); });
+    mobileMenu.addEventListener('click', e => { if(e.target === mobileMenu) { mobileMenu.classList.add('opacity-0','pointer-events-none'); mobileMenuPanel.classList.add('-translate-x-full'); }});
+
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursor-follower');
+    if (cursor && follower) {
+      document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+        follower.style.left = e.clientX + 'px'; follower.style.top = e.clientY + 'px';
+      });
+    }
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    function checkReveal() { reveals.forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add('active'); }); }
+    window.addEventListener('scroll', checkReveal, { passive: true });
+    checkReveal();
+
+    // Form submission
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+      contactForm.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

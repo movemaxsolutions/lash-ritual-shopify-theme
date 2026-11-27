@@ -1,0 +1,110 @@
+<header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-zinc-900/60 transition-all-300">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between relative">
+    
+    <!-- Left: Mobile Hamburger & Desktop Links -->
+    <div class="flex items-center space-x-6">
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden text-white hover:text-brandPink focus:outline-none transition-all-300" aria-label="Open mobile menu">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+      </button>
+
+      <!-- Desktop Links -->
+      <div class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-widest font-bold">
+        {%- assign main_menu = linklists[section.settings.menu] -%}
+        {%- for link in main_menu.links -%}
+          <a href="{{ link.url }}" class="hover:text-brandPink transition-all-300 relative group py-2 {% if link.active %}text-brandPink{% endif %}">
+            {{ link.title }}
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+        {%- else -%}
+          <a href="/collections/all" class="hover:text-brandPink transition-all-300 relative group py-2">
+            Shop All
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+          <a href="/collections/all" class="hover:text-brandPink transition-all-300 relative group py-2">
+            Lash Trays
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+          <a href="/collections/all" class="hover:text-brandPink transition-all-300 relative group py-2">
+            Adhesives
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+          <a href="/collections/all" class="hover:text-brandPink transition-all-300 relative group py-2">
+            Tweezers
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+          <a href="#quiz-section" class="text-brandPink hover:text-white transition-all-300 relative group py-2 flex items-center space-x-1 font-black">
+            <span>Lash Quiz</span>
+          </a>
+          <a href="/blogs/news" class="hover:text-brandPink transition-all-300 relative group py-2">
+            Blog
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+          <a href="/pages/contact" class="hover:text-brandPink transition-all-300 relative group py-2">
+            Contact
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <!-- Center: Brand Logo -->
+    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-center">
+      <a href="/" class="inline-block group py-1">
+        {%- if settings.logo != blank -%}
+          <img src="{{ settings.logo | img_url: '400x' }}" 
+               alt="{{ shop.name }}" 
+               style="max-width: {{ settings.logo_width }}px;" 
+               class="w-full h-auto object-contain mx-auto transition-transform duration-300 group-hover:scale-105">
+        {%- else -%}
+          <img src="{{ 'lash-ritual-logo.svg' | asset_url }}" 
+               alt="Lashes Ritual Logo" 
+               class="h-16 sm:h-22 w-auto object-contain mx-auto transition-transform duration-300 group-hover:scale-105">
+        {%- endif -%}
+      </a>
+    </div>
+
+    <!-- Right: Utility Icons -->
+    <div class="flex items-center space-x-5 text-white">
+      <!-- Search Icon -->
+      <button id="search-btn" class="hover:text-brandPink transition-all-300 p-2" aria-label="Open search">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </button>
+
+      <!-- Account Icon -->
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="/account" class="hover:text-brandPink transition-all-300 p-2 hidden sm:inline-block" aria-label="Go to account">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </a>
+      {%- endif -%}
+
+      <!-- Cart Icon with dynamic badge -->
+      <button id="cart-btn" class="hover:text-brandPink transition-all-300 p-2 relative" aria-label="Open cart">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span id="cart-badge" class="absolute -top-1 -right-1 bg-brandPink text-black text-[9px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center scale-0 transition-transform duration-300">0</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,99 @@
+<!-- sections/blog-preview.liquid -->
+<section id="blog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-zinc-900 reveal">
+  <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+    <div>
+      {%- if section.settings.accent != blank -%}
+        <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">{{ section.settings.accent | escape }}</span>
+      {%- endif -%}
+      <h2 class="font-heading text-4xl sm:text-5xl font-black uppercase tracking-tight text-white">{{ section.settings.heading | escape }}</h2>
+    </div>
+    {%- if section.settings.link_text != blank -%}
+      <a href="{{ section.settings.blog.url | default: '/blogs/news' }}" class="text-xs uppercase tracking-[0.2em] font-bold text-brandPink hover:text-white transition-colors mt-4 md:mt-0 flex items-center space-x-1">
+        <span>{{ section.settings.link_text | escape }}</span><span>→</span>
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    {%- assign has_posts = false -%}
+    {%- assign blog = blogs[section.settings.blog] -%}
+    
+    {%- if blog != blank and blog.articles_count > 0 -%}
+      {%- for article in blog.articles limit: 3 -%}
+        {%- assign has_posts = true -%}
+        {% render 'blog-card', article: article %}
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- if has_posts == false -%}
+      <!-- Mock Post 1 -->
+      {% render 'blog-card',
+         mock_title: "HOW TO MASTER 0.5S DRY TIME ADHESIVE",
+         mock_excerpt: "Your adhesive dry time is the single biggest variable in lash retention. Learn to control humidity, temperature, and application speed for a flawless 8-week bond every set.",
+         mock_img: "lash_adhesive.png",
+         mock_date: "June 5, 2026",
+         mock_read_time: "4 min read",
+         mock_category: "Technique",
+         mock_cat_class: "cat-technique"
+      %}
+
+      <!-- Mock Post 2 -->
+      {% render 'blog-card',
+         mock_title: "THE COMPLETE LASH MAPPING GUIDE FOR VOLUME SETS",
+         mock_excerpt: "Eye shape analysis is the difference between a good set and a set that goes viral. This step-by-step guide covers lash mapping for almond, round, hooded, and monolid eye shapes.",
+         mock_img: "model_close_up.png",
+         mock_date: "May 28, 2026",
+         mock_read_time: "6 min read",
+         mock_category: "Education",
+         mock_cat_class: "cat-education"
+      %}
+
+      <!-- Mock Post 3 -->
+      {% render 'blog-card',
+         mock_title: "5 TWEEZER MISTAKES KILLING YOUR LASH RETENTION",
+         mock_excerpt: "From incorrect tension to wrong boot angles — your tweezers could be the silent killer of your fan quality. We break down the 5 most common tweezer errors and how to fix them today.",
+         mock_img: "lash_tweezers.png",
+         mock_date: "May 14, 2026",
+         mock_read_time: "5 min read",
+         mock_category: "Pro Tips",
+         mock_cat_class: "cat-pro-tips"
+      %}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog Preview",
+  "settings": [
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Accent Title",
+      "default": "The Lash Edit"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "FROM THE BLOG"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link Text",
+      "default": "Read All Articles"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Preview Grid"
+    }
+  ]
+}
+{% endschema %}

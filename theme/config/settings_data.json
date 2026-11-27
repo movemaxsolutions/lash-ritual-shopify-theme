@@ -1,0 +1,20 @@
+{
+  "current": {
+    "color_brand_pink": "#F98C9B",
+    "color_bg_black": "#000000",
+    "color_surface_dark": "#111111",
+    "color_text_white": "#FFFFFF",
+    "social_instagram_link": "https://instagram.com/lashesritual",
+    "social_tiktok_link": "https://tiktok.com/@lashesritual"
+  },
+  "presets": {
+    "Lashes Ritual": {
+      "color_brand_pink": "#F98C9B",
+      "color_bg_black": "#000000",
+      "color_surface_dark": "#111111",
+      "color_text_white": "#FFFFFF",
+      "social_instagram_link": "https://instagram.com/lashesritual",
+      "social_tiktok_link": "https://tiktok.com/@lashesritual"
+    }
+  }
+}

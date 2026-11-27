@@ -1,0 +1,122 @@
+<!-- sections/featured-products.liquid -->
+<section id="featured-products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 reveal">
+  
+  <!-- Section Title -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-zinc-900 pb-6">
+    <div>
+      {%- if section.settings.accent != blank -%}
+        <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">{{ section.settings.accent | escape }}</span>
+      {%- endif -%}
+      <h2 class="font-heading text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">{{ section.settings.title | escape }}</h2>
+    </div>
+    {%- if section.settings.link_text != blank -%}
+      <a href="{{ section.settings.link_url | default: '/collections/all' }}" class="text-xs uppercase tracking-[0.2em] font-semibold text-brandPink hover:text-white transition-colors duration-300 mt-4 md:mt-0 flex items-center space-x-1">
+        <span>{{ section.settings.link_text | escape }}</span>
+        <span>→</span>
+      </a>
+    {%- endif -%}
+  </div>
+
+  <!-- 4-Column Product Grid -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12">
+    {%- assign has_products = false -%}
+    {%- if section.settings.products != blank -%}
+      {%- for product in section.settings.products -%}
+        {%- assign has_products = true -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- if has_products == false -%}
+      <!-- Mock Product 1 -->
+      {% render 'product-card', 
+         mock_id: "p1", 
+         mock_title: "Ritual Silk Lash Tray", 
+         mock_price: 22.00, 
+         mock_img: "lash_trays.png", 
+         mock_subtitle: "Matte Deep Black | D-Curl", 
+         mock_rating: "★★★★★", 
+         mock_reviews: "(2,341)", 
+         mock_badge: "HOT" 
+      %}
+      
+      <!-- Mock Product 2 -->
+      {% render 'product-card', 
+         mock_id: "p2", 
+         mock_title: "Elite Retentive Adhesive", 
+         mock_price: 45.00, 
+         mock_img: "lash_adhesive.png", 
+         mock_subtitle: "Master Level Bonding | 5ml", 
+         mock_rating: "★★★★★", 
+         mock_reviews: "(1,892)", 
+         mock_badge: "0.5s DRY TIME" 
+      %}
+
+      <!-- Mock Product 3 -->
+      {% render 'product-card', 
+         mock_id: "p3", 
+         mock_title: "Black Velvet Boot Tweezers", 
+         mock_price: 32.00, 
+         mock_img: "lash_tweezers.png", 
+         mock_subtitle: "Hand-Tested Precision Grip", 
+         mock_rating: "★★★★★", 
+         mock_reviews: "(967)", 
+         mock_badge: "BESTSELLER" 
+      %}
+
+      <!-- Mock Product 4 -->
+      {% render 'product-card', 
+         mock_id: "p4", 
+         mock_title: "Cleanse Ritual Lash Shampoo", 
+         mock_price: 18.00, 
+         mock_img: "lash_cleanser.png", 
+         mock_subtitle: "Foaming Cleanser | Hypoallergenic", 
+         mock_rating: "★★★★☆", 
+         mock_reviews: "(488)", 
+         mock_badge: "" 
+      %}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Accent Title",
+      "default": "Technician Favourites"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main Title",
+      "default": "BEST SELLERS"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Select Products (displays mockups if empty)",
+      "limit": 4
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link Text",
+      "default": "View All Products"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products Grid"
+    }
+  ]
+}
+{% endschema %}

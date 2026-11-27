@@ -1,0 +1,74 @@
+<!-- sections/parallax-banner.liquid -->
+<section class="relative h-[45vh] bg-parallax flex items-center justify-center overflow-hidden my-12" 
+         style="background-image: url('{% if section.settings.image != blank %}{{ section.settings.image | img_url: '2048x' }}{% else %}{{ 'model_creative.png' | asset_url }}{% endif %}');">
+  <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-black/80"></div>
+  <div class="relative z-10 text-center px-4 max-w-4xl mx-auto space-y-4 reveal">
+    {%- if section.settings.accent != blank -%}
+      <span class="text-brandPink font-accent elegant-cursive text-xl md:text-2xl block">
+        {{ section.settings.accent | escape }}
+      </span>
+    {%- endif -%}
+    
+    <h2 class="font-heading text-4xl md:text-6xl font-black uppercase tracking-tight text-white leading-none">
+      {{ section.settings.heading | escape }}
+    </h2>
+    
+    {%- if section.settings.subheading != blank -%}
+      <p class="text-zinc-300 text-xs md:text-sm font-semibold uppercase tracking-[0.25em] max-w-xl mx-auto leading-relaxed">
+        {{ section.settings.subheading | escape }}
+      </p>
+    {%- endif -%}
+
+    {%- if section.settings.cta_text != blank and section.settings.cta_link != blank -%}
+      <a href="{{ section.settings.cta_link }}" class="inline-block bg-brandPink text-black text-xs font-black uppercase tracking-[0.2em] px-10 py-4 rounded-full hover:bg-white transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg pink-glow-sm mt-4">
+        {{ section.settings.cta_text | escape }}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Parallax Statement Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Parallax Background Image"
+    },
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Accent Label",
+      "default": "The Art of the Bond"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Text",
+      "default": "UNCOMPROMISING RETENTION"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading Text",
+      "default": "Flawless styling and deep carbon matte finishes engineered to elevate your signature lash sets."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Button Text"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Parallax Statement Banner"
+    }
+  ]
+}
+{% endschema %}

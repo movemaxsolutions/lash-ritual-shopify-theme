@@ -1,0 +1,111 @@
+<!-- templates/collection.liquid -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  
+  <!-- Collection Header -->
+  <div class="border-b border-zinc-900 pb-8 mb-12 flex flex-col md:flex-row md:items-end justify-between">
+    <div>
+      <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">Exclusive Supplies</span>
+      <h1 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white">
+        {{ collection.title | default: "SHOP ALL" }}
+      </h1>
+    </div>
+    <div class="mt-4 md:mt-0 flex items-center space-x-4 text-xs font-bold uppercase tracking-widest text-zinc-500">
+      <span>{{ collection.products_count | default: 4 }} Items</span>
+      <span>·</span>
+      <select class="bg-zinc-950 border border-zinc-900 text-white rounded px-3 py-2 outline-none focus:border-brandPink">
+        <option>Featured</option>
+        <option>Best Selling</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Filter Sidebar (Desktop) -->
+    <aside class="hidden lg:block lg:col-span-3 space-y-8">
+      <div class="bg-zinc-950 border border-zinc-900 p-6 rounded-xl space-y-6">
+        <h3 class="font-heading text-lg font-black uppercase tracking-wide text-white border-b border-zinc-900 pb-3">Filters</h3>
+        
+        <div class="space-y-3">
+          <span class="text-xs font-black uppercase tracking-wider text-zinc-400 block">Product Type</span>
+          <div class="space-y-2 text-xs font-semibold text-zinc-500">
+            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-white"><input type="checkbox" checked class="accent-brandPink"> <span>Lash Trays</span></label>
+            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-white"><input type="checkbox" checked class="accent-brandPink"> <span>Adhesives</span></label>
+            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-white"><input type="checkbox" checked class="accent-brandPink"> <span>Tweezers</span></label>
+            <label class="flex items-center space-x-2.5 cursor-pointer hover:text-white"><input type="checkbox" checked class="accent-brandPink"> <span>Lash Baths</span></label>
+          </div>
+        </div>
+
+        <div class="space-y-3 border-t border-zinc-900 pt-4">
+          <span class="text-xs font-black uppercase tracking-wider text-zinc-400 block">Curl Lift Profile</span>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold text-zinc-400">
+            <span class="bg-zinc-900 border border-zinc-800 py-1.5 rounded cursor-pointer hover:border-brandPink hover:text-brandPink">C</span>
+            <span class="bg-zinc-900 border border-zinc-800 py-1.5 rounded cursor-pointer hover:border-brandPink hover:text-brandPink">CC</span>
+            <span class="bg-brandPink text-black py-1.5 rounded font-black cursor-pointer">D</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <div class="lg:col-span-9">
+      {%- paginate collection.products by 12 -%}
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-10 sm:gap-y-12">
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product %}
+          {%- else -%}
+            <!-- Fallback Mock Cards if Collection is empty -->
+            {% render 'product-card', 
+               mock_id: "p1", 
+               mock_title: "Ritual Silk Lash Tray", 
+               mock_price: 22.00, 
+               mock_img: "lash_trays.png", 
+               mock_subtitle: "Matte Deep Black | D-Curl", 
+               mock_rating: "★★★★★", 
+               mock_reviews: "(2,341)", 
+               mock_badge: "HOT" 
+            %}
+            {% render 'product-card', 
+               mock_id: "p2", 
+               mock_title: "Elite Retentive Adhesive", 
+               mock_price: 45.00, 
+               mock_img: "lash_adhesive.png", 
+               mock_subtitle: "Master Level Bonding | 5ml", 
+               mock_rating: "★★★★★", 
+               mock_reviews: "(1,892)", 
+               mock_badge: "0.5s DRY TIME" 
+            %}
+            {% render 'product-card', 
+               mock_id: "p3", 
+               mock_title: "Black Velvet Boot Tweezers", 
+               mock_price: 32.00, 
+               mock_img: "lash_tweezers.png", 
+               mock_subtitle: "Hand-Tested Precision Grip", 
+               mock_rating: "★★★★★", 
+               mock_reviews: "(967)", 
+               mock_badge: "BESTSELLER" 
+            %}
+            {% render 'product-card', 
+               mock_id: "p4", 
+               mock_title: "Cleanse Ritual Lash Shampoo", 
+               mock_price: 18.00, 
+               mock_img: "lash_cleanser.png", 
+               mock_subtitle: "Foaming Cleanser | Hypoallergenic", 
+               mock_rating: "★★★★☆", 
+               mock_reviews: "(488)", 
+               mock_badge: "" 
+            %}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <div class="mt-16 pt-6 border-t border-zinc-900 flex justify-center space-x-2 text-xs font-bold uppercase tracking-widest text-zinc-500">
+            {{ paginate | default_pagination }}
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+  </div>
+
+</div>

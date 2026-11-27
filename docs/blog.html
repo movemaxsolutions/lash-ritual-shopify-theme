@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Lash Edit — Blog | Lashes Ritual</title>
+  <meta name="description" content="Expert lash extension tutorials, adhesive guides, lash mapping education, and pro tips from the Lashes Ritual team. Built for master lash technicians.">
+  <meta property="og:title" content="The Lash Edit — Blog | Lashes Ritual">
+  <meta property="og:type" content="website">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandPink: '#F98C9B',
+            surfaceDark: '#111111',
+            inputDark: '#1a1a1a',
+          },
+          fontFamily: {
+            heading: ['Oswald', 'Impact', 'sans-serif'],
+            accent: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Inter', 'Montserrat', 'sans-serif'],
+          },
+          animation: {
+            'marquee': 'marquee 25s linear infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    .elegant-cursive { font-family: 'Playfair Display', serif; font-style: italic; }
+    .transition-all-300 { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pink-glow { box-shadow: 0 0 20px rgba(249,140,155,0.4); }
+    .pink-glow-sm { box-shadow: 0 0 10px rgba(249,140,155,0.25); }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .glass-panel { background: rgba(17,17,17,0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.05); }
+    .bg-parallax { background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
+    @supports (-webkit-touch-callout: none) { .bg-parallax { background-attachment: scroll; } }
+
+    /* Blog category pill colors */
+    .cat-technique { background:#F98C9B; color:#000; }
+    .cat-education { background:#27272a; color:#fff; }
+    .cat-pro-tips  { background:#fff; color:#000; }
+    .cat-business  { background:#18181b; color:#F98C9B; border:1px solid rgba(249,140,155,0.4); }
+    .cat-aftercare { background:#1c1c1f; color:#a1a1aa; border:1px solid #3f3f46; }
+    .cat-newlaunch { background:linear-gradient(135deg,#F98C9B,#fff); color:#000; }
+
+    /* Featured hero post overlay */
+    .hero-post-overlay {
+      background: linear-gradient(to right, rgba(0,0,0,0.92) 40%, rgba(0,0,0,0.3) 100%);
+    }
+
+    /* Article card hover */
+    .blog-card { transition: transform 0.3s cubic-bezier(0.25,1,0.5,1), border-color 0.3s; }
+    .blog-card:hover { transform: translateY(-4px); }
+
+    /* Custom cursor desktop */
+    @media (min-width:1024px) {
+      body { cursor: none; }
+      a, button, input, [onclick] { cursor: none; }
+      .custom-cursor { width:8px; height:8px; background:#F98C9B; border-radius:50%; position:fixed; transform:translate(-50%,-50%); pointer-events:none; z-index:9999; transition:width .1s,height .1s; }
+      .custom-cursor-follower { width:36px; height:36px; border:1.5px solid rgba(249,140,155,0.4); border-radius:50%; position:fixed; transform:translate(-50%,-50%); pointer-events:none; z-index:9998; transition:transform .12s cubic-bezier(0.25,1,0.5,1),border-color .3s; }
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-body min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor hidden lg:block" id="cursor"></div>
+  <div class="custom-cursor-follower hidden lg:block" id="cursor-follower"></div>
+
+  <!-- Announcement Bar -->
+  <div class="bg-brandPink text-black text-center py-2.5 px-4 text-xs tracking-[0.25em] font-black uppercase select-none">
+    FREE SHIPPING ON ALL ORDERS OVER $50 // 10% OFF FOR SALONS
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-zinc-900/60 transition-all-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center space-x-8">
+        <button id="mobile-menu-btn" class="md:hidden text-white hover:text-brandPink focus:outline-none" aria-label="Open menu">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+        <div class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-widest font-bold">
+          <a href="index.html#featured-products" class="hover:text-brandPink transition-all-300 relative group py-2">Shop All<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span></a>
+          <a href="index.html#featured-products" class="hover:text-brandPink transition-all-300 relative group py-2">Lash Trays<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span></a>
+          <a href="index.html#featured-products" class="hover:text-brandPink transition-all-300 relative group py-2">Adhesives<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span></a>
+          <a href="index.html#quiz-section" class="text-brandPink hover:text-white transition-all-300 py-2 font-black">Lash Quiz</a>
+          <a href="blog.html" class="text-brandPink border-b border-brandPink py-2 font-black">Blog</a>
+          <a href="contact.html" class="hover:text-brandPink transition-all-300 relative group py-2">Contact<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span></a>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="index.html" class="inline-block group">
+          <h1 class="font-heading text-2xl sm:text-4xl tracking-tighter uppercase font-black">
+            <span class="text-white group-hover:text-zinc-300 transition-colors duration-300">Lashes</span>
+            <span class="text-brandPink font-accent elegant-cursive text-3xl sm:text-5xl tracking-normal normal-case ml-1 relative">
+              Ritual
+              <span class="absolute -top-1 -right-2 text-[8px] tracking-normal font-sans font-bold text-white uppercase border border-white px-1 py-0 rounded">PRO</span>
+            </span>
+          </h1>
+        </a>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <a href="index.html#featured-products" class="hidden md:inline-flex items-center bg-brandPink text-black text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full hover:bg-white transition-colors">
+          Shop Now
+        </a>
+        <a href="index.html" class="text-zinc-400 hover:text-brandPink text-xs uppercase tracking-widest font-semibold transition-colors">
+          ← Back to Store
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="fixed top-0 left-0 w-80 h-full bg-zinc-950 p-6 flex flex-col justify-between transform -translate-x-full transition-transform duration-300 ease-out shadow-2xl border-r border-zinc-900">
+      <div>
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-heading text-xl uppercase font-bold tracking-tight">Lashes <span class="text-brandPink font-accent elegant-cursive text-2xl normal-case">Ritual</span></h2>
+          <button id="close-mobile-menu" class="text-zinc-400 hover:text-white">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="flex flex-col space-y-6 text-sm uppercase tracking-widest font-bold">
+          <a href="index.html" class="hover:text-brandPink transition-colors">Home</a>
+          <a href="index.html#featured-products" class="hover:text-brandPink transition-colors">Shop All</a>
+          <a href="index.html#quiz-section" class="text-brandPink">Lash Quiz</a>
+          <a href="blog.html" class="text-brandPink border-b border-brandPink pb-1 inline-block">Blog</a>
+          <a href="contact.html" class="hover:text-brandPink transition-colors">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BLOG HERO ===== -->
+  <section class="relative min-h-[55vh] bg-parallax flex items-end overflow-hidden" style="background-image: url('images/model_creative.png');">
+    <div class="absolute inset-0 hero-post-overlay"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-24 w-full">
+      <div class="max-w-2xl">
+        <span class="inline-block cat-technique text-[9px] font-black uppercase px-3 py-1 rounded-full mb-4">Featured · Technique</span>
+        <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none mb-4">
+          HOW TO MASTER 0.5S DRY TIME ADHESIVE
+        </h2>
+        <p class="text-zinc-300 text-sm leading-relaxed mb-6 max-w-lg">
+          Your adhesive dry time is the single biggest variable in lash retention. Learn to control humidity, temperature, and application speed for a flawless 8-week bond every set.
+        </p>
+        <div class="flex items-center space-x-6 text-xs text-zinc-400 font-semibold uppercase tracking-widest mb-6">
+          <span>June 5, 2026</span>
+          <span class="text-zinc-700">·</span>
+          <span>4 min read</span>
+          <span class="text-zinc-700">·</span>
+          <span>By the Ritual Team</span>
+        </div>
+        <a href="#article-1" class="inline-flex items-center space-x-2 bg-brandPink text-black text-xs font-black uppercase tracking-widest px-6 py-3 rounded-full hover:bg-white transition-colors pink-glow-sm">
+          <span>Read Article</span><span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="bg-zinc-900 border-y border-zinc-800 py-3 overflow-x-hidden select-none">
+    <div class="flex whitespace-nowrap animate-marquee font-heading text-sm font-bold tracking-[0.25em] text-brandPink/90">
+      <span class="mx-4">TECHNIQUE GUIDES •</span>
+      <span class="mx-4">PRO TIPS •</span>
+      <span class="mx-4">RETENTION SCIENCE •</span>
+      <span class="mx-4">LASH MAPPING •</span>
+      <span class="mx-4">BUSINESS GROWTH •</span>
+      <span class="mx-4">AFTERCARE PROTOCOLS •</span>
+      <span class="mx-4">TECHNIQUE GUIDES •</span>
+      <span class="mx-4">PRO TIPS •</span>
+      <span class="mx-4">RETENTION SCIENCE •</span>
+      <span class="mx-4">LASH MAPPING •</span>
+      <span class="mx-4">BUSINESS GROWTH •</span>
+      <span class="mx-4">AFTERCARE PROTOCOLS •</span>
+    </div>
+  </div>
+
+  <!-- ===== BLOG GRID + SIDEBAR ===== -->
+  <main class="flex-grow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-3 mb-12">
+        <button onclick="filterCategory('all')" class="filter-btn active-filter bg-brandPink text-black text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full transition-all">All Posts</button>
+        <button onclick="filterCategory('technique')" class="filter-btn bg-zinc-900 text-zinc-400 text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full hover:bg-brandPink hover:text-black transition-all">Technique</button>
+        <button onclick="filterCategory('education')" class="filter-btn bg-zinc-900 text-zinc-400 text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full hover:bg-brandPink hover:text-black transition-all">Education</button>
+        <button onclick="filterCategory('pro-tips')" class="filter-btn bg-zinc-900 text-zinc-400 text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full hover:bg-brandPink hover:text-black transition-all">Pro Tips</button>
+        <button onclick="filterCategory('business')" class="filter-btn bg-zinc-900 text-zinc-400 text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full hover:bg-brandPink hover:text-black transition-all">Business</button>
+        <button onclick="filterCategory('aftercare')" class="filter-btn bg-zinc-900 text-zinc-400 text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full hover:bg-brandPink hover:text-black transition-all">Aftercare</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+        <!-- ===== ARTICLE GRID ===== -->
+        <div class="lg:col-span-8">
+          <div id="blog-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+
+            <!-- Article 1 -->
+            <article id="article-1" class="blog-card group bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden hover:border-brandPink/30 flex flex-col" data-category="technique">
+              <div class="relative overflow-hidden aspect-[16/9]">
+                <img src="images/lash_adhesive.png" alt="Adhesive Guide" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <span class="cat-technique absolute top-3 left-3 text-[9px] font-black uppercase px-2.5 py-1 rounded-full">Technique</span>
+              </div>
+              <div class="p-6 flex flex-col flex-grow space-y-3">
+                <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">June 5, 2026 · 4 min read</div>
+                <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white group-hover:text-brandPink transition-colors leading-tight">
+                  HOW TO MASTER 0.5S DRY TIME ADHESIVE
+                </h3>
+                <p class="text-xs text-zinc-400 leading-relaxed flex-grow">
+                  Control humidity, temperature, and pace to lock in 8-week bonds consistently. The complete breakdown of retention science.
+                </p>
+                <div class="flex items-center justify-between pt-2 border-t border-zinc-900">
+                  <span class="text-[10px] text-zinc-600 uppercase tracking-widest">By Ritual Team</span>
+                  <a href="#article-1" class="text-brandPink text-xs font-black uppercase tracking-widest hover:text-white transition-colors">Read →</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="blog-card group bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden hover:border-brandPink/30 flex flex-col" data-category="education">
+              <div class="relative overflow-hidden aspect-[16/9]">
+                <img src="images/model_close_up.png" alt="Lash Mapping" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <span class="cat-education absolute top-3 left-3 text-[9px] font-black uppercase px-2.5 py-1 rounded-full">Education</span>
+              </div>
+              <div class="p-6 flex flex-col flex-grow space-y-3">
+                <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">May 28, 2026 · 6 min read</div>
+                <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white group-hover:text-brandPink transition-colors leading-tight">
+                  THE COMPLETE LASH MAPPING GUIDE FOR VOLUME SETS
+                </h3>
+                <p class="text-xs text-zinc-400 leading-relaxed flex-grow">
+                  Eye shape analysis for almond, round, hooded, and monolid shapes. The step-by-step roadmap that separates good technicians from great ones.
+                </p>
+                <div class="flex items-center justify-between pt-2 border-t border-zinc-900">
+                  <span class="text-[10px] text-zinc-600 uppercase tracking-widest">By Chloe K.</span>
+                  <a href="#" class="text-brandPink text-xs font-black uppercase tracking-widest hover:text-white transition-colors">Read →</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="blog-card group bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden hover:border-brandPink/30 flex flex-col" data-category="pro-tips">
+              <div class="relative overflow-hidden aspect-[16/9]">
+                <img src="images/lash_tweezers.png" alt="Tweezer mistakes" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <span class="cat-pro-tips absolute top-3 left-3 text-[9px] font-black uppercase px-2.5 py-1 rounded-full">Pro Tips</span>
+              </div>
+              <div class="p-6 flex flex-col flex-grow space-y-3">
+                <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">May 14, 2026 · 5 min read</div>
+                <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white group-hover:text-brandPink transition-colors leading-tight">
+                  5 TWEEZER MISTAKES KILLING YOUR LASH RETENTION
+                </h3>
+                <p class="text-xs text-zinc-400 leading-relaxed flex-grow">
+                  Incorrect tension, wrong boot angle, overtightening — your tweezers could be the silent killer of your fan quality. Fix it today.
+                </p>
+                <div class="flex items-center justify-between pt-2 border-t border-zinc-900">
+                  <span class="text-[10px] text-zinc-600 uppercase tracking-widest">By Alexis M.</span>
+                  <a href="#" class="text-brandPink text-xs font-black uppercase tracking-widest hover:text-white transition-colors">Read →</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 4 -->
+            <article class="blog-card group bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden hover:border-brandPink/30 flex flex-col" data-category="business">
+              <div class="relative overflow-hidden aspect-[16/9]">
+                <img src="images/tech_work.png" alt="Salon pricing" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <span class="cat-business absolute top-3 left-3 text-[9px] font-black uppercase px-2.5 py-1 rounded-full">Business</span>
+              </div>
+              <div class="p-6 flex flex-col flex-grow space-y-3">
+                <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">May 7, 2026 · 7 min read</div>
+                <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white group-hover:text-brandPink transition-colors leading-tight">
+                  HOW TO PRICE YOUR LASH SERVICES IN 2026
+                </h3>
+                <p class="text-xs text-zinc-400 leading-relaxed flex-grow">
+                  Stop undercharging. We break down the exact formula for calculating your cost-per-set, benchmarking local competitors, and building a premium pricing tier.
+                </p>
+                <div class="flex items-center justify-between pt-2 border-t border-zinc-900">
+                  <span class="text-[10px] text-zinc-600 uppercase tracking-widest">By Bianca D.</span>
+                  <a href="#" class="text-brandPink text-xs font-black uppercase tracking-widest hover:text-white transition-colors">Read →</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 5 -->
+            <article class="blog-card group bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden hover:border-brandPink/30 flex flex-col" data-category="aftercare">
+              <div class="relative overflow-hidden aspect-[16/9]">
+                <img src="images/lash_cleanser.png" alt="Aftercare" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <span class="cat-aftercare absolute top-3 left-3 text-[9px] font-black uppercase px-2.5 py-1 rounded-full">Aftercare</span>
+              </div>
+              <div class="p-6 flex flex-col flex-grow space-y-3">
+                <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">April 22, 2026 · 4 min read</div>
+                <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white group-hover:text-brandPink transition-colors leading-tight">
+                  THE ULTIMATE CLIENT AFTERCARE CARD TEMPLATE
+                </h3>
+                <p class="text-xs text-zinc-400 leading-relaxed flex-grow">
+                  Give your clients the tools to protect their investment. This printable aftercare card template covers the first 24 hours, weekly maintenance, and the products they need.
+                </p>
+                <div class="flex items-center justify-between pt-2 border-t border-zinc-900">
+                  <span class="text-[10px] text-zinc-600 uppercase tracking-widest">By Sasha G.</span>
+                  <a href="#" class="text-brandPink text-xs font-black uppercase tracking-widest hover:text-white transition-colors">Read →</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article 6 -->
+            <article class="blog-card group bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden hover:border-brandPink/30 flex flex-col" data-category="education">
+              <div class="relative overflow-hidden aspect-[16/9]">
+                <img src="images/lash_trays.png" alt="Curl profiles" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <span class="cat-education absolute top-3 left-3 text-[9px] font-black uppercase px-2.5 py-1 rounded-full">Education</span>
+              </div>
+              <div class="p-6 flex flex-col flex-grow space-y-3">
+                <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">April 10, 2026 · 5 min read</div>
+                <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white group-hover:text-brandPink transition-colors leading-tight">
+                  B vs C vs D CURL: WHICH IS RIGHT FOR YOUR CLIENT?
+                </h3>
+                <p class="text-xs text-zinc-400 leading-relaxed flex-grow">
+                  Curl selection is the fastest way to transform your consultation. We map out which curl profiles complement which natural lash types, eye shapes, and lifestyle factors.
+                </p>
+                <div class="flex items-center justify-between pt-2 border-t border-zinc-900">
+                  <span class="text-[10px] text-zinc-600 uppercase tracking-widest">By Ritual Team</span>
+                  <a href="#" class="text-brandPink text-xs font-black uppercase tracking-widest hover:text-white transition-colors">Read →</a>
+                </div>
+              </div>
+            </article>
+
+          </div><!-- end blog-grid -->
+
+          <!-- Load More -->
+          <div class="mt-12 text-center">
+            <button class="border border-zinc-800 text-zinc-400 hover:border-brandPink hover:text-brandPink text-xs font-black uppercase tracking-widest px-8 py-4 rounded-full transition-all">
+              Load More Articles
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="lg:col-span-4 space-y-10">
+
+          <!-- Newsletter Signup -->
+          <div class="bg-zinc-950 border border-zinc-900 rounded-2xl p-7 space-y-4 sticky top-28">
+            <span class="text-brandPink font-accent elegant-cursive text-lg block">Stay in the loop</span>
+            <h3 class="font-heading text-2xl font-black uppercase tracking-wide text-white">JOIN THE LASH EDIT</h3>
+            <p class="text-xs text-zinc-500 leading-relaxed">
+              Weekly tutorials, exclusive product drops, and insider tips delivered straight to your inbox. Free to join.
+            </p>
+            <form class="space-y-3" onsubmit="event.preventDefault(); this.innerHTML='<p class=\'text-brandPink text-xs font-bold uppercase tracking-widest text-center py-3\'>You\'re in. Welcome to the Ritual.</p>';">
+              <input type="email" required placeholder="Your email address" class="w-full bg-black border border-zinc-800 text-white placeholder-zinc-700 text-xs px-4 py-3 rounded-lg outline-none focus:border-brandPink transition-colors">
+              <button type="submit" class="w-full bg-brandPink text-black text-xs font-black uppercase tracking-widest py-3 rounded-lg hover:bg-white transition-colors">Subscribe Free</button>
+            </form>
+            <p class="text-[10px] text-zinc-700 text-center">No spam. Unsubscribe anytime.</p>
+          </div>
+
+          <!-- Popular Posts -->
+          <div class="bg-zinc-950 border border-zinc-900 rounded-2xl p-7 space-y-6">
+            <h3 class="font-heading text-lg font-black uppercase tracking-wide text-white border-b border-zinc-900 pb-4">MOST READ</h3>
+            <div class="space-y-5">
+              <a href="#article-1" class="flex items-start space-x-4 group">
+                <img src="images/lash_adhesive.png" alt="" class="h-14 w-14 object-cover rounded-lg border border-zinc-900 flex-shrink-0">
+                <div>
+                  <span class="cat-technique text-[8px] font-black uppercase px-2 py-0.5 rounded-full">Technique</span>
+                  <p class="text-xs font-bold text-white group-hover:text-brandPink transition-colors mt-1 leading-tight">How to Master 0.5s Dry Time Adhesive</p>
+                  <span class="text-[10px] text-zinc-600">4 min read</span>
+                </div>
+              </a>
+              <a href="#" class="flex items-start space-x-4 group">
+                <img src="images/model_close_up.png" alt="" class="h-14 w-14 object-cover rounded-lg border border-zinc-900 flex-shrink-0">
+                <div>
+                  <span class="cat-education text-[8px] font-black uppercase px-2 py-0.5 rounded-full">Education</span>
+                  <p class="text-xs font-bold text-white group-hover:text-brandPink transition-colors mt-1 leading-tight">Complete Lash Mapping Guide for Volume Sets</p>
+                  <span class="text-[10px] text-zinc-600">6 min read</span>
+                </div>
+              </a>
+              <a href="#" class="flex items-start space-x-4 group">
+                <img src="images/lash_trays.png" alt="" class="h-14 w-14 object-cover rounded-lg border border-zinc-900 flex-shrink-0">
+                <div>
+                  <span class="cat-education text-[8px] font-black uppercase px-2 py-0.5 rounded-full">Education</span>
+                  <p class="text-xs font-bold text-white group-hover:text-brandPink transition-colors mt-1 leading-tight">B vs C vs D Curl: Which is Right for Your Client?</p>
+                  <span class="text-[10px] text-zinc-600">5 min read</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Shop CTA Card -->
+          <div class="bg-zinc-950 border border-brandPink/30 rounded-2xl p-7 space-y-4 text-center" style="background: linear-gradient(135deg, rgba(249,140,155,0.05) 0%, rgba(0,0,0,0) 100%);">
+            <img src="images/lash_adhesive.png" alt="Elite Adhesive" class="h-20 w-20 object-cover rounded-xl mx-auto border border-zinc-800">
+            <h4 class="font-heading text-lg font-black uppercase tracking-wide text-white">ELITE ADHESIVE</h4>
+            <p class="text-xs text-zinc-500 leading-relaxed">The go-to glue for 8-week retention. 0.5s dry time. Used by 15,000+ artists worldwide.</p>
+            <div class="flex items-center justify-center space-x-2">
+              <span class="text-brandPink font-black text-xl">$45.00</span>
+              <span class="text-zinc-600 text-xs line-through">$55.00</span>
+            </div>
+            <a href="index.html#featured-products" class="inline-block w-full bg-brandPink text-black text-xs font-black uppercase tracking-widest py-3 rounded-xl hover:bg-white transition-colors">
+              Shop Now →
+            </a>
+          </div>
+
+        </aside>
+      </div><!-- end grid -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-zinc-900 text-zinc-400 text-sm py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="space-y-4 md:col-span-2">
+          <h3 class="font-heading text-lg text-white uppercase font-bold tracking-wider">
+            <span>Lashes</span> <span class="text-brandPink font-accent elegant-cursive text-xl tracking-normal normal-case">Ritual</span>
+          </h3>
+          <p class="text-xs text-zinc-500 leading-relaxed max-w-sm">
+            Elite lash tech supplies for the artists who take their craft seriously. Cruelty-free, vegan, and engineered for 8-week retention.
+          </p>
+        </div>
+        <div class="space-y-4">
+          <h4 class="font-heading text-white uppercase tracking-wider text-xs font-bold">Quick Links</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="index.html" class="hover:text-brandPink transition-colors">Home</a></li>
+            <li><a href="index.html#featured-products" class="hover:text-brandPink transition-colors">Shop All</a></li>
+            <li><a href="blog.html" class="hover:text-brandPink transition-colors">Blog</a></li>
+            <li><a href="contact.html" class="hover:text-brandPink transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h4 class="font-heading text-white uppercase tracking-wider text-xs font-bold">Categories</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#" class="hover:text-brandPink transition-colors">Technique</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Education</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Pro Tips</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Business</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-12 pt-8 border-t border-zinc-900 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-600 gap-4">
+        <div>&copy; 2026 Lashes Ritual. All Rights Reserved.</div>
+        <div class="flex space-x-6">
+          <a href="#" class="hover:text-brandPink transition-colors">Terms</a>
+          <a href="#" class="hover:text-brandPink transition-colors">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const closeMobileMenu = document.getElementById('close-mobile-menu');
+    const mobileMenuPanel = mobileMenu.querySelector('div');
+    function openMenu() { mobileMenu.classList.remove('opacity-0','pointer-events-none'); mobileMenuPanel.classList.remove('-translate-x-full'); }
+    function closeMenu() { mobileMenu.classList.add('opacity-0','pointer-events-none'); mobileMenuPanel.classList.add('-translate-x-full'); }
+    mobileMenuBtn.addEventListener('click', openMenu);
+    closeMobileMenu.addEventListener('click', closeMenu);
+    mobileMenu.addEventListener('click', e => { if(e.target === mobileMenu) closeMenu(); });
+
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursor-follower');
+    if (cursor && follower) {
+      let fx = 0, fy = 0;
+      document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        fx += (e.clientX - fx) * 0.12;
+        fy += (e.clientY - fy) * 0.12;
+        follower.style.left = e.clientX + 'px';
+        follower.style.top = e.clientY + 'px';
+      });
+    }
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    function checkReveal() {
+      reveals.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add('active');
+      });
+    }
+    window.addEventListener('scroll', checkReveal, { passive: true });
+    checkReveal();
+
+    // Category filter
+    function filterCategory(cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('bg-brandPink','text-black','active-filter'));
+      event.target.classList.add('bg-brandPink','text-black','active-filter');
+      document.querySelectorAll('#blog-grid article').forEach(a => {
+        a.style.display = (cat === 'all' || a.dataset.category === cat) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

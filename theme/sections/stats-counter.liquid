@@ -1,0 +1,106 @@
+<!-- sections/stats-counter.liquid -->
+<section id="stats-section" class="bg-black border-y border-zinc-900 py-16 select-none">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+      {%- for block in section.blocks -%}
+        <div class="space-y-2" {{ block.shopify_attributes }}>
+          <div class="font-heading text-4xl sm:text-5xl font-black text-gradient-pink stat-number" 
+               data-target="{{ block.settings.target_number }}" 
+               data-suffix="{{ block.settings.suffix }}"
+               data-decimal="{{ block.settings.decimals | default: 0 }}">
+            0{{ block.settings.suffix }}
+          </div>
+          <div class="text-[10px] uppercase tracking-[0.25em] font-bold text-zinc-500">
+            {{ block.settings.label | escape }}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stats Counter",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "stat_block",
+      "name": "Stat Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "target_number",
+          "label": "Target Number",
+          "default": "15000"
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Suffix",
+          "default": "+"
+        },
+        {
+          "type": "select",
+          "id": "decimals",
+          "label": "Decimal Places",
+          "options": [
+            { "value": "0", "label": "None" },
+            { "value": "1", "label": "1 place (.0)" }
+          ],
+          "default": "0"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Artists Worldwide"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stats Counter",
+      "blocks": [
+        {
+          "type": "stat_block",
+          "settings": {
+            "target_number": "15000",
+            "suffix": "+",
+            "decimals": "0",
+            "label": "Artists Worldwide"
+          }
+        },
+        {
+          "type": "stat_block",
+          "settings": {
+            "target_number": "8",
+            "suffix": " Weeks",
+            "decimals": "0",
+            "label": "Max Retention"
+          }
+        },
+        {
+          "type": "stat_block",
+          "settings": {
+            "target_number": "4.9",
+            "suffix": "/5",
+            "decimals": "1",
+            "label": "Average Rating"
+          }
+        },
+        {
+          "type": "stat_block",
+          "settings": {
+            "target_number": "50",
+            "suffix": "+",
+            "decimals": "0",
+            "label": "Countries Shipped"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

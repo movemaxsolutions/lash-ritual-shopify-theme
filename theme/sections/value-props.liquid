@@ -1,0 +1,102 @@
+<!-- sections/value-props.liquid -->
+<section id="value-proposition" class="bg-zinc-950 py-16 select-none relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {%- for block in section.blocks -%}
+        <div class="bg-surfaceDark border border-zinc-900 p-8 rounded-lg text-center flex flex-col items-center group hover:border-brandPink/30 transition-all-300" {{ block.shopify_attributes }}>
+          <div class="h-14 w-14 rounded-full bg-brandPink/5 flex items-center justify-center text-brandPink mb-5 group-hover:bg-brandPink group-hover:text-black transition-all-300">
+            {%- case block.settings.icon -%}
+              {%- when 'heart' -%}
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              {%- when 'badge' -%}
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                </svg>
+              {%- when 'shipping' -%}
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            {%- endcase -%}
+          </div>
+          <h3 class="font-heading text-xl uppercase font-bold tracking-wider text-white mb-3">
+            {{ block.settings.title | escape }}
+          </h3>
+          <p class="text-zinc-400 text-xs leading-relaxed max-w-xs">
+            {{ block.settings.text | escape }}
+          </p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Value Propositions",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "value_card",
+      "name": "Value Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon Type",
+          "options": [
+            { "value": "heart", "label": "Heart" },
+            { "value": "badge", "label": "Badge" },
+            { "value": "shipping", "label": "Shipping/Clock" }
+          ],
+          "default": "heart"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Cruelty-Free"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "100% ethically sourced premium silk and mink fibers, constructed with zero animal testing."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Value Propositions",
+      "blocks": [
+        {
+          "type": "value_card",
+          "settings": {
+            "icon": "heart",
+            "title": "Cruelty-Free",
+            "text": "100% ethically sourced premium silk and mink fibers, constructed with zero animal testing."
+          }
+        },
+        {
+          "type": "value_card",
+          "settings": {
+            "icon": "badge",
+            "title": "Professional Grade",
+            "text": "Meticulously crafted items approved by master artists for optimal retention and seamless application."
+          }
+        },
+        {
+          "type": "value_card",
+          "settings": {
+            "icon": "shipping",
+            "title": "Fast Shipping",
+            "text": "Orders dispatched within 24 hours. Express shipping options globally to keep your salon fully stocked."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

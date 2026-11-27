@@ -1,0 +1,70 @@
+<!-- snippets/product-card.liquid -->
+{% comment %}
+  Renders a product card.
+  Accepts:
+  - product: {Product} Shopify product object (optional)
+  - mock_id: {String} Mock product ID (used if product is blank)
+  - mock_title: {String} Mock title
+  - mock_price: {Number} Mock price
+  - mock_img: {String} Mock image asset filename
+  - mock_subtitle: {String} Mock subtitle
+  - mock_rating: {String} Stars (e.g., "★★★★★")
+  - mock_reviews: {String} Number of reviews (e.g., "(2,341)")
+  - mock_badge: {String} Badge (e.g., "HOT")
+{% endcomment %}
+
+{%- if product != blank -%}
+  {%- assign price = product.price | money -%}
+  {%- assign title = product.title -%}
+  {%- assign img_url = product.featured_media | img_url: '600x600' -%}
+  {%- assign subtitle = product.type -%}
+  {%- assign url = product.url -%}
+  {%- assign id = product.selected_or_first_available_variant.id -%}
+{%- else -%}
+  {%- assign price = mock_price | prepend: '$' -%}
+  {%- assign title = mock_title -%}
+  {%- assign img_url = mock_img | asset_url -%}
+  {%- assign subtitle = mock_subtitle -%}
+  {%- assign url = "#" -%}
+  {%- assign id = mock_id -%}
+{%- endif -%}
+
+<div class="product-card group flex flex-col relative" 
+     data-id="{{ id }}" 
+     data-name="{{ title | escape }}" 
+     data-price="{% if product != blank %}{{ product.price | divided_by: 100.0 }}{% else %}{{ mock_price }}{% endif %}" 
+     data-img="{{ img_url }}">
+  <div class="relative w-full aspect-square bg-surfaceDark overflow-hidden rounded-md border border-zinc-900 group-hover:border-zinc-800 transition-all-300">
+    <img src="{{ img_url }}" alt="{{ title | escape }}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" loading="lazy">
+    
+    {%- if mock_badge != blank -%}
+      <span class="absolute top-2 left-2 bg-brandPink text-black text-[9px] font-black uppercase px-2.5 py-1 rounded">{{ mock_badge }}</span>
+    {%- elsif product != blank and product.available == false -%}
+      <span class="absolute top-2 left-2 bg-zinc-800 text-white text-[9px] font-black uppercase px-2.5 py-1 rounded">SOLD OUT</span>
+    {%- endif -%}
+
+    <button class="quick-add-btn absolute inset-x-4 bottom-4 bg-white text-black text-xs font-bold py-3 uppercase tracking-widest rounded shadow-xl opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all-300 hover:bg-brandPink hover:text-black hidden md:block">
+      Quick Add +
+    </button>
+  </div>
+  <div class="mt-4 flex flex-col flex-grow">
+    <a href="{{ url }}">
+      <h3 class="text-sm font-semibold tracking-wide text-zinc-100 group-hover:text-brandPink transition-colors">{{ title }}</h3>
+    </a>
+    <span class="text-xs text-zinc-500 uppercase mt-1 font-medium tracking-widest">{{ subtitle }}</span>
+    
+    <div class="flex items-center space-x-1.5 mt-1.5">
+      <span class="star-rating">{% if mock_rating != blank %}{{ mock_rating }}{% else %}★★★★★{% endif %}</span>
+      <span class="text-[10px] text-zinc-500">{% if mock_reviews != blank %}{{ mock_reviews }}{% else %}(20){% endif %}</span>
+    </div>
+    
+    <div class="mt-2 flex items-center justify-between">
+      <span class="text-brandPink font-bold text-sm">{{ price }}</span>
+      <button class="quick-add-btn md:hidden text-brandPink hover:text-white p-1" aria-label="Add to cart">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

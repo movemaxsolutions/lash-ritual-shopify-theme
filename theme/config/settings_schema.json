@@ -1,0 +1,98 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Lashes Ritual",
+    "theme_version": "1.0.0",
+    "theme_author": "MoveMax Solutions",
+    "theme_documentation_url": "https://movemaxsolutions.com/free-shopify-themes",
+    "theme_support_url": "https://movemaxsolutions.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_brand_pink",
+        "label": "Brand Pink Color",
+        "default": "#F98C9B"
+      },
+      {
+        "type": "color",
+        "id": "color_bg_black",
+        "label": "Background Black Color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_dark",
+        "label": "Surface Dark Color",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_text_white",
+        "label": "Text Color",
+        "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading Font",
+        "default": "oswald_n5"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body Font",
+        "default": "inter_n4"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram URL",
+        "default": "https://instagram.com/lashesritual"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "TikTok URL",
+        "default": "https://tiktok.com/@lashesritual"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter_link",
+        "label": "Twitter URL"
+      }
+    ]
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo Image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 50,
+        "max": 350,
+        "step": 10,
+        "unit": "px",
+        "label": "Custom Logo Width",
+        "default": 180
+      }
+    ]
+  }
+]

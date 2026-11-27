@@ -1,0 +1,143 @@
+<!-- sections/climate-calculator.liquid -->
+<section id="climate-calculator" class="bg-zinc-950 py-24 select-none relative z-10 border-t border-zinc-900 reveal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Climate Gauge Visualizer -->
+      <div class="lg:col-span-6 flex justify-center order-2 lg:order-1">
+        <div class="relative w-full max-w-md aspect-square bg-zinc-950 rounded-2xl border border-zinc-900 shadow-3xl p-6 flex flex-col justify-between items-center group hover:border-brandPink/30 transition-all duration-300">
+          
+          <div class="w-full flex justify-between items-center">
+            <div>
+              <span class="text-[9px] font-black uppercase tracking-widest text-zinc-500 block">Lash Room Climate</span>
+              <h4 class="text-sm font-bold text-white uppercase tracking-wider mt-0.5">Retention Forecast</h4>
+            </div>
+            <span class="h-2.5 w-2.5 rounded-full bg-brandPink animate-ping"></span>
+          </div>
+
+          <!-- Animated gauge canvas -->
+          <div class="relative w-64 h-64 flex items-center justify-center">
+            <canvas id="climate-gauge-canvas" width="256" height="256" class="w-full h-full"></canvas>
+            
+            <!-- Digital indicators overlaid inside circular gauge -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span id="gauge-curing-index" class="text-3xl font-black text-brandPink tracking-tighter uppercase">1.0s</span>
+              <span class="text-[9px] font-black tracking-widest uppercase text-zinc-500 mt-1">Dry Speed</span>
+              
+              <span id="gauge-vibe-badge" class="text-[9px] font-black tracking-widest uppercase text-black bg-brandPink px-2.5 py-0.5 rounded-full mt-3 pink-glow-sm">
+                Perfect Vibe
+              </span>
+            </div>
+          </div>
+
+          <!-- Live Vitals -->
+          <div class="w-full grid grid-cols-2 gap-4 text-center border-t border-zinc-900 pt-4 text-xs font-bold uppercase tracking-widest text-zinc-400">
+            <div class="border-r border-zinc-900">
+              <span class="text-[9px] text-zinc-600 block">Temp</span>
+              <span id="vital-temp-val" class="text-white">70°F</span>
+            </div>
+            <div>
+              <span class="text-[9px] text-zinc-600 block">Humidity</span>
+              <span id="vital-humid-val" class="text-white">50% RH</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Content and Sliders -->
+      <div class="lg:col-span-6 space-y-8 order-1 lg:order-2">
+        <div>
+          <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">
+            {{ section.settings.accent | default: "Climate Control" }}
+          </span>
+          <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">
+            {{ section.settings.heading | default: "ROOM CLIMATE DIAL" }}
+          </h2>
+          <p class="text-zinc-400 text-sm mt-4 leading-relaxed">
+            {{ section.settings.description | default: "Adhesive retention is a science. Slide your room's temperature and humidity to see exactly how your glue will behave and get recommendations to lock in that 8-week bond." }}
+          </p>
+        </div>
+
+        <!-- Temperature slider -->
+        <div class="space-y-3 bg-surfaceDark border border-zinc-900 p-5 rounded-2xl">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold tracking-widest uppercase text-zinc-400">1. Salon Room Temperature</span>
+            <span id="calc-temp-val" class="text-brandPink font-black text-sm">70°F</span>
+          </div>
+          <input type="range" id="calc-temp-slider" min="60" max="90" value="70" oninput="updateClimateCalculator()">
+          <div class="flex justify-between text-[8px] uppercase tracking-widest text-zinc-600">
+            <span>60°F (Cool)</span>
+            <span>75°F (Ideal)</span>
+            <span>90°F (Hot)</span>
+          </div>
+        </div>
+
+        <!-- Humidity slider -->
+        <div class="space-y-3 bg-surfaceDark border border-zinc-900 p-5 rounded-2xl">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold tracking-widest uppercase text-zinc-400">2. Salon Room Humidity</span>
+            <span id="calc-humid-val" class="text-brandPink font-black text-sm">50% RH</span>
+          </div>
+          <input type="range" id="calc-humid-slider" min="10" max="90" value="50" oninput="updateClimateCalculator()">
+          <div class="flex justify-between text-[8px] uppercase tracking-widest text-zinc-600">
+            <span>10% (Bone Dry)</span>
+            <span>50% (Ideal)</span>
+            <span>90% (Drenched)</span>
+          </div>
+        </div>
+
+        <!-- Diagnosis details card -->
+        <div class="glass-panel-pink p-5 rounded-2xl border border-brandPink/10 space-y-3">
+          <h5 class="text-xs font-bold uppercase tracking-widest text-brandPink flex items-center space-x-2">
+            <span>•</span> <span>RETENTION LOCK STATUS</span>
+          </h5>
+          <p id="calc-diagnosis-text" class="text-xs text-zinc-400 leading-relaxed font-medium">
+            Your lash room is currently at peak parameters. Adhesive dry time is highly stable at 0.5s - 1.0s. Retention will be maximum.
+          </p>
+          <div id="calc-recommendation-box" class="pt-3 border-t border-zinc-900/60 flex items-center justify-between text-xs font-bold uppercase tracking-widest">
+            <span class="text-[9px] uppercase tracking-widest text-zinc-500">Recommended Adhesive:</span>
+            <button onclick="addToCart('p2', 'Elite Retentive Adhesive', 45.00, '{{ 'lash_adhesive.png' | asset_url }}')" class="text-xs font-black text-brandPink uppercase hover:underline">
+              Elite Adhesive (Shop now) →
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Climate Calculator",
+  "settings": [
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Accent Title",
+      "default": "Climate Control"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "ROOM CLIMATE DIAL"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Adhesive retention is a science. Slide your room's temperature and humidity to see exactly how your glue will behave and get recommendations to lock in that 8-week bond."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Climate Diagnostics Calculator"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,122 @@
+<!-- sections/lash-quiz.liquid -->
+<section id="quiz-section" class="bg-zinc-950 py-24 select-none relative z-10 border-y border-zinc-900 reveal">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">
+      {{ section.settings.accent | default: "Find Your Vibe" }}
+    </span>
+    <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white mb-4">
+      {{ section.settings.heading | default: "LASH RITUAL FINDER" }}
+    </h2>
+    <p class="text-zinc-400 text-sm max-w-lg mx-auto mb-12">
+      {{ section.settings.description | default: "Stuck on curl specs or dry-time settings? Take this 1-minute diagnostic quiz to lock in the perfect configuration for your clients." }}
+    </p>
+
+    <!-- Quiz Container -->
+    <div id="quiz-container" class="bg-surfaceDark border border-zinc-800 rounded-2xl p-6 sm:p-8 max-w-xl mx-auto shadow-2xl relative min-h-[300px] flex flex-col justify-between">
+      
+      <!-- Slide: Question 1 -->
+      <div id="q-slide-1" class="quiz-slide space-y-6">
+        <div class="text-xs font-bold tracking-widest text-zinc-500 uppercase">Question 1 of 3</div>
+        <h3 class="text-xl font-bold text-white uppercase tracking-wide">What is your client's core style aesthetic?</h3>
+        <div class="grid grid-cols-1 gap-3">
+          <button onclick="nextQuizQuestion(1, 'natural')" class="w-full py-4 px-6 text-sm font-semibold tracking-wide uppercase border border-zinc-800 rounded-xl hover:border-brandPink hover:bg-brandPink/5 transition-all duration-300 text-left flex justify-between items-center group">
+            <span>Natural / Clean Girl</span>
+            <span class="text-brandPink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+          </button>
+          <button onclick="nextQuizQuestion(1, 'dramatic')" class="w-full py-4 px-6 text-sm font-semibold tracking-wide uppercase border border-zinc-800 rounded-xl hover:border-brandPink hover:bg-brandPink/5 transition-all duration-300 text-left flex justify-between items-center group">
+            <span>Dramatic Mega Volume</span>
+            <span class="text-brandPink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slide: Question 2 -->
+      <div id="q-slide-2" class="quiz-slide space-y-6 hidden">
+        <div class="text-xs font-bold tracking-widest text-zinc-500 uppercase">Question 2 of 3</div>
+        <h3 class="text-xl font-bold text-white uppercase tracking-wide">What is your technician experience level?</h3>
+        <div class="grid grid-cols-1 gap-3">
+          <button onclick="nextQuizQuestion(2, 'novice')" class="w-full py-4 px-6 text-sm font-semibold tracking-wide uppercase border border-zinc-800 rounded-xl hover:border-brandPink hover:bg-brandPink/5 transition-all duration-300 text-left flex justify-between items-center group">
+            <span>Classic Tech (Prefers 1-2s dry glue)</span>
+            <span class="text-brandPink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+          </button>
+          <button onclick="nextQuizQuestion(2, 'master')" class="w-full py-4 px-6 text-sm font-semibold tracking-wide uppercase border border-zinc-800 rounded-xl hover:border-brandPink hover:bg-brandPink/5 transition-all duration-300 text-left flex justify-between items-center group">
+            <span>Master Lash Artist (0.5s dry glue speed)</span>
+            <span class="text-brandPink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slide: Question 3 -->
+      <div id="q-slide-3" class="quiz-slide space-y-6 hidden">
+        <div class="text-xs font-bold tracking-widest text-zinc-500 uppercase">Question 3 of 3</div>
+        <h3 class="text-xl font-bold text-white uppercase tracking-wide">What curl parameter do you use most?</h3>
+        <div class="grid grid-cols-1 gap-3">
+          <button onclick="finishQuiz('ccurl')" class="w-full py-4 px-6 text-sm font-semibold tracking-wide uppercase border border-zinc-800 rounded-xl hover:border-brandPink hover:bg-brandPink/5 transition-all duration-300 text-left flex justify-between items-center group">
+            <span>C / CC Curl (Soft Lift)</span>
+            <span class="text-brandPink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+          </button>
+          <button onclick="finishQuiz('dcurl')" class="w-full py-4 px-6 text-sm font-semibold tracking-wide uppercase border border-zinc-800 rounded-xl hover:border-brandPink hover:bg-brandPink/5 transition-all duration-300 text-left flex justify-between items-center group">
+            <span>D Curl (Dramatic Curl)</span>
+            <span class="text-brandPink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slide: Result (Dynamic) -->
+      <div id="q-slide-result" class="quiz-slide space-y-6 hidden">
+        <div class="text-xs font-bold tracking-widest text-brandPink uppercase">YOUR RITUAL CONFIGURATION</div>
+        <h3 id="quiz-result-title" class="text-2xl font-bold text-white uppercase tracking-wide">RITUAL SILK LASH TRAY</h3>
+        
+        <div class="flex items-center space-x-4 bg-zinc-900 p-4 rounded-xl border border-zinc-800">
+          <img id="quiz-result-img" src="{{ 'lash_trays.png' | asset_url }}" alt="Recommended Product" class="h-20 w-20 object-cover bg-zinc-950 rounded border border-zinc-800">
+          <div class="text-left flex-grow">
+            <span class="text-xs text-zinc-500 uppercase tracking-wider font-semibold">Recommended Match</span>
+            <div id="quiz-result-desc" class="text-xs text-zinc-400 mt-1 leading-relaxed">Perfect parameters for clean, dramatic sets. Includes premium density matte fibers.</div>
+            <div id="quiz-result-price" class="text-sm font-bold text-brandPink mt-1">$22.00</div>
+          </div>
+        </div>
+
+        <div class="flex space-x-3 pt-2">
+          <button id="quiz-add-to-bag" class="flex-grow bg-brandPink text-black text-xs font-bold uppercase tracking-widest py-4 rounded-xl hover:bg-white hover:text-black transition-colors">
+            ADD RECOMMENDATION TO BAG
+          </button>
+          <button onclick="resetQuiz()" class="border border-zinc-800 text-zinc-400 hover:text-white px-5 rounded-xl transition-all text-xs font-bold uppercase tracking-wider">
+            Reset
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lash Quiz",
+  "settings": [
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Accent Title",
+      "default": "Find Your Vibe"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "LASH RITUAL FINDER"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Stuck on curl specs or dry-time settings? Take this 1-minute diagnostic quiz to lock in the perfect configuration for your clients."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lash Vibe Quiz"
+    }
+  ]
+}
+{% endschema %}

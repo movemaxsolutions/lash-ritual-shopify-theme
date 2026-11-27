@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lashes Ritual | Elite Eyelash Supplies for Gen Z Artists</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Obsessed with retention? Lashes Ritual supplies premium, cruelty-free, professional-grade eyelash extension trays, adhesives, and tweezers for elite lash technicians.">
+  <meta name="keywords" content="eyelash extensions, lash artist supplies, professional lash glue, lash tweezers, lashes ritual, gen z beauty">
+  <meta property="og:title" content="Lashes Ritual | Elite Eyelash Supplies">
+  <meta property="og:description" content="Shop premium, professional-grade eyelash extension supplies. Cruelty-free lash trays, tweezers, and adhesives designed for master lash artists.">
+  <meta property="og:type" content="website">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandPink: '#F98C9B',
+            surfaceDark: '#111111',
+            inputDark: '#1a1a1a',
+          },
+          fontFamily: {
+            heading: ['Oswald', 'Impact', 'sans-serif'],
+            accent: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Inter', 'Montserrat', 'sans-serif'],
+          },
+          animation: {
+            'marquee': 'marquee 25s linear infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Custom CSS animations and styles */
+    .elegant-cursive {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+    
+    .transition-all-300 {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+
+    /* Glowing effect */
+    .pink-glow {
+      box-shadow: 0 0 20px rgba(249, 140, 155, 0.4);
+    }
+    
+    .pink-glow-sm {
+      box-shadow: 0 0 10px rgba(249, 140, 155, 0.25);
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Premium Glassmorphism styling */
+    .glass-panel {
+      background: rgba(17, 17, 17, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .glass-panel-pink {
+      background: rgba(249, 140, 155, 0.03);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(249, 140, 155, 0.1);
+    }
+
+    /* Parallax Background */
+    .bg-parallax {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    @supports (-webkit-touch-callout: none) {
+      .bg-parallax {
+        background-attachment: scroll;
+      }
+    }
+
+    /* Custom Cursor trail styling for desktop only */
+    @media (min-width: 1024px) {
+      body {
+        cursor: none;
+      }
+      a, button, input, select, textarea, [onclick] {
+        cursor: none;
+      }
+      .custom-cursor {
+        width: 8px;
+        height: 8px;
+        background-color: #F98C9B;
+        border-radius: 50%;
+        position: fixed;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9999;
+        transition: width 0.1s, height 0.1s, background-color 0.1s;
+      }
+      .custom-cursor-follower {
+        width: 36px;
+        height: 36px;
+        border: 1.5px solid rgba(249, 140, 155, 0.4);
+        border-radius: 50%;
+        position: fixed;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9998;
+        transition: transform 0.12s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s, background-color 0.3s;
+      }
+      .custom-cursor-hover {
+        width: 12px;
+        height: 12px;
+        background-color: #FFFFFF;
+      }
+      .custom-cursor-follower-hover {
+        width: 48px;
+        height: 48px;
+        border-color: rgba(249, 140, 155, 0.8);
+        background-color: rgba(249, 140, 155, 0.08);
+      }
+    }
+
+    /* Range input styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+    }
+    input[type="range"]:focus {
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 4px;
+      cursor: pointer;
+      background: #27272a;
+      border-radius: 2px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      background: #F98C9B;
+      cursor: pointer;
+      -webkit-appearance: none;
+      margin-top: -6px;
+      box-shadow: 0 0 10px rgba(249, 140, 155, 0.6);
+      transition: transform 0.1s;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+
+    /* ===== PREMIUM TIER ENHANCEMENTS ===== */
+
+    /* Gradient text utility */
+    .text-gradient-pink {
+      background: linear-gradient(135deg, #F98C9B 0%, #ffffff 60%, #F98C9B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Animated counter numbers */
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Star ratings */
+    .star-rating {
+      color: #F98C9B;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    /* Trust badge strip */
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #71717a;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .trust-badge:hover { color: #F98C9B; }
+    .trust-badge svg { flex-shrink: 0; }
+
+    /* Bundle card hover lift */
+    .bundle-card {
+      transition: transform 0.3s cubic-bezier(0.25,1,0.5,1), border-color 0.3s;
+    }
+    .bundle-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Sticky CTA bar */
+    #sticky-cta {
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.25,1,0.5,1);
+    }
+    #sticky-cta.visible {
+      transform: translateY(0);
+    }
+
+    /* Shimmer skeleton loader for product cards (cosmetic) */
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .shimmer-line {
+      background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 4px;
+    }
+
+    /* Hotspot tooltip proper positioning */
+    .hotspot-tooltip.open {
+      opacity: 1 !important;
+      scale: 1 !important;
+      pointer-events: auto !important;
+    }
+
+    /* Pink underline accent on headings */
+    .heading-accent {
+      position: relative;
+      display: inline-block;
+    }
+    .heading-accent::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: #F98C9B;
+      border-radius: 2px;
+    }
+
+    /* Soft border glow on section separators */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(249,140,155,0.3) 50%, transparent 100%);
+    }
+
+    /* Product card badge pill */
+    .badge-sold-out {
+      background: #27272a;
+      color: #a1a1aa;
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-body selection:bg-brandPink selection:text-black min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor hidden lg:block" id="cursor"></div>
+  <div class="custom-cursor-follower hidden lg:block" id="cursor-follower"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all-300 bg-zinc-900 border border-brandPink/30 border-l-4 border-l-brandPink p-4 rounded shadow-2xl flex items-center space-x-3 pointer-events-none max-w-sm">
+    <div class="h-6 w-6 rounded-full bg-brandPink/10 text-brandPink flex items-center justify-center font-bold">✓</div>
+    <span id="toast-message" class="text-xs font-semibold tracking-wide uppercase">Item added to your ritual.</span>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="bg-brandPink text-black text-center py-2.5 px-4 text-xs tracking-[0.25em] font-black uppercase select-none relative z-40">
+    FREE SHIPPING ON ALL ORDERS OVER $50 // 10% OFF FOR SALONS
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-zinc-900/60 transition-all-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Left: Mobile Hamburger & Desktop Links -->
+      <div class="flex items-center space-x-6">
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-white hover:text-brandPink focus:outline-none transition-all-300" aria-label="Open mobile menu">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-widest font-bold">
+          <a href="#featured-products" class="hover:text-brandPink transition-all-300 relative group py-2">
+            Shop All
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+          <a href="#featured-products" class="hover:text-brandPink transition-all-300 relative group py-2">
+            Lash Trays
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+          <a href="#featured-products" class="hover:text-brandPink transition-all-300 relative group py-2">
+            Adhesives
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+          <a href="#featured-products" class="hover:text-brandPink transition-all-300 relative group py-2">
+            Tweezers
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+          <a href="#quiz-section" class="text-brandPink hover:text-white transition-all-300 relative group py-2 flex items-center space-x-1 font-black">
+            <span>Lash Quiz</span>
+          </a>
+          <a href="blog.html" class="hover:text-brandPink transition-all-300 relative group py-2">
+            Blog
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+          <a href="contact.html" class="hover:text-brandPink transition-all-300 relative group py-2">
+            Contact
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandPink transition-all-300 group-hover:w-full"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Center: Brand Logo -->
+      <div class="text-center">
+        <a href="#" class="inline-block group">
+          <h1 class="font-heading text-2xl sm:text-4xl tracking-tighter uppercase font-black">
+            <span class="text-white group-hover:text-zinc-300 transition-colors duration-300">Lashes</span>
+            <span class="text-brandPink font-accent elegant-cursive text-3xl sm:text-5xl tracking-normal normal-case ml-1 relative">
+              Ritual
+              <span class="absolute -top-1 -right-2 text-[8px] tracking-normal font-sans font-bold text-white uppercase border border-white px-1 py-0 rounded">PRO</span>
+            </span>
+          </h1>
+        </a>
+      </div>
+
+      <!-- Right: Utility Icons -->
+      <div class="flex items-center space-x-5 text-white">
+        <!-- Search Icon -->
+        <button id="search-btn" class="hover:text-brandPink transition-all-300 p-2" aria-label="Open search">
+          <svg class="h-5.5 w-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
+        <!-- Account Icon -->
+        <a href="#" class="hover:text-brandPink transition-all-300 p-2 hidden sm:inline-block" aria-label="Go to account">
+          <svg class="h-5.5 w-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </a>
+
+        <!-- Cart Icon with dynamic badge -->
+        <button id="cart-btn" class="hover:text-brandPink transition-all-300 p-2 relative" aria-label="Open cart">
+          <svg class="h-5.5 w-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span id="cart-badge" class="absolute -top-1 -right-1 bg-brandPink text-black text-[9px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center scale-0 transition-transform duration-300">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="fixed top-0 left-0 w-80 h-full bg-zinc-950 p-6 flex flex-col justify-between transform -translate-x-full transition-transform duration-300 ease-out shadow-2xl border-r border-zinc-900">
+      <div>
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="font-heading text-xl uppercase font-bold tracking-tight">
+            <span>Lashes</span> <span class="text-brandPink font-accent elegant-cursive text-2xl tracking-normal normal-case">Ritual</span>
+          </h2>
+          <button id="close-mobile-menu" class="text-zinc-400 hover:text-white transition-colors">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="flex flex-col space-y-6 text-sm uppercase tracking-widest font-bold">
+          <a href="#featured-products" class="mobile-nav-link hover:text-brandPink transition-colors">Shop All</a>
+          <a href="#featured-products" class="mobile-nav-link hover:text-brandPink transition-colors">Lash Trays</a>
+          <a href="#featured-products" class="mobile-nav-link hover:text-brandPink transition-colors">Adhesives</a>
+          <a href="#featured-products" class="mobile-nav-link hover:text-brandPink transition-colors">Tweezers</a>
+          <a href="#quiz-section" class="mobile-nav-link text-brandPink hover:text-white transition-colors">Lash Vibe Quiz</a>
+          <a href="blog.html" class="mobile-nav-link hover:text-brandPink transition-colors">Blog</a>
+          <a href="contact.html" class="mobile-nav-link hover:text-brandPink transition-colors">Contact</a>
+        </div>
+      </div>
+      <div class="border-t border-zinc-900 pt-6">
+        <a href="#" class="flex items-center space-x-3 text-zinc-400 hover:text-brandPink transition-colors mb-4">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span class="text-sm font-semibold tracking-wider uppercase">My Account</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="fixed inset-0 z-50 bg-black/95 opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-4">
+    <button id="close-search" class="absolute top-6 right-6 text-zinc-400 hover:text-white transition-colors" aria-label="Close search">
+      <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="w-full max-w-2xl text-center">
+      <h3 class="font-heading text-3xl uppercase font-bold tracking-wider mb-6 text-zinc-300">SEARCH OUR COLLECTION</h3>
+      <form id="search-form" onsubmit="event.preventDefault();" class="relative">
+        <input type="text" id="search-input" placeholder="Type here..." class="w-full bg-transparent border-b-2 border-zinc-800 focus:border-brandPink outline-none text-2xl py-3 text-center text-white placeholder-zinc-700 transition-colors font-medium">
+        <div class="mt-4 text-xs text-zinc-500 uppercase tracking-widest">Press Esc to close</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="fixed top-0 right-0 w-full sm:w-[450px] h-full bg-zinc-950 p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-out shadow-2xl border-l border-zinc-900">
+      
+      <!-- Cart Header -->
+      <div class="flex items-center justify-between pb-6 border-b border-zinc-900">
+        <h2 class="font-heading text-2xl uppercase font-bold tracking-wider">YOUR RITUAL BAG (<span id="cart-count">0</span>)</h2>
+        <button id="close-cart" class="text-zinc-400 hover:text-white transition-colors" aria-label="Close cart">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Items Container (Dynamic) -->
+      <div id="cart-items-container" class="flex-grow overflow-y-auto py-6 space-y-6">
+        <!-- Empty State -->
+        <div id="cart-empty-state" class="h-full flex flex-col items-center justify-center text-center text-zinc-500 space-y-4">
+          <svg class="h-16 w-16 stroke-1 stroke-zinc-700" fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <p class="text-sm font-semibold uppercase tracking-wider">Your bag is empty.</p>
+          <button id="continue-shopping" class="text-brandPink hover:text-rose-300 transition-colors uppercase tracking-widest text-xs font-black">Begin your ritual</button>
+        </div>
+      </div>
+
+      <!-- Cart Footer -->
+      <div id="cart-footer" class="border-t border-zinc-900 pt-6 space-y-4 hidden">
+        <div class="flex justify-between items-center text-sm font-semibold uppercase tracking-wider">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="text-brandPink text-lg font-bold">$0.00</span>
+        </div>
+        <p class="text-xs text-zinc-500">Shipping, taxes, and discounts calculated at checkout.</p>
+        <button onclick="alert('Proceeding to checkout mockup...')" class="w-full bg-brandPink text-black font-heading text-lg font-bold py-4 rounded-full tracking-wider hover:bg-white hover:text-black transition-colors uppercase">
+          PROCEED TO CHECKOUT
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Share/Save Lash Map Modal -->
+  <div id="share-map-modal" class="fixed inset-0 z-50 bg-black/95 opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-4">
+    <button onclick="closeShareMapModal()" class="absolute top-6 right-6 text-zinc-400 hover:text-white transition-colors" aria-label="Close modal">
+      <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="w-full max-w-md bg-zinc-950 border border-zinc-900 p-8 rounded-3xl text-center space-y-6 shadow-3xl">
+      <div class="space-y-1">
+        <span class="text-brandPink font-accent elegant-cursive text-lg">Signature Vibe Locked</span>
+        <h3 class="font-heading text-2xl uppercase font-black tracking-widest text-white">YOUR LASH MAP CARD</h3>
+      </div>
+
+      <!-- Lash Card Wrapper (Immersive print-like beauty card) -->
+      <div id="lash-card-export" class="bg-zinc-900 border-2 border-brandPink/30 p-6 rounded-2xl text-left space-y-5 relative overflow-hidden">
+        <!-- Abstract grid/lines decorative -->
+        <div class="absolute -right-12 -top-12 w-28 h-28 rounded-full bg-brandPink/5 filter blur-xl"></div>
+        
+        <div class="flex justify-between items-start">
+          <div>
+            <h4 class="font-heading text-lg font-black text-white tracking-wide uppercase" id="card-preset-title">CAT EYE STYLE</h4>
+            <span class="text-[9px] uppercase tracking-widest text-brandPink font-bold" id="card-curl-profile">D CURL PROFILE</span>
+          </div>
+          <span class="text-[8px] font-sans font-bold text-white uppercase border border-white px-1.5 py-0.5 rounded">LASH CARD</span>
+        </div>
+
+        <!-- Length Sectors Grid -->
+        <div class="bg-black/40 border border-zinc-950 p-4 rounded-xl space-y-2 text-xs">
+          <span class="text-[8px] font-black uppercase tracking-widest text-zinc-500 block">Length Distribution</span>
+          <div class="grid grid-cols-5 gap-1 text-center font-bold font-mono text-white">
+            <div class="bg-zinc-950/60 py-2 border border-zinc-900 rounded"><span class="text-[7px] font-sans text-zinc-500 block uppercase font-bold font-semibold text-zinc-400">Z1</span><span id="card-z-1">9mm</span></div>
+            <div class="bg-zinc-950/60 py-2 border border-zinc-900 rounded"><span class="text-[7px] font-sans text-zinc-500 block uppercase font-bold font-semibold text-zinc-400">Z2</span><span id="card-z-2">11mm</span></div>
+            <div class="bg-zinc-950/60 py-2 border border-zinc-900 rounded"><span class="text-[7px] font-sans text-zinc-500 block uppercase font-bold font-semibold text-zinc-400">Z3</span><span id="card-z-3">13mm</span></div>
+            <div class="bg-zinc-950/60 py-2 border border-zinc-900 rounded"><span class="text-[7px] font-sans text-zinc-500 block uppercase font-bold font-semibold text-zinc-400">Z4</span><span id="card-z-4">14mm</span></div>
+            <div class="bg-zinc-950/60 py-2 border border-zinc-900 rounded"><span class="text-[7px] font-sans text-zinc-500 block uppercase font-bold font-semibold text-zinc-400">Z5</span><span id="card-z-5">15mm</span></div>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center text-[8px] uppercase tracking-widest text-zinc-500 pt-2 border-t border-zinc-950">
+          <div>Approved by Lashes Ritual</div>
+          <div class="font-bold text-white">RITUAL-#592</div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button onclick="downloadLashCardMock()" class="w-full bg-white text-black font-heading text-sm font-black py-4 rounded-xl tracking-wider hover:bg-brandPink hover:text-black transition-colors uppercase">
+          Download PDF Lash Card 💾
+        </button>
+        <button onclick="copyRitualShareCode()" class="w-full border border-zinc-800 text-zinc-400 text-xs font-bold py-3.5 rounded-xl tracking-wider hover:text-white transition-colors uppercase">
+          Copy Config Code
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-grow">
+    
+    <!-- ===== STICKY CTA BAR (appears after scroll past hero) ===== -->
+    <div id="sticky-cta" class="fixed bottom-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-md border-t border-zinc-800 px-4 py-3 flex items-center justify-between max-w-screen">
+      <div class="flex items-center space-x-4">
+        <img src="images/lash_adhesive.png" alt="Elite Adhesive" class="h-10 w-10 object-cover rounded-lg border border-zinc-800">
+        <div>
+          <p class="text-xs font-black text-white uppercase tracking-wider">Elite Retentive Adhesive</p>
+          <p class="text-[10px] text-zinc-500 font-semibold">0.5s dry time · 8-week bond</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-3">
+        <span class="text-brandPink font-black text-sm">$45.00</span>
+        <button onclick="addToCart('p2','Elite Retentive Adhesive',45.00,'images/lash_adhesive.png')" class="bg-brandPink text-black text-[10px] font-black uppercase tracking-widest px-5 py-2.5 rounded-full hover:bg-white transition-colors pink-glow-sm active:scale-95">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+      <!-- Background Image -->
+      <div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-[10000ms]" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.85)), url('images/lash_hero_bg.png');"></div>
+      
+      <!-- Overlay Gradient/Effects -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/20 z-0"></div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 text-center max-w-4xl px-4 mx-auto select-none mt-12">
+        <span class="text-brandPink font-accent elegant-cursive text-2xl md:text-3xl block mb-3 animate-pulse">Experience Elegance</span>
+        <h2 class="font-heading text-5xl md:text-8xl font-black uppercase tracking-tighter text-white leading-none mb-6">
+          YOUR NEW<br>
+          <span class="text-brandPink relative inline-block">
+            LASH RITUAL
+            <span class="absolute -bottom-2 left-0 w-full h-1.5 bg-brandPink/30 rounded"></span>
+          </span>
+        </h2>
+        <p class="text-zinc-300 max-w-xl mx-auto text-sm md:text-base tracking-wide font-medium mb-8 leading-relaxed">
+          Uncompromised precision. Cruelty-free luxury. Professional extension supplies engineered for master lash technicians and discerning beauty artists.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+          <a href="#featured-products" class="w-full sm:w-auto inline-block bg-brandPink text-black text-xs font-black uppercase tracking-[0.2em] px-10 py-4 rounded-full hover:bg-white hover:text-black transition-all-300 shadow-lg hover:scale-105 active:scale-95">
+            SHOP THE COLLECTION
+          </a>
+          <a href="#quiz-section" class="w-full sm:w-auto inline-block border border-zinc-700 text-white text-xs font-black uppercase tracking-[0.2em] px-10 py-4 rounded-full hover:bg-white hover:text-black hover:border-white transition-all-300 active:scale-95">
+            FIND YOUR CURL
+          </a>
+        </div>
+      </div>
+      
+      <!-- Subtle Scroll Down Indicator -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden md:block">
+        <a href="#value-proposition" class="text-zinc-500 hover:text-brandPink transition-colors flex flex-col items-center space-y-1">
+          <span class="text-[9px] uppercase tracking-[0.25em] font-semibold">Scroll Down</span>
+          <svg class="h-5 w-5 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Infinite Scroll Marquee Ticker (Gen Z Trend) -->
+    <div class="bg-zinc-900 border-y border-zinc-800 py-3.5 overflow-x-hidden select-none relative z-10">
+      <div class="flex whitespace-nowrap animate-marquee font-heading text-sm font-bold tracking-[0.25em] text-brandPink/90">
+        <span class="mx-4">100% VEGAN •</span>
+        <span class="mx-4">CRUELTY FREE •</span>
+        <span class="mx-4">RETENTION UP TO 8 WEEKS •</span>
+        <span class="mx-4">MASTER LASH ARTIST APPROVED •</span>
+        <span class="mx-4">FAST GLOBAL DISPATCH •</span>
+        <span class="mx-4">100% VEGAN •</span>
+        <span class="mx-4">CRUELTY FREE •</span>
+        <span class="mx-4">RETENTION UP TO 8 WEEKS •</span>
+        <span class="mx-4">MASTER LASH ARTIST APPROVED •</span>
+        <span class="mx-4">FAST GLOBAL DISPATCH •</span>
+      </div>
+    </div>
+
+    <!-- ===== TRUST BADGE STRIP ===== -->
+    <div class="bg-black border-y border-zinc-900 py-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 items-center justify-items-center">
+          <div class="trust-badge">
+            <svg class="h-5 w-5 text-brandPink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <span>100% Secure Checkout</span>
+          </div>
+          <div class="trust-badge">
+            <svg class="h-5 w-5 text-brandPink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>Free Returns &amp; Exchanges</span>
+          </div>
+          <div class="trust-badge">
+            <svg class="h-5 w-5 text-brandPink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>24hr Express Dispatch</span>
+          </div>
+          <div class="trust-badge">
+            <svg class="h-5 w-5 text-brandPink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+            <span>Pay with Klarna &amp; Afterpay</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Value Proposition Banners -->
+    <section id="value-proposition" class="bg-zinc-950 py-16 select-none relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Card 1 -->
+          <div class="bg-surfaceDark border border-zinc-900 p-8 rounded-lg text-center flex flex-col items-center group hover:border-brandPink/30 transition-all-300">
+            <div class="h-14 w-14 rounded-full bg-brandPink/5 flex items-center justify-center text-brandPink mb-5 group-hover:bg-brandPink group-hover:text-black transition-all-300">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl uppercase font-bold tracking-wider text-white mb-3">Cruelty-Free</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed max-w-xs">
+              100% ethically sourced premium silk and mink fibers, constructed with zero animal testing.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-surfaceDark border border-zinc-900 p-8 rounded-lg text-center flex flex-col items-center group hover:border-brandPink/30 transition-all-300">
+            <div class="h-14 w-14 rounded-full bg-brandPink/5 flex items-center justify-center text-brandPink mb-5 group-hover:bg-brandPink group-hover:text-black transition-all-300">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl uppercase font-bold tracking-wider text-white mb-3">Professional Grade</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed max-w-xs">
+              Meticulously crafted items approved by master artists for optimal retention and seamless application.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-surfaceDark border border-zinc-900 p-8 rounded-lg text-center flex flex-col items-center group hover:border-brandPink/30 transition-all-300">
+            <div class="h-14 w-14 rounded-full bg-brandPink/5 flex items-center justify-center text-brandPink mb-5 group-hover:bg-brandPink group-hover:text-black transition-all-300">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl uppercase font-bold tracking-wider text-white mb-3">Fast Shipping</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed max-w-xs">
+              Orders dispatched within 24 hours. Express shipping options globally to keep your salon fully stocked.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ANIMATED STATS COUNTER SECTION ===== -->
+    <section id="stats-section" class="bg-black border-y border-zinc-900 py-16 select-none">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+          <div class="space-y-2">
+            <div class="font-heading text-4xl sm:text-5xl font-black text-gradient-pink stat-number" data-target="15000" data-suffix="+">0+</div>
+            <div class="text-[10px] uppercase tracking-[0.25em] font-bold text-zinc-500">Artists Worldwide</div>
+          </div>
+          <div class="space-y-2">
+            <div class="font-heading text-4xl sm:text-5xl font-black text-gradient-pink stat-number" data-target="8" data-suffix=" Weeks">0 Weeks</div>
+            <div class="text-[10px] uppercase tracking-[0.25em] font-bold text-zinc-500">Max Retention</div>
+          </div>
+          <div class="space-y-2">
+            <div class="font-heading text-4xl sm:text-5xl font-black text-gradient-pink stat-number" data-target="4.9" data-suffix="/5" data-decimal="1">0/5</div>
+            <div class="text-[10px] uppercase tracking-[0.25em] font-bold text-zinc-500">Average Rating</div>
+          </div>
+          <div class="space-y-2">
+            <div class="font-heading text-4xl sm:text-5xl font-black text-gradient-pink stat-number" data-target="50" data-suffix="+ Countries">0+ Countries</div>
+            <div class="text-[10px] uppercase tracking-[0.25em] font-bold text-zinc-500">Global Shipping</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parallax Statement Banner 1 -->
+    <section class="relative h-[45vh] bg-parallax flex items-center justify-center overflow-hidden my-12" style="background-image: url('images/model_creative.png');">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-black/80"></div>
+      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto space-y-4 reveal">
+        <span class="text-brandPink font-accent elegant-cursive text-xl md:text-2xl block">The Art of the Bond</span>
+        <h2 class="font-heading text-4xl md:text-6xl font-black uppercase tracking-tight text-white leading-none">
+          UNCOMPROMISING RETENTION
+        </h2>
+        <p class="text-zinc-300 text-xs md:text-sm font-semibold uppercase tracking-[0.25em] max-w-xl mx-auto leading-relaxed">
+          Flawless styling and deep carbon matte finishes engineered to elevate your signature lash sets.
+        </p>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Shop the Look / Interactive Image Hotspots (Gen Z/Modern UX) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Text details -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-brandPink font-accent elegant-cursive text-xl block">Get the Signature Glow</span>
+          <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">SHOP THE LOOK</h2>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Click the glowing hotspots on our lookbook model to discover the exact products used to create this dramatic, textured lash set. From tray parameters to adhesives, we make replication seamless.
+          </p>
+          <div class="pt-4 border-t border-zinc-900 space-y-4">
+            <div class="flex items-center space-x-3 text-xs tracking-wider uppercase text-zinc-500">
+              <span class="h-2 w-2 rounded-full bg-brandPink animate-ping"></span>
+              <span>Click on the blinking hotspots</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hotspot Image Wrapper -->
+        <div class="lg:col-span-7 flex justify-center">
+          <div class="relative w-full max-w-xl aspect-[4/5] bg-zinc-950 rounded-lg overflow-hidden border border-zinc-900 shadow-2xl group">
+            <img src="images/model_close_up.png" alt="Lashes Ritual Signature Look Model" class="w-full h-full object-cover">
+            
+            <!-- Hotspot 1: Lashes (Product: Silk Lash Tray) -->
+            <div class="absolute top-[38%] left-[48%] -translate-x-1/2 -translate-y-1/2 z-20">
+              <button onclick="toggleHotspot('hotspot-tooltip-1')" class="h-6 w-6 rounded-full bg-brandPink/80 flex items-center justify-center text-black font-bold focus:outline-none pink-glow animate-bounce" aria-label="Lash Tray Hotspot">
+                +
+              </button>
+              <!-- Tooltip container -->
+              <div id="hotspot-tooltip-1" class="hotspot-tooltip absolute bottom-8 left-1/2 -translate-x-1/2 w-64 bg-zinc-950 border border-zinc-800 rounded p-4 shadow-3xl opacity-0 scale-95 pointer-events-none transition-all duration-300 z-30">
+                <div class="flex items-center space-x-3">
+                  <img src="images/lash_trays.png" alt="Silk Lash Tray" class="h-12 w-12 object-cover rounded bg-zinc-900">
+                  <div class="flex-grow">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Ritual Silk Lash Tray</h4>
+                    <span class="text-xs font-bold text-brandPink">$22.00</span>
+                  </div>
+                </div>
+                <button class="quick-add-from-hotspot w-full mt-3 bg-brandPink text-black text-[10px] font-black uppercase py-2 rounded tracking-widest hover:bg-white transition-colors" data-id="p1" data-name="Ritual Silk Lash Tray" data-price="22.00" data-img="images/lash_trays.png">
+                  Add to bag +
+                </button>
+              </div>
+            </div>
+
+            <!-- Hotspot 2: Adhesive Glue (Product: Adhesive) -->
+            <div class="absolute top-[68%] left-[75%] -translate-x-1/2 -translate-y-1/2 z-20">
+              <button onclick="toggleHotspot('hotspot-tooltip-2')" class="h-6 w-6 rounded-full bg-brandPink/80 flex items-center justify-center text-black font-bold focus:outline-none pink-glow animate-bounce" style="animation-delay: 1s;" aria-label="Adhesive Hotspot">
+                +
+              </button>
+              <div id="hotspot-tooltip-2" class="hotspot-tooltip absolute bottom-8 left-1/2 -translate-x-1/2 w-64 bg-zinc-950 border border-zinc-800 rounded p-4 shadow-3xl opacity-0 scale-95 pointer-events-none transition-all duration-300 z-30">
+                <div class="flex items-center space-x-3">
+                  <img src="images/lash_adhesive.png" alt="Elite Adhesive" class="h-12 w-12 object-cover rounded bg-zinc-900">
+                  <div class="flex-grow">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Elite Adhesive</h4>
+                    <span class="text-xs font-bold text-brandPink">$45.00</span>
+                  </div>
+                </div>
+                <button class="quick-add-from-hotspot w-full mt-3 bg-brandPink text-black text-[10px] font-black uppercase py-2 rounded tracking-widest hover:bg-white transition-colors" data-id="p2" data-name="Elite Retentive Adhesive" data-price="45.00" data-img="images/lash_adhesive.png">
+                  Add to bag +
+                </button>
+              </div>
+            </div>
+
+            <!-- Hotspot 3: Tweezers (Product: Tweezers) -->
+            <div class="absolute top-[25%] left-[28%] -translate-x-1/2 -translate-y-1/2 z-20">
+              <button onclick="toggleHotspot('hotspot-tooltip-3')" class="h-6 w-6 rounded-full bg-brandPink/80 flex items-center justify-center text-black font-bold focus:outline-none pink-glow animate-bounce" style="animation-delay: 2s;" aria-label="Tweezers Hotspot">
+                +
+              </button>
+              <div id="hotspot-tooltip-3" class="hotspot-tooltip absolute bottom-8 left-1/2 -translate-x-1/2 w-64 bg-zinc-950 border border-zinc-800 rounded p-4 shadow-3xl opacity-0 scale-95 pointer-events-none transition-all duration-300 z-30">
+                <div class="flex items-center space-x-3">
+                  <img src="images/lash_tweezers.png" alt="Boot Tweezers" class="h-12 w-12 object-cover rounded bg-zinc-900">
+                  <div class="flex-grow">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider">Black Velvet Tweezers</h4>
+                    <span class="text-xs font-bold text-brandPink">$32.00</span>
+                  </div>
+                </div>
+                <button class="quick-add-from-hotspot w-full mt-3 bg-brandPink text-black text-[10px] font-black uppercase py-2 rounded tracking-widest hover:bg-white transition-colors" data-id="p3" data-name="Black Velvet Boot Tweezers" data-price="32.00" data-img="images/lash_tweezers.png">
+                  Add to bag +
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Before/After Lash Set visualizer split slider -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-zinc-900 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Text Content -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-brandPink font-accent elegant-cursive text-xl block">The Transformation</span>
+          <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">RETENTION REVEAL</h2>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Drag the sliding handle to inspect the power of Lashes Ritual. Witness the contrast between natural sparse lashes and a full, fluffy premium volume set styled by our master extensions.
+          </p>
+          <div class="space-y-4 pt-4 border-t border-zinc-900">
+            <div class="flex items-center space-x-3 text-xs tracking-wider uppercase text-zinc-500">
+              <span class="h-2 w-2 rounded-full bg-brandPink animate-pulse"></span>
+              <span>Interactive comparison slider</span>
+            </div>
+            <div class="flex space-x-6 text-xs font-bold uppercase tracking-widest text-zinc-400">
+              <div><span class="text-zinc-600 block">Left Side</span> Natural</div>
+              <div><span class="text-brandPink block">Right Side</span> Glamour Set</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Draggable Image Slider Wrapper -->
+        <div class="lg:col-span-7 flex justify-center">
+          <div id="before-after-slider" class="relative w-full max-w-xl aspect-[4/3] rounded-2xl overflow-hidden border border-zinc-900 shadow-3xl select-none group">
+            
+            <!-- Before Image (Base) -->
+            <img src="images/tech_work.png" alt="Before Lash extensions" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+            <div class="absolute top-4 left-4 bg-black/60 backdrop-blur-sm border border-zinc-800 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full text-zinc-400">
+              Natural Base
+            </div>
+
+            <!-- After Image (Overlay Clip) -->
+            <div id="after-img-clip" class="absolute inset-y-0 right-0 left-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 0 0 50%);">
+              <img src="images/model_close_up.png" alt="After Lash extensions" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+              <div class="absolute top-4 right-4 bg-brandPink/95 text-black text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full shadow-lg">
+                Ritual volume set
+              </div>
+            </div>
+
+            <!-- Draggable Split Bar Handle -->
+            <div id="slider-handle" class="absolute inset-y-0 w-1 bg-brandPink shadow-2xl cursor-ew-resize flex items-center justify-center pointer-events-auto" style="left: 50%;">
+              <div class="w-8 h-8 rounded-full bg-brandPink border-4 border-black text-black flex items-center justify-center font-bold text-xs shadow-3xl">
+                ⇄
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Featured Products Grid -->
+    <section id="featured-products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 reveal">
+      
+      <!-- Section Title -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-zinc-900 pb-6">
+        <div>
+          <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">Technician Favourites</span>
+          <h2 class="font-heading text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">BEST SELLERS</h2>
+        </div>
+        <a href="#featured-products" class="text-xs uppercase tracking-[0.2em] font-semibold text-brandPink hover:text-white transition-colors duration-300 mt-4 md:mt-0 flex items-center space-x-1">
+          <span>View All Products</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <!-- 4-Column Product Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12">
+        
+    <!-- ✦ STAR RATINGS added to Product 1 -->
+        <div class="product-card group flex flex-col relative" data-id="p1" data-name="Ritual Silk Lash Tray" data-price="22.00" data-img="images/lash_trays.png">
+          <div class="relative w-full aspect-square bg-surfaceDark overflow-hidden rounded-md border border-zinc-900 group-hover:border-zinc-800 transition-all-300">
+            <img src="images/lash_trays.png" alt="Ritual Silk Lash Tray" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-2 left-2 bg-brandPink text-black text-[9px] font-black uppercase px-2.5 py-1 rounded">HOT</span>
+            <button class="quick-add-btn absolute inset-x-4 bottom-4 bg-white text-black text-xs font-bold py-3 uppercase tracking-widest rounded shadow-xl opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all-300 hover:bg-brandPink hover:text-black hidden md:block">
+              Quick Add +
+            </button>
+          </div>
+          <div class="mt-4 flex flex-col flex-grow">
+            <h3 class="text-sm font-semibold tracking-wide text-zinc-100 group-hover:text-brandPink transition-colors">Ritual Silk Lash Tray</h3>
+            <span class="text-xs text-zinc-500 uppercase mt-1 font-medium tracking-widest">Matte Deep Black | D-Curl</span>
+            <div class="flex items-center space-x-1.5 mt-1.5">
+              <span class="star-rating">★★★★★</span>
+              <span class="text-[10px] text-zinc-500">(2,341)</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-brandPink font-bold text-sm">$22.00</span>
+              <button class="quick-add-btn md:hidden text-brandPink hover:text-white p-1" aria-label="Add to cart">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card group flex flex-col relative" data-id="p2" data-name="Elite Retentive Adhesive" data-price="45.00" data-img="images/lash_adhesive.png">
+          <div class="relative w-full aspect-square bg-surfaceDark overflow-hidden rounded-md border border-zinc-900 group-hover:border-zinc-800 transition-all-300">
+            <img src="images/lash_adhesive.png" alt="Elite Retentive Adhesive" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-2 left-2 bg-zinc-800 text-white text-[9px] font-black uppercase px-2.5 py-1 rounded">0.5s DRY TIME</span>
+            <button class="quick-add-btn absolute inset-x-4 bottom-4 bg-white text-black text-xs font-bold py-3 uppercase tracking-widest rounded shadow-xl opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all-300 hover:bg-brandPink hover:text-black hidden md:block">
+              Quick Add +
+            </button>
+          </div>
+          <div class="mt-4 flex flex-col flex-grow">
+            <h3 class="text-sm font-semibold tracking-wide text-zinc-100 group-hover:text-brandPink transition-colors">Elite Retentive Adhesive</h3>
+            <span class="text-xs text-zinc-500 uppercase mt-1 font-medium tracking-widest">Master Level Bonding | 5ml</span>
+            <div class="flex items-center space-x-1.5 mt-1.5">
+              <span class="star-rating">★★★★★</span>
+              <span class="text-[10px] text-zinc-500">(1,892)</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-brandPink font-bold text-sm">$45.00</span>
+              <button class="quick-add-btn md:hidden text-brandPink hover:text-white p-1" aria-label="Add to cart">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card group flex flex-col relative" data-id="p3" data-name="Black Velvet Boot Tweezers" data-price="32.00" data-img="images/lash_tweezers.png">
+          <div class="relative w-full aspect-square bg-surfaceDark overflow-hidden rounded-md border border-zinc-900 group-hover:border-zinc-800 transition-all-300">
+            <img src="images/lash_tweezers.png" alt="Black Velvet Boot Tweezers" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <span class="absolute top-2 left-2 bg-white text-black text-[9px] font-black uppercase px-2.5 py-1 rounded">BESTSELLER</span>
+            <button class="quick-add-btn absolute inset-x-4 bottom-4 bg-white text-black text-xs font-bold py-3 uppercase tracking-widest rounded shadow-xl opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all-300 hover:bg-brandPink hover:text-black hidden md:block">
+              Quick Add +
+            </button>
+          </div>
+          <div class="mt-4 flex flex-col flex-grow">
+            <h3 class="text-sm font-semibold tracking-wide text-zinc-100 group-hover:text-brandPink transition-colors">Black Velvet Boot Tweezers</h3>
+            <span class="text-xs text-zinc-500 uppercase mt-1 font-medium tracking-widest">Hand-Tested Precision Grip</span>
+            <div class="flex items-center space-x-1.5 mt-1.5">
+              <span class="star-rating">★★★★★</span>
+              <span class="text-[10px] text-zinc-500">(967)</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-brandPink font-bold text-sm">$32.00</span>
+              <button class="quick-add-btn md:hidden text-brandPink hover:text-white p-1" aria-label="Add to cart">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card group flex flex-col relative" data-id="p4" data-name="Cleanse Ritual Lash Shampoo" data-price="18.00" data-img="images/lash_cleanser.png">
+          <div class="relative w-full aspect-square bg-surfaceDark overflow-hidden rounded-md border border-zinc-900 group-hover:border-zinc-800 transition-all-300">
+            <img src="images/lash_cleanser.png" alt="Cleanse Ritual Lash Shampoo" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <button class="quick-add-btn absolute inset-x-4 bottom-4 bg-white text-black text-xs font-bold py-3 uppercase tracking-widest rounded shadow-xl opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all-300 hover:bg-brandPink hover:text-black hidden md:block">
+              Quick Add +
+            </button>
+          </div>
+          <div class="mt-4 flex flex-col flex-grow">
+            <h3 class="text-sm font-semibold tracking-wide text-zinc-100 group-hover:text-brandPink transition-colors">Cleanse Ritual Lash Shampoo</h3>
+            <span class="text-xs text-zinc-500 uppercase mt-1 font-medium tracking-widest">Foaming Cleanser | Hypoallergenic</span>
+            <div class="flex items-center space-x-1.5 mt-1.5">
+              <span class="star-rating">★★★★☆</span>
+              <span class="text-[10px] text-zinc-500">(488)</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-brandPink font-bold text-sm">$18.00</span>
+              <button class="quick-add-btn md:hidden text-brandPink hover:text-white p-1" aria-label="Add to cart">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== BUNDLE & SAVE SECTION ===== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-zinc-900 reveal">
+      <div class="text-center mb-14">
+        <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">Curated Starter Kits</span>
+        <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white heading-accent">BUNDLE &amp; SAVE</h2>
+        <p class="text-zinc-400 text-sm max-w-lg mx-auto mt-8">Save up to 20% when you build your complete lash ritual setup. Kits trusted by technicians in 50+ countries.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Bundle 1 -->
+        <div class="bundle-card bg-zinc-950 border border-zinc-800 rounded-2xl p-8 flex flex-col space-y-6 hover:border-brandPink/40">
+          <div>
+            <span class="text-[9px] font-black uppercase tracking-widest text-zinc-500">Starter Kit</span>
+            <h3 class="font-heading text-2xl font-black uppercase tracking-wide text-white mt-1">The Essentials</h3>
+            <p class="text-zinc-500 text-xs mt-2 leading-relaxed">Everything to start building premium lash sets from day one.</p>
+          </div>
+          <ul class="space-y-3 text-xs font-semibold text-zinc-300 border-t border-zinc-900 pt-5">
+            <li class="flex items-center justify-between"><span>Ritual Silk Lash Tray</span><span class="text-zinc-500 line-through">$22</span></li>
+            <li class="flex items-center justify-between"><span>Cleanse Ritual Shampoo</span><span class="text-zinc-500 line-through">$18</span></li>
+          </ul>
+          <div class="flex items-end justify-between border-t border-zinc-900 pt-4">
+            <div>
+              <span class="text-xs text-zinc-500 uppercase tracking-wider block">Bundle Price</span>
+              <span class="font-heading text-3xl font-black text-brandPink">$32</span>
+              <span class="text-[10px] text-green-400 font-bold ml-2">SAVE 20%</span>
+            </div>
+            <button onclick="addToCart('p1','Essentials Bundle',32.00,'images/lash_trays.png')" class="bg-brandPink text-black text-[10px] font-black uppercase tracking-widest px-5 py-3 rounded-xl hover:bg-white transition-colors active:scale-95">
+              Add Bundle
+            </button>
+          </div>
+        </div>
+
+        <!-- Bundle 2 (FEATURED) -->
+        <div class="bundle-card bg-zinc-950 border-2 border-brandPink rounded-2xl p-8 flex flex-col space-y-6 relative pink-glow-sm">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brandPink text-black text-[9px] font-black uppercase tracking-widest px-4 py-1 rounded-full">Most Popular</div>
+          <div>
+            <span class="text-[9px] font-black uppercase tracking-widest text-brandPink">Pro Kit</span>
+            <h3 class="font-heading text-2xl font-black uppercase tracking-wide text-white mt-1">The Pro Setup</h3>
+            <p class="text-zinc-500 text-xs mt-2 leading-relaxed">The complete arsenal for master technicians demanding perfection.</p>
+          </div>
+          <ul class="space-y-3 text-xs font-semibold text-zinc-300 border-t border-zinc-900 pt-5">
+            <li class="flex items-center justify-between"><span>Ritual Silk Lash Tray</span><span class="text-zinc-500 line-through">$22</span></li>
+            <li class="flex items-center justify-between"><span>Elite Retentive Adhesive</span><span class="text-zinc-500 line-through">$45</span></li>
+            <li class="flex items-center justify-between"><span>Black Velvet Tweezers</span><span class="text-zinc-500 line-through">$32</span></li>
+          </ul>
+          <div class="flex items-end justify-between border-t border-zinc-900 pt-4">
+            <div>
+              <span class="text-xs text-zinc-500 uppercase tracking-wider block">Bundle Price</span>
+              <span class="font-heading text-3xl font-black text-brandPink">$79</span>
+              <span class="text-[10px] text-green-400 font-bold ml-2">SAVE 18%</span>
+            </div>
+            <button onclick="addToCart('p2','Pro Setup Bundle',79.00,'images/lash_adhesive.png')" class="bg-brandPink text-black text-[10px] font-black uppercase tracking-widest px-5 py-3 rounded-xl hover:bg-white transition-colors active:scale-95">
+              Add Bundle
+            </button>
+          </div>
+        </div>
+
+        <!-- Bundle 3 -->
+        <div class="bundle-card bg-zinc-950 border border-zinc-800 rounded-2xl p-8 flex flex-col space-y-6 hover:border-brandPink/40">
+          <div>
+            <span class="text-[9px] font-black uppercase tracking-widest text-zinc-500">Salon Kit</span>
+            <h3 class="font-heading text-2xl font-black uppercase tracking-wide text-white mt-1">Full Salon Supply</h3>
+            <p class="text-zinc-500 text-xs mt-2 leading-relaxed">Bulk value for high-volume salons. Includes 2x adhesive for double the bookings.</p>
+          </div>
+          <ul class="space-y-3 text-xs font-semibold text-zinc-300 border-t border-zinc-900 pt-5">
+            <li class="flex items-center justify-between"><span>3x Ritual Silk Lash Tray</span><span class="text-zinc-500 line-through">$66</span></li>
+            <li class="flex items-center justify-between"><span>2x Elite Adhesive</span><span class="text-zinc-500 line-through">$90</span></li>
+            <li class="flex items-center justify-between"><span>Black Velvet Tweezers</span><span class="text-zinc-500 line-through">$32</span></li>
+            <li class="flex items-center justify-between"><span>Cleanse Ritual Shampoo</span><span class="text-zinc-500 line-through">$18</span></li>
+          </ul>
+          <div class="flex items-end justify-between border-t border-zinc-900 pt-4">
+            <div>
+              <span class="text-xs text-zinc-500 uppercase tracking-wider block">Bundle Price</span>
+              <span class="font-heading text-3xl font-black text-brandPink">$168</span>
+              <span class="text-[10px] text-green-400 font-bold ml-2">SAVE 20%</span>
+            </div>
+            <button onclick="addToCart('p1','Full Salon Bundle',168.00,'images/lash_trays.png')" class="bg-brandPink text-black text-[10px] font-black uppercase tracking-widest px-5 py-3 rounded-xl hover:bg-white transition-colors active:scale-95">
+              Add Bundle
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NEW SECTION: High-Fidelity Lash Map Designer (Interactive Graphic Utility) -->
+    <section id="lash-map-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-zinc-900 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Interactive Controls -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">Artistry Studio</span>
+            <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">LASH MAP DESIGNER</h2>
+            <p class="text-zinc-400 text-sm mt-4 leading-relaxed">
+              Map your sets before you tape down. Pick a style preset, adjust curl lift, and customize sector lengths to export a look card for your client records.
+            </p>
+          </div>
+
+          <!-- Style Presets Selection -->
+          <div class="space-y-3">
+            <span class="text-xs font-bold tracking-widest uppercase text-zinc-500 block">1. Choose Style Preset</span>
+            <div class="grid grid-cols-2 gap-2 text-xs font-black uppercase tracking-widest">
+              <button onclick="applyMapPreset('cat')" class="preset-btn py-3 px-4 bg-brandPink text-black border border-brandPink rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98]">
+                Cat Eye
+              </button>
+              <button onclick="applyMapPreset('doll')" class="preset-btn py-3 px-4 bg-zinc-900 border border-zinc-800 text-zinc-300 rounded-xl transition-all hover:border-brandPink/40 hover:scale-[1.02] active:scale-[0.98]">
+                Doll Eye
+              </button>
+              <button onclick="applyMapPreset('squirrel')" class="preset-btn py-3 px-4 bg-zinc-900 border border-zinc-800 text-zinc-300 rounded-xl transition-all hover:border-brandPink/40 hover:scale-[1.02] active:scale-[0.98]">
+                Squirrel
+              </button>
+              <button onclick="applyMapPreset('wispy')" class="preset-btn py-3 px-4 bg-zinc-900 border border-zinc-800 text-zinc-300 rounded-xl transition-all hover:border-brandPink/40 hover:scale-[1.02] active:scale-[0.98]">
+                Kim K Wispy
+              </button>
+            </div>
+          </div>
+
+          <!-- Curl Profiles -->
+          <div class="space-y-3">
+            <span class="text-xs font-bold tracking-widest uppercase text-zinc-500 block">2. Select Curl Lift Profile</span>
+            <div class="grid grid-cols-4 gap-2 text-xs font-black uppercase tracking-widest text-center">
+              <button onclick="selectCurlProfile('C')" id="curl-C" class="curl-btn py-3 bg-zinc-900 border border-zinc-800 text-zinc-400 rounded-lg hover:border-brandPink/40 transition-colors">C</button>
+              <button onclick="selectCurlProfile('CC')" id="curl-CC" class="curl-btn py-3 bg-zinc-900 border border-zinc-800 text-zinc-400 rounded-lg hover:border-brandPink/40 transition-colors">CC</button>
+              <button onclick="selectCurlProfile('D')" id="curl-D" class="curl-btn py-3 bg-brandPink text-black border border-brandPink rounded-lg transition-colors font-black">D</button>
+              <button onclick="selectCurlProfile('L')" id="curl-L" class="curl-btn py-3 bg-zinc-900 border border-zinc-800 text-zinc-400 rounded-lg hover:border-brandPink/40 transition-colors">L</button>
+            </div>
+          </div>
+
+          <!-- Length Sliders per zone -->
+          <div class="space-y-4 bg-surfaceDark border border-zinc-900/80 p-5 rounded-2xl">
+            <span class="text-xs font-bold tracking-widest uppercase text-zinc-400 block pb-2 border-b border-zinc-900">3. Fine-Tune Sector Lengths (mm)</span>
+            
+            <div class="space-y-3 text-xs">
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-500 uppercase tracking-widest font-semibold font-medium">Inner Corner (Sector 1)</span>
+                <span id="len-val-1" class="text-brandPink font-bold">9mm</span>
+              </div>
+              <input type="range" id="len-slider-1" min="8" max="16" value="9" oninput="updateMappingSlider(1, this.value)">
+              
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-500 uppercase tracking-widest font-semibold font-medium">Inner-Mid (Sector 2)</span>
+                <span id="len-val-2" class="text-brandPink font-bold">11mm</span>
+              </div>
+              <input type="range" id="len-slider-2" min="8" max="16" value="11" oninput="updateMappingSlider(2, this.value)">
+
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-500 uppercase tracking-widest font-semibold font-medium">Center Eye (Sector 3)</span>
+                <span id="len-val-3" class="text-brandPink font-bold">13mm</span>
+              </div>
+              <input type="range" id="len-slider-3" min="8" max="16" value="13" oninput="updateMappingSlider(3, this.value)">
+
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-500 uppercase tracking-widest font-semibold font-medium">Outer-Mid (Sector 4)</span>
+                <span id="len-val-4" class="text-brandPink font-bold">14mm</span>
+              </div>
+              <input type="range" id="len-slider-4" min="8" max="16" value="14" oninput="updateMappingSlider(4, this.value)">
+
+              <div class="flex justify-between items-center">
+                <span class="text-zinc-500 uppercase tracking-widest font-semibold font-medium">Outer Corner (Sector 5)</span>
+                <span id="len-val-5" class="text-brandPink font-bold">15mm</span>
+              </div>
+              <input type="range" id="len-slider-5" min="8" max="16" value="15" oninput="updateMappingSlider(5, this.value)">
+            </div>
+          </div>
+
+          <div class="flex space-x-3 pt-2">
+            <button onclick="openShareMapModal()" class="flex-grow bg-brandPink text-black text-xs font-black uppercase tracking-widest py-4 rounded-xl hover:bg-white hover:text-black transition-colors pink-glow">
+              Generate & Save Lash Card
+            </button>
+          </div>
+        </div>
+
+        <!-- Eye Canvas Visualization -->
+        <div class="lg:col-span-7 flex justify-center">
+          <div class="relative w-full max-w-xl aspect-[4/3] bg-zinc-950 rounded-2xl overflow-hidden border border-zinc-900 shadow-2xl p-6 flex flex-col justify-between">
+            
+            <!-- Tech details overlay -->
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[9px] font-black uppercase tracking-widest text-zinc-500 block">Lash Map</span>
+                <h4 id="visualizer-style-name" class="text-sm font-bold text-white uppercase tracking-wider mt-0.5">Cat Eye Preset</h4>
+              </div>
+              <div class="text-right">
+                <span class="text-[9px] font-black uppercase tracking-widest text-zinc-500 block">Active Profile</span>
+                <span id="visualizer-curl-profile" class="text-xs font-black text-brandPink uppercase bg-brandPink/10 border border-brandPink/20 px-2 py-0.5 rounded">D Curl</span>
+              </div>
+            </div>
+
+            <!-- Eye & Lash Graphic Rendering Container -->
+            <div class="relative flex-grow flex items-center justify-center py-6">
+              <!-- SVG diagram of Eye with eyelashes that scale dynamically -->
+              <svg id="eye-svg" class="w-full max-w-md h-44" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                
+                <!-- Glow Background behind eye -->
+                <defs>
+                  <radialGradient id="pink-eye-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#F98C9B" stop-opacity="0.12" />
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect width="400" height="200" fill="url(#pink-eye-glow)" />
+
+                <!-- Upper Eyelid curve -->
+                <path d="M 60 110 C 130 65, 270 65, 340 110" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+                
+                <!-- Eye Outline (glowing pink) -->
+                <path d="M 60 110 C 130 55, 270 55, 340 110 C 270 155, 130 155, 60 110 Z" stroke="#374151" stroke-width="1.5" />
+                
+                <!-- Iris/Pupil -->
+                <circle cx="200" cy="110" r="30" fill="#111111" stroke="#F98C9B" stroke-width="1.5" stroke-opacity="0.3"/>
+                <circle cx="200" cy="110" r="12" fill="#000000"/>
+                <circle cx="208" cy="102" r="4" fill="#ffffff" fill-opacity="0.6"/>
+
+                <!-- Dynamic Eyelashes (will be generated by JS loop, but basic placeholders here) -->
+                <g id="lash-group" stroke="#F98C9B" stroke-linecap="round" stroke-opacity="0.85"></g>
+                
+                <!-- Upper Eyelid crease -->
+                <path d="M 75 95 C 135 55, 265 55, 325 95" stroke="#374151" stroke-width="1" stroke-dasharray="2 3"/>
+
+              </svg>
+
+              <!-- Overlay Zone Markers -->
+              <div class="absolute inset-x-0 bottom-2 flex justify-between px-10 text-[9px] font-black uppercase tracking-widest text-zinc-600">
+                <div class="text-center w-[18%]">Inner<br><span id="zone-tag-1" class="text-brandPink">9mm</span></div>
+                <div class="text-center w-[18%]">In-Mid<br><span id="zone-tag-2" class="text-brandPink">11mm</span></div>
+                <div class="text-center w-[18%]">Center<br><span id="zone-tag-3" class="text-brandPink">13mm</span></div>
+                <div class="text-center w-[18%]">Out-Mid<br><span id="zone-tag-4" class="text-brandPink">14mm</span></div>
+                <div class="text-center w-[18%]">Outer<br><span id="zone-tag-5" class="text-brandPink">15mm</span></div>
+              </div>
+            </div>
+
+            <!-- Footer: Specs summary -->
+            <div class="pt-4 border-t border-zinc-900 flex justify-between items-center text-[9px] uppercase tracking-widest text-zinc-500">
+              <div>System: Standard ISO Mapping</div>
+              <div>Mapping: 5-Zone Grid</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Interactive Lash Quiz (Gen Z / Modern gamified layout) -->
+    <section id="quiz-section" class="bg-zinc-950 py-24 select-none relative z-10 border-y border-zinc-900 reveal">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">Find Your Vibe</span>
+        <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white mb-4">LASH RITUAL FINDER</h2>
+        <p class="text-zinc-400 text-sm max-w-lg mx-auto mb-12">
+          Stuck on curl specs or dry-time settings? Take this 1-minute diagnostic quiz to lock in the perfect configuration for your clients.
+        </p>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="bg-surfaceDark border border-zinc-800 rounded-2xl p-8 max-w-xl mx-auto shadow-2xl relative min-h-[300px] flex flex-col justify-between">
+          <!-- Slide: Question 1 -->
+          <div id="q-slide-1" class="quiz-slide space-y-6">
+            <div class="text-xs font-bold tracking-widest text-zinc-500 uppercase">Question 1 of 3</div>
+            <h3 class="text-xl font-bold text-white uppercase tracking-wide">What is your client's core style aesthetic?</h3>
+            <div class="grid grid-cols-1 gap-3">
+              <button onclick="nextQuizQuestion(1, 'natural')" class="w-full py-4 px-6 text-sm font-semibold tracking-wide uppercase border border-zinc-800 rounded-xl hover:border-brandPink hover:bg-brandPink/5 transition-all duration-300 text-left flex justify-between items-center group">
+                <span>Natural / Clean Girl</span>
+                <span class="text-brandPink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+              </button>
+              <button onclick="nextQuizQuestion(1, 'dramatic')" class="w-full py-4 px-6 text-sm font-semibold tracking-wide uppercase border border-zinc-800 rounded-xl hover:border-brandPink hover:bg-brandPink/5 transition-all duration-300 text-left flex justify-between items-center group">
+                <span>Dramatic Mega Volume</span>
+                <span class="text-brandPink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Slide: Question 2 -->
+          <div id="q-slide-2" class="quiz-slide space-y-6 hidden">
+            <div class="text-xs font-bold tracking-widest text-zinc-500 uppercase">Question 2 of 3</div>
+            <h3 class="text-xl font-bold text-white uppercase tracking-wide">What is your technician experience level?</h3>
+            <div class="grid grid-cols-1 gap-3">
+              <button onclick="nextQuizQuestion(2, 'novice')" class="w-full py-4 px-6 text-sm font-semibold tracking-wide uppercase border border-zinc-800 rounded-xl hover:border-brandPink hover:bg-brandPink/5 transition-all duration-300 text-left flex justify-between items-center group">
+                <span>Classic Tech (Prefers 1-2s dry glue)</span>
+                <span class="text-brandPink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+              </button>
+              <button onclick="nextQuizQuestion(2, 'master')" class="w-full py-4 px-6 text-sm font-semibold tracking-wide uppercase border border-zinc-800 rounded-xl hover:border-brandPink hover:bg-brandPink/5 transition-all duration-300 text-left flex justify-between items-center group">
+                <span>Master Lash Artist (0.5s dry glue speed)</span>
+                <span class="text-brandPink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Slide: Question 3 -->
+          <div id="q-slide-3" class="quiz-slide space-y-6 hidden">
+            <div class="text-xs font-bold tracking-widest text-zinc-500 uppercase">Question 3 of 3</div>
+            <h3 class="text-xl font-bold text-white uppercase tracking-wide">What curl parameter do you use most?</h3>
+            <div class="grid grid-cols-1 gap-3">
+              <button onclick="finishQuiz('ccurl')" class="w-full py-4 px-6 text-sm font-semibold tracking-wide uppercase border border-zinc-800 rounded-xl hover:border-brandPink hover:bg-brandPink/5 transition-all duration-300 text-left flex justify-between items-center group">
+                <span>C / CC Curl (Soft Lift)</span>
+                <span class="text-brandPink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+              </button>
+              <button onclick="finishQuiz('dcurl')" class="w-full py-4 px-6 text-sm font-semibold tracking-wide uppercase border border-zinc-800 rounded-xl hover:border-brandPink hover:bg-brandPink/5 transition-all duration-300 text-left flex justify-between items-center group">
+                <span>D Curl (Dramatic Curl)</span>
+                <span class="text-brandPink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Slide: Result (Dynamic) -->
+          <div id="q-slide-result" class="quiz-slide space-y-6 hidden">
+            <div class="text-xs font-bold tracking-widest text-brandPink uppercase">YOUR RITUAL CONFIGURATION</div>
+            <h3 id="quiz-result-title" class="text-2xl font-bold text-white uppercase tracking-wide">RITUAL SILK LASH TRAY</h3>
+            
+            <div class="flex items-center space-x-4 bg-zinc-900 p-4 rounded-xl border border-zinc-800">
+              <img id="quiz-result-img" src="images/lash_trays.png" alt="Recommended Product" class="h-20 w-20 object-cover bg-zinc-950 rounded border border-zinc-800">
+              <div class="text-left flex-grow">
+                <span class="text-xs text-zinc-500 uppercase tracking-wider font-semibold">Recommended Match</span>
+                <div id="quiz-result-desc" class="text-xs text-zinc-400 mt-1 leading-relaxed">Perfect parameters for clean, dramatic sets. Includes premium density matte fibers.</div>
+                <div id="quiz-result-price" class="text-sm font-bold text-brandPink mt-1">$22.00</div>
+              </div>
+            </div>
+
+            <div class="flex space-x-3 pt-2">
+              <button id="quiz-add-to-bag" class="flex-grow bg-brandPink text-black text-xs font-bold uppercase tracking-widest py-4 rounded-xl hover:bg-white hover:text-black transition-colors">
+                ADD RECOMMENDATION TO BAG
+              </button>
+              <button onclick="resetQuiz()" class="border border-zinc-800 text-zinc-400 hover:text-white px-5 rounded-xl transition-all text-xs font-bold uppercase tracking-wider">
+                Reset
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Slay or Nay Aftercare Retention Game (Interactive quiz deck) -->
+    <section id="retention-game-section" class="max-w-4xl mx-auto px-4 sm:px-6 py-24 reveal border-t border-zinc-900">
+      <div class="text-center mb-16">
+        <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">Pop Quiz</span>
+        <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white mb-4">SLAY OR NAY?</h2>
+        <p class="text-zinc-400 text-sm max-w-lg mx-auto">
+          Test your lash extension aftercare knowledge! Play our quick swipe game to see if you are booking maximum retention or triggering instant lash fallout.
+        </p>
+      </div>
+
+      <!-- Game Deck Container -->
+      <div id="game-container" class="bg-surfaceDark border border-zinc-900 rounded-3xl p-8 max-w-lg mx-auto shadow-3xl text-center relative min-h-[380px] flex flex-col justify-between group hover:border-brandPink/15 transition-all-300">
+        
+        <!-- Game Intro / Progress -->
+        <div class="flex justify-between items-center text-xs font-bold uppercase tracking-widest text-zinc-500 pb-4 border-b border-zinc-900/60">
+          <span id="game-step-counter">Card 1 of 4</span>
+          <span id="game-score-counter" class="text-brandPink">Score: 0</span>
+        </div>
+
+        <!-- Question Cards Wrapper -->
+        <div class="py-8 flex-grow flex flex-col justify-center items-center">
+          
+          <!-- Card 1 -->
+          <div id="g-card-1" class="game-card space-y-4">
+            <h4 class="text-xl font-bold uppercase tracking-wider text-white">Scenario: Heavy steam room / hot sauna session just 4 hours after application.</h4>
+            <p class="text-xs text-zinc-500 leading-relaxed max-w-sm mx-auto">
+              Does moisture-shock curing on fresh adhesive secure long-lasting retention?
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div id="g-card-2" class="game-card space-y-4 hidden">
+            <h4 class="text-xl font-bold uppercase tracking-wider text-white">Scenario: Daily gentle shampooing using Lashes Ritual Foaming Cleanser.</h4>
+            <p class="text-xs text-zinc-500 leading-relaxed max-w-sm mx-auto">
+              Will washing extensions daily remove face oils and skin debris that degrade glue bonds?
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div id="g-card-3" class="game-card space-y-4 hidden">
+            <h4 class="text-xl font-bold uppercase tracking-wider text-white">Scenario: Sleeping face down directly on a cotton pillowcase.</h4>
+            <p class="text-xs text-zinc-500 leading-relaxed max-w-sm mx-auto">
+              Does physical friction from face-sleeping help keep extension curvature neat?
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div id="g-card-4" class="game-card space-y-4 hidden">
+            <h4 class="text-xl font-bold uppercase tracking-wider text-white">Scenario: Brushing lash sets gently with a clean spoolie only when fully dry.</h4>
+            <p class="text-xs text-zinc-500 leading-relaxed max-w-sm mx-auto">
+              Is combing wet extensions safe to detangle lashes right out of the shower?
+            </p>
+          </div>
+
+          <!-- Results Card -->
+          <div id="g-card-result" class="game-card space-y-6 hidden">
+            <span class="text-[10px] font-black uppercase tracking-widest text-brandPink block">Diagnostics Complete</span>
+            <h4 id="game-result-tier" class="text-2xl font-black uppercase tracking-wider text-white">8-WEEK RETENTION ELITE</h4>
+            <p id="game-result-desc" class="text-xs text-zinc-400 leading-relaxed max-w-sm mx-auto">
+              Flawless rules! You know exactly how to manage aftercare bonds to lock in lashes for up to 8 weeks.
+            </p>
+            <div class="flex space-x-3 justify-center pt-2">
+              <button onclick="resetGame()" class="border border-zinc-800 text-zinc-400 hover:text-white px-6 py-3 rounded-xl transition-all text-xs font-bold uppercase tracking-wider">
+                Play Again
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Choice Actions (Slay/Nay) -->
+        <div id="game-actions" class="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-900/60 text-xs font-black uppercase tracking-widest">
+          <button onclick="handleGameChoice('nay')" class="py-4 bg-zinc-900 border border-zinc-800 hover:border-red-500/40 text-red-400 rounded-2xl hover:bg-red-500/5 active:scale-95 transition-all">
+            NAY
+          </button>
+          <button onclick="handleGameChoice('slay')" class="py-4 bg-zinc-900 border border-zinc-800 hover:border-green-500/40 text-green-400 rounded-2xl hover:bg-green-500/5 active:scale-95 transition-all">
+            SLAY
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Parallax Statement Banner 2 -->
+    <section class="relative h-[45vh] bg-parallax flex items-center justify-center overflow-hidden my-12" style="background-image: url('images/tech_work.png');">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/80"></div>
+      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto space-y-4 reveal">
+        <span class="text-brandPink font-accent elegant-cursive text-xl md:text-2xl block">Behind the Artistry</span>
+        <h2 class="font-heading text-4xl md:text-6xl font-black uppercase tracking-tight text-white leading-none">
+          ENGINEERED FOR MASTER ARTISTS
+        </h2>
+        <p class="text-zinc-300 text-xs md:text-sm font-semibold uppercase tracking-[0.25em] max-w-xl mx-auto leading-relaxed">
+          Formulated to withstand moisture, friction, and extreme salon environments.
+        </p>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Gen Z TikTok/Instagram Lookbook Grid -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 reveal">
+      <div class="text-center mb-16">
+        <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">#LashesRitual</span>
+        <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white">SHOP THE FEED</h2>
+        <p class="text-zinc-400 text-sm max-w-lg mx-auto mt-4">
+          Unreal sets built by artists globally using Lashes Ritual. Tag us on socials for a chance to be featured!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Post 1 -->
+        <div class="bg-zinc-950 border border-zinc-900 rounded-xl overflow-hidden group hover:border-brandPink/20 transition-all-300">
+          <div class="relative aspect-square overflow-hidden bg-surfaceDark">
+            <img src="images/model_creative.png" alt="Social Post 1" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+              <button class="quick-add-btn bg-white text-black font-heading text-xs font-bold py-3 px-6 uppercase tracking-wider rounded-full shadow-2xl hover:bg-brandPink transition-colors" data-id="p3" data-name="Black Velvet Boot Tweezers" data-price="32.00" data-img="images/lash_tweezers.png">
+                Shop Tweezers →
+              </button>
+            </div>
+          </div>
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black tracking-wide text-white">@lashqueen_xo</span>
+              <span class="text-xs text-brandPink font-bold">♥ 1,420</span>
+            </div>
+            <p class="text-xs text-zinc-500 leading-relaxed font-medium">
+              "Never using another pair of tweezers again. The grip on the Black Velvet boot series is literally cheat code level..."
+            </p>
+          </div>
+        </div>
+
+        <!-- Post 2 -->
+        <div class="bg-zinc-950 border border-zinc-900 rounded-xl overflow-hidden group hover:border-brandPink/20 transition-all-300">
+          <div class="relative aspect-square overflow-hidden bg-surfaceDark">
+            <img src="images/tech_work.png" alt="Social Post 2" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+              <button class="quick-add-btn bg-white text-black font-heading text-xs font-bold py-3 px-6 uppercase tracking-wider rounded-full shadow-2xl hover:bg-brandPink transition-colors" data-id="p2" data-name="Elite Retentive Adhesive" data-price="45.00" data-img="images/lash_adhesive.png">
+                Shop Adhesive →
+              </button>
+            </div>
+          </div>
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black tracking-wide text-white">@ritual_artistry</span>
+              <span class="text-xs text-brandPink font-bold">♥ 984</span>
+            </div>
+            <p class="text-xs text-zinc-500 leading-relaxed font-medium">
+              "0.5s dry time means zero stickies and lightning speed sets. Elite Adhesive keeping my schedule packed and clients happy."
+            </p>
+          </div>
+        </div>
+
+        <!-- Post 3 -->
+        <div class="bg-zinc-950 border border-zinc-900 rounded-xl overflow-hidden group hover:border-brandPink/20 transition-all-300">
+          <div class="relative aspect-square overflow-hidden bg-surfaceDark">
+            <img src="images/lash_hero_bg.png" alt="Social Post 3" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+              <button class="quick-add-btn bg-white text-black font-heading text-xs font-bold py-3 px-6 uppercase tracking-wider rounded-full shadow-2xl hover:bg-brandPink transition-colors" data-id="p1" data-name="Ritual Silk Lash Tray" data-price="22.00" data-img="images/lash_trays.png">
+                Shop Lash Trays →
+              </button>
+            </div>
+          </div>
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black tracking-wide text-white">@fluffylash_bar</span>
+              <span class="text-xs text-brandPink font-bold">♥ 2,305</span>
+            </div>
+            <p class="text-xs text-zinc-500 leading-relaxed font-medium">
+              "This volume curl profile is insane! The deep matte finish is gorgeous, no plastic shine. My absolute holy grail lash tray."
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Edgy Reviews Carousel / Testimonials -->
+    <section class="bg-zinc-950 py-20 border-t border-zinc-900 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col items-center text-center mb-12">
+          <h2 class="font-heading text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">APPROVED BY MASTER ARTISTS</h2>
+          <div class="flex items-center space-x-1 mt-3">
+            <span class="text-brandPink text-lg">★</span>
+            <span class="text-brandPink text-lg">★</span>
+            <span class="text-brandPink text-lg">★</span>
+            <span class="text-brandPink text-lg">★</span>
+            <span class="text-brandPink text-lg">★</span>
+            <span class="text-white text-xs font-bold uppercase tracking-widest ml-2">4.9 / 5.0 (15,000+ Reviews)</span>
+          </div>
+        </div>
+
+        <div id="reviews-carousel" class="flex overflow-x-auto space-x-6 pb-6 no-scrollbar snap-x snap-mandatory scroll-smooth">
+          
+          <!-- Review 1 -->
+          <div class="flex-shrink-0 w-80 sm:w-96 bg-surfaceDark border border-zinc-900 p-8 rounded-xl snap-start space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-black text-white">Alexis M. <span class="text-[9px] text-brandPink font-bold uppercase ml-2 border border-brandPink/30 px-1 py-0.5 rounded">Verified Tech</span></h4>
+              <span class="text-xs text-brandPink">★★★★★</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              "Honestly obsessed. The lash density in the Ritual Silk trays is incredible. There's no plastic shine, which is so hard to find nowadays. Retention has been hitting 7-8 weeks consistently! 😭🖤"
+            </p>
+            <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">2 hours ago</div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="flex-shrink-0 w-80 sm:w-96 bg-surfaceDark border border-zinc-900 p-8 rounded-xl snap-start space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-black text-white">Bianca D. <span class="text-[9px] text-brandPink font-bold uppercase ml-2 border border-brandPink/30 px-1 py-0.5 rounded">Verified Tech</span></h4>
+              <span class="text-xs text-brandPink">★★★★★</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              "Elite Adhesive is wild. My glue drying time has split in half and my stickies are virtually gone. It holds up perfectly in high humidity too. A literal game-changer for my salon schedules."
+            </p>
+            <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">1 day ago</div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="flex-shrink-0 w-80 sm:w-96 bg-surfaceDark border border-zinc-900 p-8 rounded-xl snap-start space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-black text-white">Chloe K. <span class="text-[9px] text-brandPink font-bold uppercase ml-2 border border-brandPink/30 px-1 py-0.5 rounded">Verified Tech</span></h4>
+              <span class="text-xs text-brandPink">★★★★★</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              "The precision on these tweezers is outstanding. I specialize in Russian Volume, and these boots hold the thinnest fans effortlessly without twisting them. The quality is chef's kiss."
+            </p>
+            <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">3 days ago</div>
+          </div>
+
+          <!-- Review 4 -->
+          <div class="flex-shrink-0 w-80 sm:w-96 bg-surfaceDark border border-zinc-900 p-8 rounded-xl snap-start space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-black text-white">Sasha G. <span class="text-[9px] text-brandPink font-bold uppercase ml-2 border border-brandPink/30 px-1 py-0.5 rounded">Verified Tech</span></h4>
+              <span class="text-xs text-brandPink">★★★★★</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              "I love the Cleanse foaming shampoo. Smells divine and leaves the lashes totally squeaky clean without drying. Ideal for pre-treatment prep or retailing as client lash aftercare."
+            </p>
+            <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">1 week ago</div>
+          </div>
+
+        </div>
+
+        <!-- Carousel navigation indicators -->
+        <div class="flex justify-center space-x-2 mt-4">
+          <button onclick="slideCarousel(-1)" class="p-2 text-zinc-600 hover:text-white transition-colors" aria-label="Previous reviews">
+            ←
+          </button>
+          <button onclick="slideCarousel(1)" class="p-2 text-zinc-600 hover:text-white transition-colors" aria-label="Next reviews">
+            →
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Lash Tech Room Climate Dial -->
+    <section id="climate-calculator" class="bg-zinc-950 py-24 select-none relative z-10 border-t border-zinc-900 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Climate Gauge Visualizer -->
+          <div class="lg:col-span-6 flex justify-center order-2 lg:order-1">
+            <div class="relative w-full max-w-md aspect-square bg-zinc-950 rounded-2xl border border-zinc-900 shadow-3xl p-6 flex flex-col justify-between items-center group hover:border-brandPink/30 transition-all duration-300">
+              
+              <div class="w-full flex justify-between items-center">
+                <div>
+                  <span class="text-[9px] font-black uppercase tracking-widest text-zinc-500 block">Lash Room Climate</span>
+                  <h4 class="text-sm font-bold text-white uppercase tracking-wider mt-0.5">Retention Forecast</h4>
+                </div>
+                <span class="h-2.5 w-2.5 rounded-full bg-brandPink animate-ping"></span>
+              </div>
+
+              <!-- Animated gauge canvas -->
+              <div class="relative w-64 h-64 flex items-center justify-center">
+                <canvas id="climate-gauge-canvas" width="256" height="256" class="w-full h-full"></canvas>
+                
+                <!-- Digital indicators overlaid inside circular gauge -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span id="gauge-curing-index" class="text-3xl font-black text-brandPink tracking-tighter uppercase">1.0s</span>
+                  <span class="text-[9px] font-black tracking-widest uppercase text-zinc-500 mt-1">Dry Speed</span>
+                  
+                  <span id="gauge-vibe-badge" class="text-[9px] font-black tracking-widest uppercase text-black bg-brandPink px-2.5 py-0.5 rounded-full mt-3 pink-glow-sm">
+                    Perfect Vibe
+                  </span>
+                </div>
+              </div>
+
+              <!-- Live Vitals -->
+              <div class="w-full grid grid-cols-2 gap-4 text-center border-t border-zinc-900 pt-4 text-xs font-bold uppercase tracking-widest text-zinc-400">
+                <div class="border-r border-zinc-900">
+                  <span class="text-[9px] text-zinc-600 block">Temp</span>
+                  <span id="vital-temp-val" class="text-white">70°F</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-zinc-600 block">Humidity</span>
+                  <span id="vital-humid-val" class="text-white">50% RH</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Content and Sliders -->
+          <div class="lg:col-span-6 space-y-8 order-1 lg:order-2">
+            <div>
+              <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">Climate Control</span>
+              <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none">ROOM CLIMATE DIAL</h2>
+              <p class="text-zinc-400 text-sm mt-4 leading-relaxed">
+                Adhesive retention is a science. Slide your room's temperature and humidity to see exactly how your glue will behave and get recommendations to lock in that 8-week bond.
+              </p>
+            </div>
+
+            <!-- Temperature slider -->
+            <div class="space-y-3 bg-surfaceDark border border-zinc-900 p-5 rounded-2xl">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold tracking-widest uppercase text-zinc-400">1. Salon Room Temperature</span>
+                <span id="calc-temp-val" class="text-brandPink font-black text-sm">70°F</span>
+              </div>
+              <input type="range" id="calc-temp-slider" min="60" max="90" value="70" oninput="updateClimateCalculator()">
+              <div class="flex justify-between text-[8px] uppercase tracking-widest text-zinc-600">
+                <span>60°F (Cool)</span>
+                <span>75°F (Ideal)</span>
+                <span>90°F (Hot)</span>
+              </div>
+            </div>
+
+            <!-- Humidity slider -->
+            <div class="space-y-3 bg-surfaceDark border border-zinc-900 p-5 rounded-2xl">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold tracking-widest uppercase text-zinc-400">2. Salon Room Humidity</span>
+                <span id="calc-humid-val" class="text-brandPink font-black text-sm">50% RH</span>
+              </div>
+              <input type="range" id="calc-humid-slider" min="10" max="90" value="50" oninput="updateClimateCalculator()">
+              <div class="flex justify-between text-[8px] uppercase tracking-widest text-zinc-600">
+                <span>10% (Bone Dry)</span>
+                <span>50% (Ideal)</span>
+                <span>90% (Drenched)</span>
+              </div>
+            </div>
+
+            <!-- Diagnosis details card -->
+            <div class="glass-panel-pink p-5 rounded-2xl border border-brandPink/10 space-y-3">
+              <h5 class="text-xs font-bold uppercase tracking-widest text-brandPink flex items-center space-x-2">
+                <span>•</span> <span>RETENTION LOCK STATUS</span>
+              </h5>
+              <p id="calc-diagnosis-text" class="text-xs text-zinc-400 leading-relaxed font-medium font-medium">
+                Your lash room is currently at peak parameters. Adhesive dry time is highly stable at 0.5s - 1.0s. Retention will be maximum.
+              </p>
+              <div id="calc-recommendation-box" class="pt-3 border-t border-zinc-900/60 flex items-center justify-between text-xs font-bold uppercase tracking-widest">
+                <span class="text-[9px] uppercase tracking-widest text-zinc-500">Recommended Adhesive:</span>
+                <button onclick="addToCart('p2', 'Elite Retentive Adhesive', 45.00, 'images/lash_adhesive.png')" class="text-xs font-black text-brandPink uppercase hover:underline">
+                  Elite Adhesive (Shop now) →
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Modern Accordion FAQ Section -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 py-24 reveal">
+      <div class="text-center mb-16">
+        <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">Got Questions?</span>
+        <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white">FAQ</h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Accordion Item 1 -->
+        <div class="border-b border-zinc-900">
+          <button onclick="toggleAccordion('faq-1')" class="w-full py-6 flex items-center justify-between text-left focus:outline-none group">
+            <span class="text-sm font-bold uppercase tracking-wider group-hover:text-brandPink transition-colors">How long is the retention for Elite Adhesive?</span>
+            <span id="faq-1-icon" class="text-brandPink font-bold transition-transform duration-300">+</span>
+          </button>
+          <div id="faq-1" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-zinc-400 text-xs leading-relaxed pb-6">
+              When used under proper parameters (humidity: 45-65%, temperature: 20-24°C / 68-75°F), the Elite Adhesive provides up to 8 weeks of retention. Ensure it is shaken well for 1 minute before application and stored upright in an airtight container.
+            </p>
+          </div>
+        </div>
+
+        <!-- Accordion Item 2 -->
+        <div class="border-b border-zinc-900">
+          <button onclick="toggleAccordion('faq-2')" class="w-full py-6 flex items-center justify-between text-left focus:outline-none group">
+            <span class="text-sm font-bold uppercase tracking-wider group-hover:text-brandPink transition-colors">Are Lashes Ritual products vegan and cruelty-free?</span>
+            <span id="faq-2-icon" class="text-brandPink font-bold transition-transform duration-300">+</span>
+          </button>
+          <div id="faq-2" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-zinc-400 text-xs leading-relaxed pb-6">
+              Absolutely! 100% of our products, including our synthetic silk lash trays, are entirely vegan and cruelty-free. We do not test on animals at any stage of manufacturing.
+            </p>
+          </div>
+        </div>
+
+        <!-- Accordion Item 3 -->
+        <div class="border-b border-zinc-900">
+          <button onclick="toggleAccordion('faq-3')" class="w-full py-6 flex items-center justify-between text-left focus:outline-none group">
+            <span class="text-sm font-bold uppercase tracking-wider group-hover:text-brandPink transition-colors">Do you offer wholesale/bulk pricing for salons?</span>
+            <span id="faq-3-icon" class="text-brandPink font-bold transition-transform duration-300">+</span>
+          </button>
+          <div id="faq-3" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-zinc-400 text-xs leading-relaxed pb-6">
+              Yes, we support our community! We provide custom bulk orders and salon discount structures (up to 20% off) for licensed lash techs and academy training kits. Contact us through our portal.
+            </p>
+          </div>
+        </div>
+
+        <!-- Accordion Item 4 -->
+        <div class="border-b border-zinc-900">
+          <button onclick="toggleAccordion('faq-4')" class="w-full py-6 flex items-center justify-between text-left focus:outline-none group">
+            <span class="text-sm font-bold uppercase tracking-wider group-hover:text-brandPink transition-colors">What curl types are available for lash trays?</span>
+            <span id="faq-4-icon" class="text-brandPink font-bold transition-transform duration-300">+</span>
+          </button>
+          <div id="faq-4" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-zinc-400 text-xs leading-relaxed pb-6">
+              Our Ritual Silk Lash Trays are available in B, C, CC, D, and L curl profiles. Each tray contains 12 rows with mixed lengths from 8mm to 16mm. The D-Curl Matte Deep Black is our most popular choice for dramatic volume sets.
+            </p>
+          </div>
+        </div>
+
+        <!-- Accordion Item 5 -->
+        <div class="border-b border-zinc-900">
+          <button onclick="toggleAccordion('faq-5')" class="w-full py-6 flex items-center justify-between text-left focus:outline-none group">
+            <span class="text-sm font-bold uppercase tracking-wider group-hover:text-brandPink transition-colors">How do I track my order once dispatched?</span>
+            <span id="faq-5-icon" class="text-brandPink font-bold transition-transform duration-300">+</span>
+          </button>
+          <div id="faq-5" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-zinc-400 text-xs leading-relaxed pb-6">
+              All orders are dispatched within 24 hours of placement and include a tracking number sent to your email. You can track your parcel in real-time via our carrier portal. Express shipping (1–3 business days) is available at checkout.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+    <!-- ===== SECOND PARALLAX BANNER ===== -->
+    <section class="relative h-[50vh] bg-parallax flex items-center justify-center overflow-hidden" style="background-image: url('images/tech_work.png');">
+      <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/90"></div>
+      <div class="relative z-10 text-center px-4 max-w-5xl mx-auto space-y-5">
+        <span class="text-brandPink font-accent elegant-cursive text-xl md:text-2xl block">Built for the Artists Who Mean Business</span>
+        <h2 class="font-heading text-5xl md:text-7xl font-black uppercase tracking-tight text-white leading-none">
+          CRAFT YOUR
+          <span class="text-brandPink">LEGACY</span>
+        </h2>
+        <a href="#featured-products" class="inline-block bg-brandPink text-black text-xs font-black uppercase tracking-[0.2em] px-10 py-4 rounded-full hover:bg-white transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg pink-glow-sm mt-4">
+          SHOP THE RITUAL
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== BLOG PREVIEW SECTION ===== -->
+    <section id="blog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-zinc-900 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">The Lash Edit</span>
+          <h2 class="font-heading text-4xl sm:text-5xl font-black uppercase tracking-tight text-white">FROM THE BLOG</h2>
+        </div>
+        <a href="blog.html" class="text-xs uppercase tracking-[0.2em] font-bold text-brandPink hover:text-white transition-colors mt-4 md:mt-0 flex items-center space-x-1">
+          <span>Read All Articles</span><span>→</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Blog Post 1 -->
+        <article class="group bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden hover:border-brandPink/30 transition-all duration-300 flex flex-col">
+          <div class="relative overflow-hidden aspect-[16/9]">
+            <img src="images/lash_adhesive.png" alt="Elite Adhesive Guide" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-brandPink text-black text-[9px] font-black uppercase px-2.5 py-1 rounded-full">Technique</span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow space-y-3">
+            <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">June 5, 2026 &nbsp;&middot;&nbsp; 4 min read</div>
+            <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white group-hover:text-brandPink transition-colors leading-tight">
+              HOW TO MASTER 0.5S DRY TIME ADHESIVE
+            </h3>
+            <p class="text-xs text-zinc-400 leading-relaxed flex-grow">
+              Your adhesive dry time is the single biggest variable in lash retention. Learn to control humidity, temperature, and application speed for a flawless 8-week bond every set.
+            </p>
+            <a href="blog.html" class="inline-flex items-center space-x-2 text-brandPink text-xs font-black uppercase tracking-widest hover:text-white transition-colors mt-2">
+              <span>Read Article</span><span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Blog Post 2 -->
+        <article class="group bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden hover:border-brandPink/30 transition-all duration-300 flex flex-col">
+          <div class="relative overflow-hidden aspect-[16/9]">
+            <img src="images/model_close_up.png" alt="Lash Map Guide" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-zinc-800 text-white text-[9px] font-black uppercase px-2.5 py-1 rounded-full">Education</span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow space-y-3">
+            <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">May 28, 2026 &nbsp;&middot;&nbsp; 6 min read</div>
+            <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white group-hover:text-brandPink transition-colors leading-tight">
+              THE COMPLETE LASH MAPPING GUIDE FOR VOLUME SETS
+            </h3>
+            <p class="text-xs text-zinc-400 leading-relaxed flex-grow">
+              Eye shape analysis is the difference between a good set and a set that goes viral. This step-by-step guide covers lash mapping for almond, round, hooded, and monolid eye shapes.
+            </p>
+            <a href="blog.html" class="inline-flex items-center space-x-2 text-brandPink text-xs font-black uppercase tracking-widest hover:text-white transition-colors mt-2">
+              <span>Read Article</span><span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Blog Post 3 -->
+        <article class="group bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden hover:border-brandPink/30 transition-all duration-300 flex flex-col">
+          <div class="relative overflow-hidden aspect-[16/9]">
+            <img src="images/lash_tweezers.png" alt="Tweezer guide" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-white text-black text-[9px] font-black uppercase px-2.5 py-1 rounded-full">Pro Tips</span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow space-y-3">
+            <div class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">May 14, 2026 &nbsp;&middot;&nbsp; 5 min read</div>
+            <h3 class="font-heading text-xl font-black uppercase tracking-wide text-white group-hover:text-brandPink transition-colors leading-tight">
+              5 TWEEZER MISTAKES KILLING YOUR LASH RETENTION
+            </h3>
+            <p class="text-xs text-zinc-400 leading-relaxed flex-grow">
+              From incorrect tension to wrong boot angles — your tweezers could be the silent killer of your fan quality. We break down the 5 most common tweezer errors and how to fix them today.
+            </p>
+            <a href="blog.html" class="inline-flex items-center space-x-2 text-brandPink text-xs font-black uppercase tracking-widest hover:text-white transition-colors mt-2">
+              <span>Read Article</span><span>→</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-zinc-900 text-zinc-400 text-sm py-16 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+        
+        <!-- About/Branding Column -->
+        <div class="space-y-4 md:col-span-1">
+          <h3 class="font-heading text-lg text-white uppercase font-bold tracking-wider">
+            <span>Lashes</span> <span class="text-brandPink font-accent elegant-cursive text-xl tracking-normal normal-case">Ritual</span>
+          </h3>
+          <p class="text-xs text-zinc-500 leading-relaxed">
+            Supplying elite lash tech professionals worldwide. Our products are cruelty-free, vegan, and manufactured in state-of-the-art labs to ensure maximum compliance.
+          </p>
+          <div class="flex items-center space-x-4 pt-2">
+            <a href="#" class="hover:text-brandPink transition-colors"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+            <a href="#" class="hover:text-brandPink transition-colors"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Links Column 1 -->
+        <div class="space-y-4">
+          <h4 class="font-heading text-white uppercase tracking-wider text-xs font-bold">Shop Policies</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#" class="hover:text-brandPink transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Shipping & Delivery</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Returns & Refunds</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Column 2 -->
+        <div class="space-y-4">
+          <h4 class="font-heading text-white uppercase tracking-wider text-xs font-bold">Client Care</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#" class="hover:text-brandPink transition-colors">Help & FAQ</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Contact Support</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Lash Tech Portal</a></li>
+            <li><a href="#" class="hover:text-brandPink transition-colors">Sizing Charts</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Signup Column -->
+        <div class="space-y-4 md:col-span-1">
+          <h4 class="font-heading text-white uppercase tracking-wider text-xs font-bold">JOIN THE RITUAL</h4>
+          <p class="text-xs text-zinc-500 leading-relaxed">
+            Subscribe for exclusive lash drops, tutorials, VIP salon pricing, and 10% off your first ritual order.
+          </p>
+          <form id="newsletter-form" class="space-y-3">
+            <div class="relative">
+              <input type="email" id="newsletter-email" required placeholder="Enter your email" class="w-full bg-inputDark border border-zinc-800 text-white placeholder-zinc-700 text-xs px-4 py-3 rounded outline-none focus:border-brandPink transition-colors duration-300">
+            </div>
+            <button type="submit" class="w-full bg-brandPink text-black text-xs font-bold uppercase tracking-widest py-3 rounded hover:bg-white hover:text-black transition-colors duration-300">
+              Subscribe
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="mt-16 pt-8 border-t border-zinc-900 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-600 gap-4">
+        <div>
+          &copy; 2026 Lashes Ritual supplies. All Rights Reserved.
+        </div>
+        <div class="flex space-x-6">
+          <a href="#" class="hover:text-brandPink transition-colors">Terms</a>
+          <a href="#" class="hover:text-brandPink transition-colors">Privacy</a>
+          <a href="#" class="hover:text-brandPink transition-colors">Accessibility</a>
+        </div>
+      </div>
+    </div>
+    </footer>
+
+    <!-- ===== PAYMENT ICONS + COMPLIANCE FOOTER STRIP ===== -->
+    <div class="bg-zinc-950 border-t border-zinc-900 py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">Secure payments powered by Shopify</p>
+        <div class="flex items-center space-x-4">
+          <!-- VISA -->
+          <div class="bg-white rounded px-2 py-1">
+            <svg viewBox="0 0 48 16" class="h-4 w-10 fill-current text-[#1a1f71]"><text x="0" y="13" font-family="Arial" font-weight="bold" font-size="14" fill="#1a1f71">VISA</text></svg>
+          </div>
+          <!-- MC placeholder -->
+          <div class="flex items-center space-x-0.5">
+            <div class="h-5 w-5 rounded-full bg-red-500 opacity-90"></div>
+            <div class="h-5 w-5 rounded-full bg-amber-400 opacity-90 -ml-2"></div>
+          </div>
+          <!-- Amex -->
+          <div class="bg-blue-700 text-white text-[7px] font-black uppercase tracking-wider px-2 py-1 rounded">AMEX</div>
+          <!-- PayPal -->
+          <div class="bg-[#003087] text-white text-[7px] font-black px-2 py-1 rounded tracking-wider">PayPal</div>
+          <!-- Klarna -->
+          <div class="bg-[#FFB3C7] text-black text-[7px] font-black px-2 py-1 rounded tracking-wider">Klarna</div>
+          <!-- Afterpay -->
+          <div class="bg-[#B2FCE4] text-black text-[7px] font-black px-2 py-1 rounded tracking-wider">Afterpay</div>
+        </div>
+        <p class="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold">SSL Encrypted · GDPR Compliant</p>
+      </div>
+    </div>
+
+  <!-- Basic JavaScript structure for interactivity -->
+  <script>
+    // In-memory cart state
+    let cart = [];
+
+    // Elements
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    const searchBtn = document.getElementById('search-btn');
+    const closeSearchBtn = document.getElementById('close-search');
+    const searchModal = document.getElementById('search-modal');
+    const searchInput = document.getElementById('search-input');
+
+    const cartBtn = document.getElementById('cart-btn');
+    const closeCartBtn = document.getElementById('close-cart');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartItemsContainer = document.getElementById('cart-items-container');
+    const cartEmptyState = document.getElementById('cart-empty-state');
+    const cartFooter = document.getElementById('cart-footer');
+    const cartCountEl = document.getElementById('cart-count');
+    const cartBadgeEl = document.getElementById('cart-badge');
+    const cartSubtotalEl = document.getElementById('cart-subtotal');
+    const continueShoppingBtn = document.getElementById('continue-shopping');
+
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+
+    const newsletterForm = document.getElementById('newsletter-form');
+
+    // Toast functionality
+    function showToast(message) {
+      toastMessage.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Toggle mobile drawer
+    function toggleMobileMenu(isOpen) {
+      if (isOpen) {
+        mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+        mobileMenu.firstElementChild.classList.remove('-translate-x-full');
+      } else {
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+        mobileMenu.firstElementChild.classList.add('-translate-x-full');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(true));
+    closeMobileMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
+    mobileNavLinks.forEach(link => link.addEventListener('click', () => toggleMobileMenu(false)));
+
+    // Toggle search modal
+    function toggleSearch(isOpen) {
+      if (isOpen) {
+        searchModal.classList.remove('opacity-0', 'pointer-events-none');
+        searchInput.focus();
+      } else {
+        searchModal.classList.add('opacity-0', 'pointer-events-none');
+        searchInput.value = '';
+      }
+    }
+
+    searchBtn.addEventListener('click', () => toggleSearch(true));
+    closeSearchBtn.addEventListener('click', () => toggleSearch(false));
+
+    // Escape Key event listeners
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        toggleSearch(false);
+        toggleMobileMenu(false);
+        toggleCart(false);
+        closeAllTooltips();
+        closeShareMapModal();
+      }
+    });
+
+    // Toggle cart drawer
+    function toggleCart(isOpen) {
+      if (isOpen) {
+        cartDrawer.classList.remove('opacity-0', 'pointer-events-none');
+        cartDrawer.firstElementChild.classList.remove('translate-x-full');
+      } else {
+        cartDrawer.classList.add('opacity-0', 'pointer-events-none');
+        cartDrawer.firstElementChild.classList.add('translate-x-full');
+      }
+    }
+
+    cartBtn.addEventListener('click', () => toggleCart(true));
+    closeCartBtn.addEventListener('click', () => toggleCart(false));
+    continueShoppingBtn.addEventListener('click', () => toggleCart(false));
+
+    // Cart operations
+    function updateCartUI() {
+      const items = cartItemsContainer.querySelectorAll('.cart-item');
+      items.forEach(el => el.remove());
+
+      const totalItemsCount = cart.reduce((acc, curr) => acc + curr.quantity, 0);
+      cartCountEl.textContent = totalItemsCount;
+      
+      if (totalItemsCount > 0) {
+        cartBadgeEl.textContent = totalItemsCount;
+        cartBadgeEl.classList.remove('scale-0');
+        cartBadgeEl.classList.add('scale-100');
+        cartEmptyState.classList.add('hidden');
+        cartFooter.classList.remove('hidden');
+      } else {
+        cartBadgeEl.classList.remove('scale-100');
+        cartBadgeEl.classList.add('scale-0');
+        cartEmptyState.classList.remove('hidden');
+        cartFooter.classList.add('hidden');
+      }
+
+      let subtotal = 0;
+
+      cart.forEach((item, index) => {
+        subtotal += item.price * item.quantity;
+
+        const cartItemHTML = `
+          <div class="cart-item flex items-center justify-between space-x-4 pb-4 border-b border-zinc-900">
+            <img src="${item.img}" alt="${item.name}" class="h-16 w-16 object-cover bg-zinc-900 rounded border border-zinc-800">
+            <div class="flex-grow">
+              <h4 class="text-sm font-semibold text-zinc-100">${item.name}</h4>
+              <span class="text-xs text-brandPink font-bold">$${item.price.toFixed(2)}</span>
+              <div class="flex items-center space-x-3 mt-2">
+                <button onclick="changeQty(${index}, -1)" class="text-zinc-500 hover:text-white transition-colors text-xs font-black px-1.5 py-0.5 border border-zinc-800 rounded">-</button>
+                <span class="text-xs text-zinc-300">${item.quantity}</span>
+                <button onclick="changeQty(${index}, 1)" class="text-zinc-500 hover:text-white transition-colors text-xs font-black px-1.5 py-0.5 border border-zinc-800 rounded">+</button>
+              </div>
+            </div>
+            <button onclick="removeItem(${index})" class="text-zinc-600 hover:text-rose-400 transition-colors" aria-label="Remove item">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        `;
+        cartItemsContainer.insertAdjacentHTML('beforeend', cartItemHTML);
+      });
+
+      cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+    }
+
+    window.changeQty = function(index, direction) {
+      cart[index].quantity += direction;
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    };
+
+    window.removeItem = function(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    };
+
+    // Quick Add function
+    function addToCart(id, name, price, img) {
+      const existingItem = cart.find(item => item.id === id);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ id, name, price, img, quantity: 1 });
+      }
+      updateCartUI();
+      showToast(`${name} added to your ritual bag.`);
+      toggleCart(true);
+    }
+
+    // Quick Add button click listeners
+    const quickAddBtns = document.querySelectorAll('.quick-add-btn');
+    quickAddBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = btn.closest('.product-card') || btn;
+        const id = card.getAttribute('data-id');
+        const name = card.getAttribute('data-name');
+        const price = parseFloat(card.getAttribute('data-price'));
+        const img = card.getAttribute('data-img');
+        addToCart(id, name, price, img);
+      });
+    });
+
+    // Hotspot Tooltip Toggle Logic
+    window.toggleHotspot = function(tooltipId) {
+      const allTooltips = document.querySelectorAll('.hotspot-tooltip');
+      allTooltips.forEach(t => {
+        if (t.id !== tooltipId) {
+          t.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+        }
+      });
+
+      const tooltip = document.getElementById(tooltipId);
+      tooltip.classList.toggle('opacity-0');
+      tooltip.classList.toggle('scale-95');
+      tooltip.classList.toggle('pointer-events-none');
+    };
+
+    function closeAllTooltips() {
+      document.querySelectorAll('.hotspot-tooltip').forEach(t => {
+        t.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+      });
+    }
+
+    // Quick Add from Hotspot trigger
+    const hotspotBtns = document.querySelectorAll('.quick-add-from-hotspot');
+    hotspotBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-id');
+        const name = btn.getAttribute('data-name');
+        const price = parseFloat(btn.getAttribute('data-price'));
+        const img = btn.getAttribute('data-img');
+        addToCart(id, name, price, img);
+        closeAllTooltips();
+      });
+    });
+
+    // Click outside lookbook image closes all tooltips
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[onclick^="toggleHotspot"]') && !e.target.closest('.hotspot-tooltip')) {
+        closeAllTooltips();
+      }
+    });
+
+    // Interactive Lash Finder Quiz Logic
+    let quizAnswers = {};
+
+    window.nextQuizQuestion = function(currentStep, answer) {
+      quizAnswers[`step${currentStep}`] = answer;
+      document.getElementById(`q-slide-${currentStep}`).classList.add('hidden');
+      document.getElementById(`q-slide-${currentStep + 1}`).classList.remove('hidden');
+    };
+
+    window.finishQuiz = function(answer) {
+      quizAnswers['step3'] = answer;
+      document.getElementById('q-slide-3').classList.add('hidden');
+      
+      const resultSlide = document.getElementById('q-slide-result');
+      const resultTitle = document.getElementById('quiz-result-title');
+      const resultImg = document.getElementById('quiz-result-img');
+      const resultDesc = document.getElementById('quiz-result-desc');
+      const resultPrice = document.getElementById('quiz-result-price');
+      const addToBagBtn = document.getElementById('quiz-add-to-bag');
+
+      let recommendedProduct = {};
+
+      // Logic to determine recommended product
+      if (quizAnswers.step2 === 'novice') {
+        if (quizAnswers.step3 === 'dcurl') {
+          recommendedProduct = {
+            id: 'p1',
+            name: 'Ritual Silk Lash Tray',
+            price: 22.00,
+            img: 'images/lash_trays.png',
+            desc: 'A gorgeous D-Curl tray to create soft yet voluminous lashes. Perfect for intermediate technicians building their sets.'
+          };
+        } else {
+          recommendedProduct = {
+            id: 'p4',
+            name: 'Cleanse Ritual Lash Shampoo',
+            price: 18.00,
+            img: 'images/lash_cleanser.png',
+            desc: 'Gentle, hypoallergenic lash bath shampoo ideal for cleaning lashes before sets and keeping client lashes clean.'
+          };
+        }
+      } else { // master
+        if (quizAnswers.step1 === 'dramatic') {
+          recommendedProduct = {
+            id: 'p2',
+            name: 'Elite Retentive Adhesive',
+            price: 45.00,
+            img: 'images/lash_adhesive.png',
+            desc: 'Ultra-fast 0.5s dry time lash extension adhesive glue. Ideal for master speed artists seeking up to 8 weeks retention.'
+          };
+        } else {
+          recommendedProduct = {
+            id: 'p3',
+            name: 'Black Velvet Boot Tweezers',
+            price: 32.00,
+            img: 'images/lash_tweezers.png',
+            desc: 'Precision boot tweezers crafted for making volume fans easily. Hand-tested for optimal lash extension pick-up.'
+          };
+        }
+      }
+
+      // Populate Result
+      resultTitle.textContent = recommendedProduct.name;
+      resultImg.src = recommendedProduct.img;
+      resultDesc.textContent = recommendedProduct.desc;
+      resultPrice.textContent = `$${recommendedProduct.price.toFixed(2)}`;
+      
+      // Setup add to bag action
+      addToBagBtn.onclick = () => {
+        addToCart(recommendedProduct.id, recommendedProduct.name, recommendedProduct.price, recommendedProduct.img);
+      };
+
+      resultSlide.classList.remove('hidden');
+    };
+
+    window.resetQuiz = function() {
+      quizAnswers = {};
+      document.getElementById('q-slide-result').classList.add('hidden');
+      document.getElementById('q-slide-3').classList.add('hidden');
+      document.getElementById('q-slide-2').classList.add('hidden');
+      document.getElementById('q-slide-1').classList.remove('hidden');
+    };
+
+    // Review Carousel Slider Logic
+    const reviewsCarousel = document.getElementById('reviews-carousel');
+    window.slideCarousel = function(direction) {
+      const scrollAmount = 320; // width of card + margin
+      reviewsCarousel.scrollBy({
+        left: direction * scrollAmount,
+        behavior: 'smooth'
+      });
+    };
+
+    // Accordion FAQ Toggles
+    window.toggleAccordion = function(faqId) {
+      const accordion = document.getElementById(faqId);
+      const icon = document.getElementById(`${faqId}-icon`);
+      
+      if (accordion.style.maxHeight === '' || accordion.style.maxHeight === '0px') {
+        accordion.style.maxHeight = accordion.scrollHeight + 'px';
+        icon.textContent = '-';
+        icon.classList.add('rotate-180');
+      } else {
+        accordion.style.maxHeight = '0px';
+        icon.textContent = '+';
+        icon.classList.remove('rotate-180');
+      }
+    };
+
+    // Scroll reveal logic
+    const revealElements = document.querySelectorAll('.reveal');
+    function checkReveal() {
+      const triggerBottom = window.innerHeight * 0.85;
+      revealElements.forEach(el => {
+        const boxTop = el.getBoundingClientRect().top;
+        if (boxTop < triggerBottom) {
+          el.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', checkReveal);
+
+    // ===== STICKY CTA BAR =====
+    const stickyCta = document.getElementById('sticky-cta');
+    const heroSection = document.querySelector('section.relative.h-\\[85vh\\]');
+    function handleStickyCta() {
+      if (!heroSection || !stickyCta) return;
+      const heroBottom = heroSection.getBoundingClientRect().bottom;
+      if (heroBottom < 0) {
+        stickyCta.classList.add('visible');
+      } else {
+        stickyCta.classList.remove('visible');
+      }
+    }
+    window.addEventListener('scroll', handleStickyCta, { passive: true });
+
+    // ===== ANIMATED STATS COUNTER =====
+    function animateCounter(el) {
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const decimals = parseInt(el.dataset.decimal || '0');
+      const duration = 2000;
+      let start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        const progress = Math.min((ts - start) / duration, 1);
+        // Ease out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = eased * target;
+        el.textContent = (decimals > 0 ? current.toFixed(decimals) : Math.floor(current).toLocaleString()) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    const statsSection = document.getElementById('stats-section');
+    let statsAnimated = false;
+    function checkStatsCounter() {
+      if (statsAnimated || !statsSection) return;
+      const rect = statsSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.85) {
+        statsAnimated = true;
+        document.querySelectorAll('.stat-number[data-target]').forEach(animateCounter);
+      }
+    }
+    window.addEventListener('scroll', checkStatsCounter, { passive: true });
+    checkStatsCounter(); // Run once on load
+
+    // Newsletter Submission Mock
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value;
+      showToast(`Welcome to the Ritual! 10% discount sent to: ${email}`);
+      newsletterForm.reset();
+    });
+
+
+    // --- PROCEDURAL AUDIO SYNTHESIS ENGINE ---
+    let audioCtx = null;
+    let synthPlaying = false;
+    let synthInterval = null;
+    let seqStep = 0;
+    
+    function initAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    // Procedural soundboard effects
+    window.playAsmrSound = function(type) {
+      initAudioContext();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      
+      const time = audioCtx.currentTime;
+      
+      if (type === 'tweezer') {
+        // High frequency metallic click
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(3800, time);
+        osc.frequency.exponentialRampToValueAtTime(1200, time + 0.04);
+        
+        gain.gain.setValueAtTime(0.2, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.04);
+        
+        osc.start(time);
+        osc.stop(time + 0.05);
+      } else if (type === 'glue') {
+        // Liquid drop plop
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(150, time);
+        osc.frequency.exponentialRampToValueAtTime(320, time + 0.1);
+        
+        gain.gain.setValueAtTime(0.3, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.1);
+        
+        osc.start(time);
+        osc.stop(time + 0.12);
+      } else if (type === 'foam') {
+        // Foam fizz noise
+        const bufferSize = audioCtx.sampleRate * 0.12; // 120ms buffer
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 5500;
+        filter.Q.value = 1.2;
+        
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.12, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.12);
+        
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        noise.start(time);
+        noise.stop(time + 0.13);
+      }
+    };
+
+
+    // --- LASH MAPPING SIMULATOR ENGINE ---
+    let mapSectorLengths = [9, 11, 13, 14, 15];
+    let mapCurlProfile = "D";
+
+    window.updateMappingSlider = function(zoneIndex, value) {
+      mapSectorLengths[zoneIndex - 1] = parseInt(value);
+      document.getElementById(`len-val-${zoneIndex}`).textContent = `${value}mm`;
+      document.getElementById(`zone-tag-${zoneIndex}`).textContent = `${value}mm`;
+      drawEyelashes();
+    };
+
+    window.selectCurlProfile = function(curl) {
+      mapCurlProfile = curl;
+      
+      document.querySelectorAll('.curl-btn').forEach(btn => {
+        btn.classList.remove('bg-brandPink', 'text-black', 'font-black');
+        btn.classList.add('bg-zinc-900', 'text-zinc-400');
+      });
+      const activeBtn = document.getElementById(`curl-${curl}`);
+      activeBtn.classList.remove('bg-zinc-900', 'text-zinc-400');
+      activeBtn.classList.add('bg-brandPink', 'text-black', 'font-black');
+
+      document.getElementById('visualizer-curl-profile').textContent = `${curl} Curl`;
+      drawEyelashes();
+    };
+
+    window.applyMapPreset = function(type) {
+      let lengths = [];
+      let name = "";
+      if (type === 'cat') {
+        lengths = [8, 10, 12, 14, 15];
+        name = "Cat Eye Preset";
+      } else if (type === 'doll') {
+        lengths = [9, 11, 14, 14, 11];
+        name = "Doll Eye Preset";
+      } else if (type === 'squirrel') {
+        lengths = [8, 11, 14, 12, 9];
+        name = "Squirrel Preset";
+      } else if (type === 'wispy') {
+        lengths = [9, 12, 14, 15, 11];
+        name = "Kim K Wispy Preset";
+      }
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.remove('bg-brandPink', 'text-black');
+        btn.classList.add('bg-zinc-900', 'text-zinc-300');
+      });
+      event.target.classList.remove('bg-zinc-900', 'text-zinc-300');
+      event.target.classList.add('bg-brandPink', 'text-black');
+
+      mapSectorLengths = lengths;
+      document.getElementById('visualizer-style-name').textContent = name;
+      
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`len-slider-${i}`).value = lengths[i-1];
+        document.getElementById(`len-val-${i}`).textContent = `${lengths[i-1]}mm`;
+        document.getElementById(`zone-tag-${i}`).textContent = `${lengths[i-1]}mm`;
+      }
+
+      drawEyelashes();
+    };
+
+    function drawEyelashes() {
+      const lashGroup = document.getElementById('lash-group');
+      if (!lashGroup) return;
+      lashGroup.innerHTML = '';
+
+      const p0 = {x: 60, y: 110};
+      const p1 = {x: 130, y: 65};
+      const p2 = {x: 270, y: 65};
+      const p3 = {x: 340, y: 110};
+
+      function getBezierPoint(t) {
+        const mt = 1 - t;
+        const mt2 = mt * mt;
+        const mt3 = mt2 * mt;
+        const t2 = t * t;
+        const t3 = t2 * t;
+
+        const x = mt3 * p0.x + 3 * mt2 * t * p1.x + 3 * mt * t2 * p2.x + t3 * p3.x;
+        const y = mt3 * p0.y + 3 * mt2 * t * p1.y + 3 * mt * t2 * p2.y + t3 * p3.y;
+        return {x, y};
+      }
+
+      const numLashes = 48;
+      for (let i = 0; i < numLashes; i++) {
+        const t = 0.05 + (0.9 * (i / numLashes));
+        const startPt = getBezierPoint(t);
+        
+        const zoneIndex = Math.min(4, Math.floor(t * 5));
+        const lashLengthVal = mapSectorLengths[zoneIndex];
+
+        let lengthScale = lashLengthVal * 2.2;
+        
+        const styleName = document.getElementById('visualizer-style-name').textContent;
+        const isWispy = styleName.includes("Wispy");
+        if (isWispy && i % 4 === 0) {
+          lengthScale += 8;
+        }
+
+        let curlFactorX = -12;
+        let curlFactorY = -lengthScale;
+        
+        if (mapCurlProfile === 'C') {
+          curlFactorX = (t - 0.5) * -15;
+          curlFactorY = -lengthScale * 0.9;
+        } else if (mapCurlProfile === 'CC') {
+          curlFactorX = (t - 0.5) * -20;
+          curlFactorY = -lengthScale * 0.95;
+        } else if (mapCurlProfile === 'D') {
+          curlFactorX = (t - 0.5) * -25;
+          curlFactorY = -lengthScale * 1.05;
+        } else if (mapCurlProfile === 'L') {
+          curlFactorX = -8;
+          curlFactorY = -lengthScale * 0.85;
+        }
+
+        const controlX = startPt.x + curlFactorX * 0.5;
+        const controlY = startPt.y + curlFactorY * 0.4;
+        const endX = startPt.x + curlFactorX;
+        const endY = startPt.y + curlFactorY;
+
+        const pathData = `M ${startPt.x} ${startPt.y} Q ${controlX} ${controlY} ${endX} ${endY}`;
+        
+        const pathNode = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        pathNode.setAttribute("d", pathData);
+        pathNode.setAttribute("stroke-width", isWispy && i % 4 === 0 ? "2.2" : "1.2");
+        pathNode.setAttribute("stroke", isWispy && i % 4 === 0 ? "#ffffff" : "#F98C9B");
+        pathNode.setAttribute("stroke-opacity", isWispy && i % 4 === 0 ? "1" : "0.8");
+        
+        lashGroup.appendChild(pathNode);
+      }
+    }
+
+    // Share Modal handlers
+    window.openShareMapModal = function() {
+      const modal = document.getElementById('share-map-modal');
+      const styleName = document.getElementById('visualizer-style-name').textContent;
+      document.getElementById('card-preset-title').textContent = styleName;
+      document.getElementById('card-curl-profile').textContent = `${mapCurlProfile} Curl Profile`;
+      
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`card-z-${i}`).textContent = `${mapSectorLengths[i-1]}mm`;
+      }
+      
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    };
+    
+    window.closeShareMapModal = function() {
+      const modal = document.getElementById('share-map-modal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    };
+
+    window.downloadLashCardMock = function() {
+      showToast('📥 Lash Card PDF generated & saved locally.');
+      closeShareMapModal();
+    };
+
+    window.copyRitualShareCode = function() {
+      const code = `LR-${mapCurlProfile}-${mapSectorLengths.join("-")}`;
+      navigator.clipboard.writeText(code).then(() => {
+        showToast(`📋 Copied share code: ${code}`);
+      });
+      closeShareMapModal();
+    };
+
+
+    // --- CLIMATE CALCULATOR ENGINE ---
+    const gaugeCanvas = document.getElementById('climate-gauge-canvas');
+    const gCtx = gaugeCanvas.getContext('2d');
+
+    window.updateClimateCalculator = function() {
+      const tempVal = parseInt(document.getElementById('calc-temp-slider').value);
+      const humidVal = parseInt(document.getElementById('calc-humid-slider').value);
+      
+      document.getElementById('calc-temp-val').textContent = `${tempVal}°F`;
+      document.getElementById('calc-humid-val').textContent = `${humidVal}% RH`;
+      document.getElementById('vital-temp-val').textContent = `${tempVal}°F`;
+      document.getElementById('vital-humid-val').textContent = `${humidVal}% RH`;
+
+      let baseSpeed = 1.0;
+      const humDiff = humidVal - 50;
+      baseSpeed -= (humDiff * 0.015);
+      
+      const tempDiff = tempVal - 72;
+      baseSpeed -= (tempDiff * 0.01);
+      
+      let speed = Math.max(0.1, Math.min(4.0, baseSpeed));
+      document.getElementById('gauge-curing-index').textContent = `${speed.toFixed(1)}s`;
+
+      const vibeBadge = document.getElementById('gauge-vibe-badge');
+      const diagnosisText = document.getElementById('calc-diagnosis-text');
+      
+      let badgeText = "PERFECT VIBE";
+      let badgeBg = "bg-brandPink";
+      let badgeTextColor = "text-black";
+      let diagnosis = "Your lash room is currently at peak parameters. Adhesive dry time is highly stable at 0.5s - 1.0s. Retention will be maximum.";
+      let themeColor = "#F98C9B";
+
+      if (humidVal < 30) {
+        badgeText = "TOO DRY";
+        badgeBg = "bg-blue-500";
+        badgeTextColor = "text-white";
+        diagnosis = "Adhesive dries too slow (above 2.5s). High risk of lashes leaning or stickies forming between lashes. Use a humidifier or a faster adhesive.";
+        themeColor = "#3b82f6";
+      } else if (humidVal > 68) {
+        badgeText = "TOO HUMID";
+        badgeBg = "bg-red-500";
+        badgeTextColor = "text-white";
+        diagnosis = "Adhesive shock-cures instantly (0.1s-0.2s). Forms a brittle bond, meaning lashes will pop off when brushed. Turn on air conditioning or use a dehumidifier.";
+        themeColor = "#ef4444";
+      } else if (tempVal > 80) {
+        badgeText = "TOO HOT";
+        badgeBg = "bg-orange-500";
+        badgeTextColor = "text-white";
+        diagnosis = "Excessive heat speeds up glue reactivity. Curing is unstable, and fumes will be stronger, causing client tearing. Cool the room down to 72°F.";
+        themeColor = "#f97316";
+      }
+
+      vibeBadge.textContent = badgeText;
+      vibeBadge.className = `text-[9px] font-black tracking-widest uppercase ${badgeTextColor} ${badgeBg} px-2.5 py-0.5 rounded-full mt-3 pink-glow-sm`;
+      diagnosisText.textContent = diagnosis;
+
+      drawGaugeArc(speed, themeColor);
+    };
+
+    function drawGaugeArc(speed, color) {
+      gCtx.clearRect(0, 0, gaugeCanvas.width, gaugeCanvas.height);
+      const cx = gaugeCanvas.width / 2;
+      const cy = gaugeCanvas.height / 2;
+      const radius = 95;
+
+      gCtx.strokeStyle = '#18181b';
+      gCtx.lineWidth = 8;
+      gCtx.lineCap = 'round';
+      gCtx.beginPath();
+      gCtx.arc(cx, cy, radius, 0.75 * Math.PI, 2.25 * Math.PI);
+      gCtx.stroke();
+
+      const fraction = (4.0 - speed) / (4.0 - 0.1);
+      const endAngle = 0.75 * Math.PI + (1.5 * Math.PI * fraction);
+
+      gCtx.strokeStyle = color;
+      gCtx.lineWidth = 8;
+      gCtx.lineCap = 'round';
+      gCtx.shadowBlur = 15;
+      gCtx.shadowColor = color;
+      gCtx.beginPath();
+      gCtx.arc(cx, cy, radius, 0.75 * Math.PI, endAngle);
+      gCtx.stroke();
+      gCtx.shadowBlur = 0;
+    }
+
+
+    // --- CUSTOM CURSOR & SPARKS TRAIL ENGINE ---
+    const cursor = document.getElementById('cursor');
+    const cursorFollower = document.getElementById('cursor-follower');
+
+    let mouseX = 0, mouseY = 0;
+    let followerX = 0, followerY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      
+      if(cursor) {
+        cursor.style.left = mouseX + 'px';
+        cursor.style.top = mouseY + 'px';
+      }
+    });
+
+    function updateFollowerPosition() {
+      const dx = mouseX - followerX;
+      const dy = mouseY - followerY;
+      
+      followerX += dx * 0.15;
+      followerY += dy * 0.15;
+      
+      if(cursorFollower) {
+        cursorFollower.style.left = followerX + 'px';
+        cursorFollower.style.top = followerY + 'px';
+      }
+      
+      requestAnimationFrame(updateFollowerPosition);
+    }
+    
+    requestAnimationFrame(updateFollowerPosition);
+
+    const interactives = document.querySelectorAll('a, button, input[type="range"], select, .product-card, [onclick]');
+    interactives.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        if(cursor) cursor.classList.add('custom-cursor-hover');
+        if(cursorFollower) cursorFollower.classList.add('custom-cursor-follower-hover');
+      });
+      el.addEventListener('mouseleave', () => {
+        if(cursor) cursor.classList.remove('custom-cursor-hover');
+        if(cursorFollower) cursorFollower.classList.remove('custom-cursor-follower-hover');
+      });
+    });
+
+    // --- BEFORE/AFTER SPLIT SLIDER ---
+    const sliderContainer = document.getElementById('before-after-slider');
+    const sliderHandle = document.getElementById('slider-handle');
+    const afterImgClip = document.getElementById('after-img-clip');
+
+    if (sliderContainer && sliderHandle && afterImgClip) {
+      let isDragging = false;
+
+      const updateSlider = (clientX) => {
+        const rect = sliderContainer.getBoundingClientRect();
+        const posX = clientX - rect.left;
+        let percentage = (posX / rect.width) * 100;
+        
+        // Boundaries
+        percentage = Math.max(0, Math.min(100, percentage));
+        
+        sliderHandle.style.left = `${percentage}%`;
+        afterImgClip.style.clipPath = `inset(0 0 0 ${percentage}%)`;
+      };
+
+      // Events
+      sliderHandle.addEventListener('mousedown', () => { isDragging = true; });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        updateSlider(e.clientX);
+      });
+
+      // Mobile touch events
+      sliderHandle.addEventListener('touchstart', () => { isDragging = true; });
+      window.addEventListener('touchend', () => { isDragging = false; });
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        if (e.touches.length > 0) {
+          updateSlider(e.touches[0].clientX);
+        }
+      });
+    }
+
+
+    // --- SLAY OR NAY AFTERCARE GAME ENGINE ---
+    let gameStep = 1;
+    let gameScore = 0;
+    
+    const gameAnswers = {
+      1: 'nay',
+      2: 'slay',
+      3: 'nay',
+      4: 'nay'
+    };
+
+    window.handleGameChoice = function(choice) {
+      if (choice === gameAnswers[gameStep]) {
+        gameScore += 1;
+        showToast('Correct! Retention locks active.');
+        playAsmrSound('tweezer');
+      } else {
+        showToast('Incorrect choice! Bond strength compromised.');
+        playAsmrSound('glue');
+      }
+
+      document.getElementById(`g-card-${gameStep}`).classList.add('hidden');
+      gameStep += 1;
+      
+      const stepCounter = document.getElementById('game-step-counter');
+      const scoreCounter = document.getElementById('game-score-counter');
+
+      if (gameStep <= 4) {
+        document.getElementById(`g-card-${gameStep}`).classList.remove('hidden');
+        stepCounter.textContent = `Question ${gameStep} of 4`;
+        scoreCounter.textContent = `Score: ${gameScore}`;
+      } else {
+        document.getElementById('g-card-result').classList.remove('hidden');
+        document.getElementById('game-actions').classList.add('hidden');
+        
+        stepCounter.textContent = "Complete";
+        scoreCounter.textContent = `Final Score: ${gameScore}/4`;
+
+        const resultTier = document.getElementById('game-result-tier');
+        const resultDesc = document.getElementById('game-result-desc');
+
+        if (gameScore === 4) {
+          resultTier.textContent = "8-WEEK RETENTION ELITE";
+          resultDesc.textContent = "Flawless rules! You know exactly how to manage aftercare bonds to lock in lashes for up to 8 weeks. A true master of client retention.";
+        } else if (gameScore >= 2) {
+          resultTier.textContent = "RETENTION SPECIALIST";
+          resultDesc.textContent = "Decent knowledge! You understand the basics, but refine your aftercare guidance on moisture control and physical friction to optimize bond longevity.";
+        } else {
+          resultTier.textContent = "RETENTION APPRENTICE";
+          resultDesc.textContent = "Attention required. Physical friction, heavy oils, and premature moisture exposure are compromising your adhesive bonds. Review your aftercare routine to prevent early shedding.";
+        }
+      }
+    };
+
+    window.resetGame = function() {
+      gameStep = 1;
+      gameScore = 0;
+      
+      document.getElementById('g-card-result').classList.add('hidden');
+      for(let i=1; i<=4; i++) {
+        document.getElementById(`g-card-${i}`).classList.add('hidden');
+      }
+      
+      document.getElementById('g-card-1').classList.remove('hidden');
+      document.getElementById('game-actions').classList.remove('hidden');
+      
+      document.getElementById('game-step-counter').textContent = "Card 1 of 4";
+      document.getElementById('game-score-counter').textContent = "Score: 0";
+    };
+
+
+    // Initialize all custom draw items on page load
+    window.addEventListener('load', () => {
+      drawEyelashes();
+      updateClimateCalculator();
+      checkReveal();
+    });
+  </script>
+</body>
+</html>

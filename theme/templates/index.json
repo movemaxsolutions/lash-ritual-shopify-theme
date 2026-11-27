@@ -1,0 +1,503 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "accent_text": "Experience Elegance",
+        "heading": "YOUR NEW // LASH RITUAL",
+        "subheading": "Uncompromised precision. Cruelty-free luxury. Professional extension supplies engineered for master lash technicians and discerning beauty artists.",
+        "cta_text": "SHOP THE COLLECTION",
+        "cta_link": "/collections/all",
+        "secondary_cta_text": "FIND YOUR CURL",
+        "secondary_cta_link": ""
+      }
+    },
+    "trust-badges": {
+      "type": "trust-badges",
+      "settings": {},
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "label": "100% Secure Checkout"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "sync",
+            "label": "Free Returns & Exchanges"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "clock",
+            "label": "24hr Express Dispatch"
+          }
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "card",
+            "label": "Pay with Klarna & Afterpay"
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4"
+      ]
+    },
+    "value-props": {
+      "type": "value-props",
+      "settings": {},
+      "blocks": {
+        "prop_1": {
+          "type": "value_card",
+          "settings": {
+            "icon": "heart",
+            "title": "Cruelty-Free",
+            "text": "100% ethically sourced premium silk and mink fibers, constructed with zero animal testing."
+          }
+        },
+        "prop_2": {
+          "type": "value_card",
+          "settings": {
+            "icon": "badge",
+            "title": "Professional Grade",
+            "text": "Meticulously crafted items approved by master artists for optimal retention and seamless application."
+          }
+        },
+        "prop_3": {
+          "type": "value_card",
+          "settings": {
+            "icon": "shipping",
+            "title": "Fast Shipping",
+            "text": "Orders dispatched within 24 hours. Express shipping options globally to keep your salon fully stocked."
+          }
+        }
+      },
+      "block_order": [
+        "prop_1",
+        "prop_2",
+        "prop_3"
+      ]
+    },
+    "stats-counter": {
+      "type": "stats-counter",
+      "settings": {},
+      "blocks": {
+        "stat_1": {
+          "type": "stat_block",
+          "settings": {
+            "target_number": "15000",
+            "suffix": "+",
+            "decimals": "0",
+            "label": "Artists Worldwide"
+          }
+        },
+        "stat_2": {
+          "type": "stat_block",
+          "settings": {
+            "target_number": "8",
+            "suffix": " Weeks",
+            "decimals": "0",
+            "label": "Max Retention"
+          }
+        },
+        "stat_3": {
+          "type": "stat_block",
+          "settings": {
+            "target_number": "4.9",
+            "suffix": "/5",
+            "decimals": "1",
+            "label": "Average Rating"
+          }
+        },
+        "stat_4": {
+          "type": "stat_block",
+          "settings": {
+            "target_number": "50",
+            "suffix": "+",
+            "decimals": "0",
+            "label": "Countries Shipped"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ]
+    },
+    "parallax-1": {
+      "type": "parallax-banner",
+      "settings": {
+        "accent": "The Art of the Bond",
+        "heading": "UNCOMPROMISING RETENTION",
+        "subheading": "Flawless styling and deep carbon matte finishes engineered to elevate your signature lash sets."
+      }
+    },
+    "shop-the-look": {
+      "type": "shop-the-look",
+      "settings": {},
+      "blocks": {
+        "spot_1": {
+          "type": "hotspot",
+          "settings": {
+            "top_percentage": 38,
+            "left_percentage": 48,
+            "mock_id": "p1",
+            "mock_title": "Ritual Silk Lash Tray",
+            "mock_price": "22.00",
+            "mock_img": "lash_trays.png"
+          }
+        },
+        "spot_2": {
+          "type": "hotspot",
+          "settings": {
+            "top_percentage": 68,
+            "left_percentage": 75,
+            "mock_id": "p2",
+            "mock_title": "Elite Retentive Adhesive",
+            "mock_price": "45.00",
+            "mock_img": "lash_adhesive.png"
+          }
+        },
+        "spot_3": {
+          "type": "hotspot",
+          "settings": {
+            "top_percentage": 25,
+            "left_percentage": 28,
+            "mock_id": "p3",
+            "mock_title": "Black Velvet Boot Tweezers",
+            "mock_price": "32.00",
+            "mock_img": "lash_tweezers.png"
+          }
+        }
+      },
+      "block_order": [
+        "spot_1",
+        "spot_2",
+        "spot_3"
+      ]
+    },
+    "before-after": {
+      "type": "before-after-slider",
+      "settings": {
+        "accent": "The Transformation",
+        "heading": "RETENTION REVEAL",
+        "description": "Drag the sliding handle to inspect the power of Lashes Ritual. Witness the contrast between natural sparse lashes and a full, fluffy premium volume set styled by our master extensions.",
+        "before_overlay_label": "Natural Base",
+        "before_label": "Left Side",
+        "before_sub": "Natural",
+        "after_overlay_label": "Ritual volume set",
+        "after_label": "Right Side",
+        "after_sub": "Glamour Set"
+      }
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "accent": "Technician Favourites",
+        "title": "BEST SELLERS",
+        "link_text": "View All Products"
+      }
+    },
+    "bundle-save": {
+      "type": "bundle-save",
+      "settings": {
+        "accent": "Exclusive Bundles",
+        "heading": "BUNDLE & SAVE",
+        "description": "Save up to 20% when you build your complete lash ritual setup. Kits trusted by technicians in 50+ countries."
+      },
+      "blocks": {
+        "bundle_1": {
+          "type": "bundle",
+          "settings": {
+            "category": "Starter Kit",
+            "title": "The Essentials",
+            "description": "Everything to start building premium lash sets from day one.",
+            "is_popular": false,
+            "item_1": "Ritual Silk Lash Tray",
+            "item_1_price": "$22",
+            "item_2": "Cleanse Ritual Shampoo",
+            "item_2_price": "$18",
+            "price": "32",
+            "save_text": "SAVE 20%",
+            "variant_id": "p1",
+            "image_asset": "lash_trays.png"
+          }
+        },
+        "bundle_2": {
+          "type": "bundle",
+          "settings": {
+            "category": "Pro Kit",
+            "title": "The Pro Setup",
+            "description": "The complete arsenal for master technicians demanding perfection.",
+            "is_popular": true,
+            "item_1": "Ritual Silk Lash Tray",
+            "item_1_price": "$22",
+            "item_2": "Elite Retentive Adhesive",
+            "item_2_price": "$45",
+            "item_3": "Black Velvet Tweezers",
+            "item_3_price": "$32",
+            "price": "79",
+            "save_text": "SAVE 18%",
+            "variant_id": "p2",
+            "image_asset": "lash_adhesive.png"
+          }
+        },
+        "bundle_3": {
+          "type": "bundle",
+          "settings": {
+            "category": "Salon Kit",
+            "title": "Full Salon Supply",
+            "description": "Bulk value for high-volume salons. Includes 2x adhesive for double the bookings.",
+            "is_popular": false,
+            "item_1": "3x Ritual Silk Lash Tray",
+            "item_1_price": "$66",
+            "item_2": "2x Elite Adhesive",
+            "item_2_price": "$90",
+            "item_3": "Black Velvet Tweezers",
+            "item_3_price": "$32",
+            "item_4": "Cleanse Ritual Shampoo",
+            "item_4_price": "$18",
+            "price": "168",
+            "save_text": "SAVE 20%",
+            "variant_id": "p1",
+            "image_asset": "lash_trays.png"
+          }
+        }
+      },
+      "block_order": [
+        "bundle_1",
+        "bundle_2",
+        "bundle_3"
+      ]
+    },
+    "lash-map": {
+      "type": "lash-map-designer",
+      "settings": {
+        "accent": "Artistry Studio",
+        "heading": "LASH MAP DESIGNER",
+        "description": "Map your sets before you tape down. Pick a style preset, adjust curl lift, and customize sector lengths to export a look card for your client records."
+      }
+    },
+    "social-feed": {
+      "type": "social-feed",
+      "settings": {
+        "accent": "Social Ritual",
+        "heading": "STYLED BY YOU",
+        "description": "Tag @lashesritual to get featured in our master gallery."
+      },
+      "blocks": {
+        "post_1": {
+          "type": "post",
+          "settings": {
+            "mock_img": "model_creative.png",
+            "handle": "@slaylashes",
+            "likes": "1.2k",
+            "caption": "Literal retention perfection. CC Curl matte mapping that locks in for 8+ weeks. Approved by clients."
+          }
+        },
+        "post_2": {
+          "type": "post",
+          "settings": {
+            "mock_img": "model_close_up.png",
+            "handle": "@ritualaesthetic",
+            "likes": "892",
+            "caption": "Our daily lash ritual. Tested hand grips on tweezers and carbon black fibers for unmatched styling density."
+          }
+        },
+        "post_3": {
+          "type": "post",
+          "settings": {
+            "mock_img": "tech_work.png",
+            "handle": "@eliteextensions",
+            "likes": "2.1k",
+            "caption": "Diagnostics room check: 72F and 50% RH. Fast dry speed enabled using Elite Adhesive for this dramatic cat eye set."
+          }
+        }
+      },
+      "block_order": [
+        "post_1",
+        "post_2",
+        "post_3"
+      ]
+    },
+    "quiz": {
+      "type": "lash-quiz",
+      "settings": {
+        "accent": "Find Your Vibe",
+        "heading": "LASH RITUAL FINDER",
+        "description": "Stuck on curl specs or dry-time settings? Take this 1-minute diagnostic quiz to lock in the perfect configuration for your clients."
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "accent": "Client Love",
+        "heading": "ARTIST REVIEWS"
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "author": "Alexis M.",
+            "badge": "Verified Tech",
+            "rating": "★★★★★",
+            "review": "Honestly obsessed. The lash density in the Ritual Silk trays is incredible. There's no plastic shine, which is so hard to find nowadays. Retention has been hitting 7-8 weeks consistently!",
+            "date_added": "2 hours ago"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "author": "Bianca D.",
+            "badge": "Verified Tech",
+            "rating": "★★★★★",
+            "review": "Elite Adhesive is wild. My glue drying time has split in half and my stickies are virtually gone. It holds up perfectly in high humidity too. A literal game-changer for my salon schedules.",
+            "date_added": "1 day ago"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "author": "Chloe K.",
+            "badge": "Verified Tech",
+            "rating": "★★★★★",
+            "review": "The precision on these tweezers is outstanding. I specialize in Russian Volume, and these boots hold the thinnest fans effortlessly without twisting them. The quality is chef's kiss.",
+            "date_added": "3 days ago"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "author": "Sasha G.",
+            "badge": "Verified Tech",
+            "rating": "★★★★★",
+            "review": "I love the Cleanse foaming shampoo. Smells divine and leaves the lashes totally squeaky clean without drying. Ideal for pre-treatment prep or retailing as client lash aftercare.",
+            "date_added": "1 week ago"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4"
+      ]
+    },
+    "aftercare-game": {
+      "type": "aftercare-game",
+      "settings": {
+        "accent": "Pop Quiz",
+        "heading": "SLAY OR NAY?",
+        "description": "Test your lash extension aftercare knowledge! Play our quick swipe game to see if you are booking maximum retention or triggering instant lash fallout."
+      }
+    },
+    "climate-calculator": {
+      "type": "climate-calculator",
+      "settings": {
+        "accent": "Climate Control",
+        "heading": "ROOM CLIMATE DIAL",
+        "description": "Adhesive retention is a science. Slide your room's temperature and humidity to see exactly how your glue will behave and get recommendations to lock in that 8-week bond."
+      }
+    },
+    "parallax-2": {
+      "type": "parallax-banner",
+      "settings": {
+        "accent": "Built for the Artists Who Mean Business",
+        "heading": "CRAFT YOUR LEGACY",
+        "subheading": "",
+        "cta_text": "SHOP THE RITUAL",
+        "cta_link": "/collections/all"
+      }
+    },
+    "blog-preview": {
+      "type": "blog-preview",
+      "settings": {
+        "accent": "The Lash Edit",
+        "heading": "FROM THE BLOG",
+        "link_text": "Read All Articles"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "accent": "Got Questions?",
+        "heading": "FAQ"
+      },
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long is the retention for Elite Adhesive?",
+            "answer": "When used under proper parameters (humidity: 45-65%, temperature: 20-24°C / 68-75°F), the Elite Adhesive provides up to 8 weeks of retention. Ensure it is shaken well for 1 minute before application and stored upright in an airtight container."
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are Lashes Ritual products vegan and cruelty-free?",
+            "answer": "Absolutely! 100% of our products, including our synthetic silk lash trays, are entirely vegan and cruelty-free. We do not test on animals at any stage of manufacturing."
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you offer wholesale/bulk pricing for salons?",
+            "answer": "Yes, we support our community! We provide custom bulk orders and salon discount structures (up to 20% off) for licensed lash techs and academy training kits. Contact us through our portal."
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What curl types are available for lash trays?",
+            "answer": "Our Ritual Silk Lash Trays are available in B, C, CC, D, and L curl profiles. Each tray contains 12 rows with mixed lengths from 8mm to 16mm. The D-Curl Matte Deep Black is our most popular choice for dramatic volume sets."
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I track my order once dispatched?",
+            "answer": "All orders are dispatched within 24 hours of placement and include a tracking number sent to your email. You can track your parcel in real-time via our carrier portal. Express shipping (1–3 business days) is available at checkout."
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "trust-badges",
+    "value-props",
+    "stats-counter",
+    "parallax-1",
+    "shop-the-look",
+    "before-after",
+    "featured-products",
+    "bundle-save",
+    "lash-map",
+    "social-feed",
+    "quiz",
+    "testimonials",
+    "aftercare-game",
+    "climate-calculator",
+    "parallax-2",
+    "blog-preview",
+    "faq"
+  ]
+}

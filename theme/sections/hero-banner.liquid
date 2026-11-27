@@ -1,0 +1,114 @@
+<!-- sections/hero-banner.liquid -->
+<section class="hero-banner-section relative h-[85vh] flex items-center justify-center overflow-hidden">
+  <!-- Background Image -->
+  <div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-[10000ms]" 
+       style="background-image: linear-gradient(rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }}), rgba(0, 0, 0, 0.85)), 
+              url('{% if section.settings.bg_image != blank %}{{ section.settings.bg_image | img_url: "2048x" }}{% else %}{{ "lash_hero_bg.png" | asset_url }}{% endif %}');">
+  </div>
+  
+  <!-- Overlay Gradient/Effects -->
+  <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/20 z-0"></div>
+
+  <!-- Hero Content -->
+  <div class="relative z-10 text-center max-w-4xl px-4 mx-auto select-none mt-12">
+    {%- if section.settings.accent_text != blank -%}
+      <span class="text-brandPink font-accent elegant-cursive text-2xl md:text-3xl block mb-3 animate-pulse">
+        {{ section.settings.accent_text | escape }}
+      </span>
+    {%- endif -%}
+    
+    <h2 class="font-heading text-5xl md:text-8xl font-black uppercase tracking-tighter text-white leading-none mb-6">
+      {{ section.settings.heading | replace: "//", "<br>" }}
+    </h2>
+    
+    {%- if section.settings.subheading != blank -%}
+      <p class="text-zinc-300 max-w-xl mx-auto text-sm md:text-base tracking-wide font-medium mb-8 leading-relaxed">
+        {{ section.settings.subheading | escape }}
+      </p>
+    {%- endif -%}
+
+    <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+      {%- if section.settings.cta_text != blank and section.settings.cta_link != blank -%}
+        <a href="{{ section.settings.cta_link }}" class="w-full sm:w-auto inline-block bg-brandPink text-black text-xs font-black uppercase tracking-[0.2em] px-10 py-4 rounded-full hover:bg-white hover:text-black transition-all-300 shadow-lg hover:scale-105 active:scale-95">
+          {{ section.settings.cta_text | escape }}
+        </a>
+      {%- endif -%}
+      
+      {%- if section.settings.secondary_cta_text != blank and section.settings.secondary_cta_link != blank -%}
+        <a href="{{ section.settings.secondary_cta_link }}" class="w-full sm:w-auto inline-block border border-zinc-700 text-white text-xs font-black uppercase tracking-[0.2em] px-10 py-4 rounded-full hover:bg-white hover:text-black hover:border-white transition-all-300 active:scale-95">
+          {{ section.settings.secondary_cta_text | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+  
+
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "label": "Overlay Opacity",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "accent_text",
+      "label": "Accent Line",
+      "default": "Experience Elegance"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (use // for line break)",
+      "default": "YOUR NEW // LASH RITUAL"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Uncompromised precision. Cruelty-free luxury. Professional extension supplies engineered for master lash technicians and discerning beauty artists."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Primary CTA Text",
+      "default": "SHOP THE COLLECTION"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Primary CTA Link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_text",
+      "label": "Secondary CTA Text",
+      "default": "FIND YOUR CURL"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary CTA Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

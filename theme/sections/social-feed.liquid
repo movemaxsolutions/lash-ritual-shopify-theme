@@ -1,0 +1,138 @@
+<!-- sections/social-feed.liquid -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 reveal">
+  <div class="text-center mb-16">
+    {%- if section.settings.accent != blank -%}
+      <span class="text-brandPink font-accent elegant-cursive text-xl block mb-2">{{ section.settings.accent | escape }}</span>
+    {%- endif -%}
+    <h2 class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.description != blank -%}
+      <p class="text-zinc-400 text-sm max-w-lg mx-auto mt-4">
+        {{ section.settings.description | escape }}
+      </p>
+    {%- endif -%}
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    {%- for block in section.blocks -%}
+      <div class="bg-zinc-950 border border-zinc-900 rounded-xl overflow-hidden group hover:border-brandPink/20 transition-all-300" {{ block.shopify_attributes }}>
+        <div class="relative aspect-square overflow-hidden bg-surfaceDark">
+          <img src="{% if block.settings.image != blank %}{{ block.settings.image | img_url: '600x600' }}{% else %}{{ block.settings.mock_img | asset_url }}{% endif %}" 
+               alt="Social Feed Post" 
+               class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-6 text-sm font-bold uppercase tracking-widest">
+            <span class="flex items-center space-x-2">
+              <span class="text-brandPink">♥</span> <span>{{ block.settings.likes }}</span>
+            </span>
+          </div>
+        </div>
+        <div class="p-6 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-black text-white uppercase tracking-wider">{{ block.settings.handle }}</span>
+            <span class="text-zinc-600 font-semibold uppercase tracking-widest">Instagram</span>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            {{ block.settings.caption | escape }}
+          </p>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Social Feed Grid",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Accent Title",
+      "default": "#LashesRitual"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Title",
+      "default": "SHOP THE FEED"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Unreal sets built by artists globally using Lashes Ritual. Tag us on socials for a chance to be featured!"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Social Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Post Image"
+        },
+        {
+          "type": "text",
+          "id": "mock_img",
+          "label": "Mock image from assets (fallback)",
+          "default": "model_creative.png"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "Handle Name",
+          "default": "@slaylashes"
+        },
+        {
+          "type": "text",
+          "id": "likes",
+          "label": "Likes count",
+          "default": "1.2k"
+        },
+        {
+          "type": "textarea",
+          "id": "caption",
+          "label": "Caption text",
+          "default": "Literal retention perfection. CC Curl matte mapping that locks in for 8+ weeks. Approved by clients."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Feed Grid",
+      "blocks": [
+        {
+          "type": "post",
+          "settings": {
+            "mock_img": "model_creative.png",
+            "handle": "@slaylashes",
+            "likes": "1.2k",
+            "caption": "Literal retention perfection. CC Curl matte mapping that locks in for 8+ weeks. Approved by clients."
+          }
+        },
+        {
+          "type": "post",
+          "settings": {
+            "mock_img": "model_close_up.png",
+            "handle": "@ritualaesthetic",
+            "likes": "892",
+            "caption": "Our daily lash ritual. Tested hand grips on tweezers and carbon black fibers for unmatched styling density."
+          }
+        },
+        {
+          "type": "post",
+          "settings": {
+            "mock_img": "tech_work.png",
+            "handle": "@eliteextensions",
+            "likes": "2.1k",
+            "caption": "Diagnostics room check: 72F and 50% RH. Fast dry speed enabled using Elite Adhesive for this dramatic cat eye set."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
